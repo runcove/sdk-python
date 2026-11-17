@@ -241,6 +241,8 @@ from .set_vm_team_request import SetVmTeamRequest
 from .shadowing_route import ShadowingRoute
 from .share_entry import ShareEntry
 from .shared_vm_summary import SharedVmSummary
+from .sign_in_summary import SignInSummary
+from .sign_out_everywhere_result import SignOutEverywhereResult
 from .snapshot_image_usage import SnapshotImageUsage
 from .snapshot_reap_summary import SnapshotReapSummary
 from .ssh_key import SshKey
@@ -532,6 +534,8 @@ __all__ = (
     "ShadowingRoute",
     "ShareEntry",
     "SharedVmSummary",
+    "SignInSummary",
+    "SignOutEverywhereResult",
     "SnapshotImageUsage",
     "SnapshotReapSummary",
     "SshKey",
