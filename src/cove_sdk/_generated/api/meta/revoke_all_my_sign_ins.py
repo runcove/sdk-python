@@ -44,6 +44,11 @@ def _parse_response(
 
         return response_426
 
+    if response.status_code == 503:
+        response_503 = ApiError.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -68,8 +73,9 @@ def sync_detailed(
     """Sign out everywhere
 
      Revokes every cove CLI and agent sign-in the caller has, the one making the request included, and
-    deletes their CLI tickets at the gateway. MCP connected apps are left alone. Each revoke writes a
-    `connected_app.revoked` audit row. Not mounted on the external bearer listener.
+    deletes at the gateway their CLI tickets and every ticket a browser sign-in made for the CLI. MCP
+    connected apps are left alone. Each revoke writes a `connected_app.revoked` audit row. Not mounted
+    on the external bearer listener.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -95,8 +101,9 @@ def sync(
     """Sign out everywhere
 
      Revokes every cove CLI and agent sign-in the caller has, the one making the request included, and
-    deletes their CLI tickets at the gateway. MCP connected apps are left alone. Each revoke writes a
-    `connected_app.revoked` audit row. Not mounted on the external bearer listener.
+    deletes at the gateway their CLI tickets and every ticket a browser sign-in made for the CLI. MCP
+    connected apps are left alone. Each revoke writes a `connected_app.revoked` audit row. Not mounted
+    on the external bearer listener.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,8 +125,9 @@ async def asyncio_detailed(
     """Sign out everywhere
 
      Revokes every cove CLI and agent sign-in the caller has, the one making the request included, and
-    deletes their CLI tickets at the gateway. MCP connected apps are left alone. Each revoke writes a
-    `connected_app.revoked` audit row. Not mounted on the external bearer listener.
+    deletes at the gateway their CLI tickets and every ticket a browser sign-in made for the CLI. MCP
+    connected apps are left alone. Each revoke writes a `connected_app.revoked` audit row. Not mounted
+    on the external bearer listener.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,8 +151,9 @@ async def asyncio(
     """Sign out everywhere
 
      Revokes every cove CLI and agent sign-in the caller has, the one making the request included, and
-    deletes their CLI tickets at the gateway. MCP connected apps are left alone. Each revoke writes a
-    `connected_app.revoked` audit row. Not mounted on the external bearer listener.
+    deletes at the gateway their CLI tickets and every ticket a browser sign-in made for the CLI. MCP
+    connected apps are left alone. Each revoke writes a `connected_app.revoked` audit row. Not mounted
+    on the external bearer listener.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

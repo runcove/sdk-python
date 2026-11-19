@@ -27,10 +27,14 @@ class SignInSummary:
                 takes, and the audit log's `actor_key_id` for what it does.
             kind (str): `cli` (the person's own cove CLI) or `agent`.
             agent (None | str | Unset): For an agent, its name as it claimed it.
+            from_address (None | str | Unset): For a `device_link` sign-in, the address its request came from.
             last_used_at (datetime.datetime | None | Unset):
             limit (None | str | Unset): For an agent, `created` (only VMs it creates) or `all`.
             machine (None | str | Unset): The machine it signed in from, as it claimed it.
             role (None | str | Unset): For an agent, `look` or `work`.
+            via (None | str | Unset): For a CLI sign-in, how it was made: `browser` (the browser on its own
+                machine) or `device_link` (a link and a code approved in a browser,
+                possibly on another machine). Absent for an agent.
     """
 
     created_at: datetime.datetime
@@ -39,10 +43,12 @@ class SignInSummary:
     id: str
     kind: str
     agent: None | str | Unset = UNSET
+    from_address: None | str | Unset = UNSET
     last_used_at: datetime.datetime | None | Unset = UNSET
     limit: None | str | Unset = UNSET
     machine: None | str | Unset = UNSET
     role: None | str | Unset = UNSET
+    via: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,6 +67,12 @@ class SignInSummary:
             agent = UNSET
         else:
             agent = self.agent
+
+        from_address: None | str | Unset
+        if isinstance(self.from_address, Unset):
+            from_address = UNSET
+        else:
+            from_address = self.from_address
 
         last_used_at: None | str | Unset
         if isinstance(self.last_used_at, Unset):
@@ -88,6 +100,12 @@ class SignInSummary:
         else:
             role = self.role
 
+        via: None | str | Unset
+        if isinstance(self.via, Unset):
+            via = UNSET
+        else:
+            via = self.via
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -101,6 +119,8 @@ class SignInSummary:
         )
         if agent is not UNSET:
             field_dict["agent"] = agent
+        if from_address is not UNSET:
+            field_dict["from_address"] = from_address
         if last_used_at is not UNSET:
             field_dict["last_used_at"] = last_used_at
         if limit is not UNSET:
@@ -109,6 +129,8 @@ class SignInSummary:
             field_dict["machine"] = machine
         if role is not UNSET:
             field_dict["role"] = role
+        if via is not UNSET:
+            field_dict["via"] = via
 
         return field_dict
 
@@ -133,6 +155,15 @@ class SignInSummary:
             return cast(None | str | Unset, data)
 
         agent = _parse_agent(d.pop("agent", UNSET))
+
+        def _parse_from_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        from_address = _parse_from_address(d.pop("from_address", UNSET))
 
         def _parse_last_used_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -178,6 +209,15 @@ class SignInSummary:
 
         role = _parse_role(d.pop("role", UNSET))
 
+        def _parse_via(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        via = _parse_via(d.pop("via", UNSET))
+
         sign_in_summary = cls(
             created_at=created_at,
             expires_at=expires_at,
@@ -185,10 +225,12 @@ class SignInSummary:
             id=id,
             kind=kind,
             agent=agent,
+            from_address=from_address,
             last_used_at=last_used_at,
             limit=limit,
             machine=machine,
             role=role,
+            via=via,
         )
 
         sign_in_summary.additional_properties = d
