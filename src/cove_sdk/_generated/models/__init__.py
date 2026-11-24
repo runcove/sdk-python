@@ -240,6 +240,7 @@ from .session_state import SessionState
 from .set_public_request import SetPublicRequest
 from .set_secret_request import SetSecretRequest
 from .set_tag_request import SetTagRequest
+from .set_vm_self_token_request import SetVmSelfTokenRequest
 from .set_vm_team_request import SetVmTeamRequest
 from .shadowing_route import ShadowingRoute
 from .share_entry import ShareEntry
@@ -288,6 +289,7 @@ from .vm_event import VmEvent
 from .vm_events_page import VmEventsPage
 from .vm_name_taken_body import VmNameTakenBody
 from .vm_process import VmProcess
+from .vm_self_token import VmSelfToken
 from .vm_state import VmState
 from .vm_stats import VmStats
 from .vm_summary import VmSummary
@@ -543,6 +545,7 @@ __all__ = (
     "SetPublicRequest",
     "SetSecretRequest",
     "SetTagRequest",
+    "SetVmSelfTokenRequest",
     "SetVmTeamRequest",
     "ShadowingRoute",
     "ShareEntry",
@@ -591,6 +594,7 @@ __all__ = (
     "VmEventsPage",
     "VmNameTakenBody",
     "VmProcess",
+    "VmSelfToken",
     "VmState",
     "VmStats",
     "VmSummary",
