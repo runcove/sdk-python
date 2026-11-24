@@ -21,8 +21,9 @@ class SignInSummary:
         Attributes:
             created_at (datetime.datetime):
             expires_at (datetime.datetime): When it ends if it is not used again (renewed by use).
-            hard_expires_at (datetime.datetime): When it ends whatever happens: 90 days after a CLI sign-in, 30 after
-                an agent's.
+            hard_expires_at (datetime.datetime): When it ends whatever happens: `app_max_lifetime_days` after a CLI
+                sign-in (90 by default), `agent_max_lifetime_days` after an agent's
+                (30 by default).
             id (str): The sign-in's id (`app_…`): what `DELETE /api/me/signins/{id}`
                 takes, and the audit log's `actor_key_id` for what it does.
             kind (str): `cli` (the person's own cove CLI) or `agent`.
