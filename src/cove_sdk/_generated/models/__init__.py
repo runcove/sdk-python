@@ -265,6 +265,13 @@ from .traffic_monitor_backend import TrafficMonitorBackend
 from .traffic_monitor_state import TrafficMonitorState
 from .traffic_monitor_status import TrafficMonitorStatus
 from .transfer_progress import TransferProgress
+from .trust_add_request import TrustAddRequest
+from .trust_add_response import TrustAddResponse
+from .trust_check_view import TrustCheckView
+from .trust_policy_view import TrustPolicyView
+from .trust_remove_response import TrustRemoveResponse
+from .trust_test_request import TrustTestRequest
+from .trust_test_response import TrustTestResponse
 from .try_reserve_body import TryReserveBody
 from .ttl_policy import TtlPolicy
 from .ttl_policy_view import TtlPolicyView
@@ -561,6 +568,13 @@ __all__ = (
     "TrafficMonitorState",
     "TrafficMonitorStatus",
     "TransferProgress",
+    "TrustAddRequest",
+    "TrustAddResponse",
+    "TrustCheckView",
+    "TrustPolicyView",
+    "TrustRemoveResponse",
+    "TrustTestRequest",
+    "TrustTestResponse",
     "TryReserveBody",
     "TtlPolicy",
     "TtlPolicyView",
