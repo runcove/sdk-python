@@ -104,8 +104,8 @@ def sync_detailed(
     checkpoints, and stop or hibernate it, from the VM's own network address only, and is revoked when
     the VM stops, hibernates or is deleted. Off, the token is revoked at once and removed from the
     guest. A clone of a VM with its token on has it on too, with a fresh token of its own, never a copy
-    of the parent's. Needs the VM's secrets permission; an agent's sign-in and a VM's own token are
-    refused.
+    of the parent's. Only the VM's owner switches it on, and anyone with the VM's secrets permission
+    switches it off; an agent's sign-in and a VM's own token are refused.
 
     Args:
         name (str):
@@ -147,8 +147,8 @@ def sync(
     checkpoints, and stop or hibernate it, from the VM's own network address only, and is revoked when
     the VM stops, hibernates or is deleted. Off, the token is revoked at once and removed from the
     guest. A clone of a VM with its token on has it on too, with a fresh token of its own, never a copy
-    of the parent's. Needs the VM's secrets permission; an agent's sign-in and a VM's own token are
-    refused.
+    of the parent's. Only the VM's owner switches it on, and anyone with the VM's secrets permission
+    switches it off; an agent's sign-in and a VM's own token are refused.
 
     Args:
         name (str):
@@ -185,8 +185,8 @@ async def asyncio_detailed(
     checkpoints, and stop or hibernate it, from the VM's own network address only, and is revoked when
     the VM stops, hibernates or is deleted. Off, the token is revoked at once and removed from the
     guest. A clone of a VM with its token on has it on too, with a fresh token of its own, never a copy
-    of the parent's. Needs the VM's secrets permission; an agent's sign-in and a VM's own token are
-    refused.
+    of the parent's. Only the VM's owner switches it on, and anyone with the VM's secrets permission
+    switches it off; an agent's sign-in and a VM's own token are refused.
 
     Args:
         name (str):
@@ -226,8 +226,8 @@ async def asyncio(
     checkpoints, and stop or hibernate it, from the VM's own network address only, and is revoked when
     the VM stops, hibernates or is deleted. Off, the token is revoked at once and removed from the
     guest. A clone of a VM with its token on has it on too, with a fresh token of its own, never a copy
-    of the parent's. Needs the VM's secrets permission; an agent's sign-in and a VM's own token are
-    refused.
+    of the parent's. Only the VM's owner switches it on, and anyone with the VM's secrets permission
+    switches it off; an agent's sign-in and a VM's own token are refused.
 
     Args:
         name (str):
