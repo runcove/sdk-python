@@ -20,7 +20,8 @@ class TrustPolicyView:
     answers.
 
         Attributes:
-            allow_pull_request (bool): A plain pull-request event may sign in (`pull_request_target` never).
+            allow_pull_request (bool): A plain GitHub pull-request event may sign in; other providers' pull requests never
+                do.
             created_at (datetime.datetime):
             created_by (str):
             issuer (str): The `iss` the provider's job tokens carry; an exact match.
@@ -39,7 +40,8 @@ class TrustPolicyView:
             service (str): The service identity (`svc:<name>`) that owns what the job creates.
             ttl_secs (int): How long a sign-in made under this policy lasts, seconds.
             wildcards (bool):
-            allow_events (list[str] | Unset): Events beyond the provider's defaults that may sign in.
+            allow_events (list[str] | Unset): Events beyond the provider's defaults that may sign in; `workflow_run` never
+                does.
             environment (None | str | Unset):
             workflow (None | str | Unset): The workflow that must have run, as the token names it.
     """

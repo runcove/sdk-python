@@ -137,14 +137,15 @@ def sync_detailed(
     owner's. `repo` (`owner/name`) is looked up through the provider's public API for them (a private
     repository needs `repo_id` and `owner_id` instead); the name is kept for display only, so a
     repository deleted and re-created under the old name is not trusted. Refs are exact unless
-    `allow_wildcards` allows a trailing `*`; `pull_request` events are refused unless
-    `allow_pull_request` allows a plain one, and `pull_request_target` never signs in. Only a run
-    somebody with write access started signs in by default (`push`, `workflow_dispatch`, `schedule` and
-    `release`; on GitLab `push`, `web`, `schedule` and `api`): any other event, such as a comment, an
-    issue or a triggered workflow, is refused unless `allow_events` names it. The owner is a service
-    identity (`svc:<name>`) that already exists, through a service key: it owns what the job creates and
-    is charged for it. The sign-in lasts `ttl_secs` (900 to 3600), is never renewed, and holds the
-    role's scopes with no admin or sharing scope, and no deletion beyond what it created itself.
+    `allow_wildcards` allows a trailing `*`; a plain GitHub `pull_request` needs `allow_pull_request`,
+    and Forgejo, Gitea and GitLab pull or merge requests never sign in. `pull_request_target` and
+    `workflow_run` never sign in. Only a run somebody with write access started signs in by default
+    (`push`, `workflow_dispatch`, `schedule` and `release`; on GitLab `push`, `web`, `schedule` and
+    `api`): other events, such as a comment or an issue, are refused unless `allow_events` names them,
+    except the events that never sign in. The owner is a service identity (`svc:<name>`) that already
+    exists, through a service key: it owns what the job creates and is charged for it. The sign-in lasts
+    `ttl_secs` (900 to 3600), is never renewed, and holds the role's scopes with no admin or sharing
+    scope, and no deletion beyond what it created itself.
 
     Audited as `ci_trust.added` or `ci_trust.replaced`.
 
@@ -188,14 +189,15 @@ def sync(
     owner's. `repo` (`owner/name`) is looked up through the provider's public API for them (a private
     repository needs `repo_id` and `owner_id` instead); the name is kept for display only, so a
     repository deleted and re-created under the old name is not trusted. Refs are exact unless
-    `allow_wildcards` allows a trailing `*`; `pull_request` events are refused unless
-    `allow_pull_request` allows a plain one, and `pull_request_target` never signs in. Only a run
-    somebody with write access started signs in by default (`push`, `workflow_dispatch`, `schedule` and
-    `release`; on GitLab `push`, `web`, `schedule` and `api`): any other event, such as a comment, an
-    issue or a triggered workflow, is refused unless `allow_events` names it. The owner is a service
-    identity (`svc:<name>`) that already exists, through a service key: it owns what the job creates and
-    is charged for it. The sign-in lasts `ttl_secs` (900 to 3600), is never renewed, and holds the
-    role's scopes with no admin or sharing scope, and no deletion beyond what it created itself.
+    `allow_wildcards` allows a trailing `*`; a plain GitHub `pull_request` needs `allow_pull_request`,
+    and Forgejo, Gitea and GitLab pull or merge requests never sign in. `pull_request_target` and
+    `workflow_run` never sign in. Only a run somebody with write access started signs in by default
+    (`push`, `workflow_dispatch`, `schedule` and `release`; on GitLab `push`, `web`, `schedule` and
+    `api`): other events, such as a comment or an issue, are refused unless `allow_events` names them,
+    except the events that never sign in. The owner is a service identity (`svc:<name>`) that already
+    exists, through a service key: it owns what the job creates and is charged for it. The sign-in lasts
+    `ttl_secs` (900 to 3600), is never renewed, and holds the role's scopes with no admin or sharing
+    scope, and no deletion beyond what it created itself.
 
     Audited as `ci_trust.added` or `ci_trust.replaced`.
 
@@ -234,14 +236,15 @@ async def asyncio_detailed(
     owner's. `repo` (`owner/name`) is looked up through the provider's public API for them (a private
     repository needs `repo_id` and `owner_id` instead); the name is kept for display only, so a
     repository deleted and re-created under the old name is not trusted. Refs are exact unless
-    `allow_wildcards` allows a trailing `*`; `pull_request` events are refused unless
-    `allow_pull_request` allows a plain one, and `pull_request_target` never signs in. Only a run
-    somebody with write access started signs in by default (`push`, `workflow_dispatch`, `schedule` and
-    `release`; on GitLab `push`, `web`, `schedule` and `api`): any other event, such as a comment, an
-    issue or a triggered workflow, is refused unless `allow_events` names it. The owner is a service
-    identity (`svc:<name>`) that already exists, through a service key: it owns what the job creates and
-    is charged for it. The sign-in lasts `ttl_secs` (900 to 3600), is never renewed, and holds the
-    role's scopes with no admin or sharing scope, and no deletion beyond what it created itself.
+    `allow_wildcards` allows a trailing `*`; a plain GitHub `pull_request` needs `allow_pull_request`,
+    and Forgejo, Gitea and GitLab pull or merge requests never sign in. `pull_request_target` and
+    `workflow_run` never sign in. Only a run somebody with write access started signs in by default
+    (`push`, `workflow_dispatch`, `schedule` and `release`; on GitLab `push`, `web`, `schedule` and
+    `api`): other events, such as a comment or an issue, are refused unless `allow_events` names them,
+    except the events that never sign in. The owner is a service identity (`svc:<name>`) that already
+    exists, through a service key: it owns what the job creates and is charged for it. The sign-in lasts
+    `ttl_secs` (900 to 3600), is never renewed, and holds the role's scopes with no admin or sharing
+    scope, and no deletion beyond what it created itself.
 
     Audited as `ci_trust.added` or `ci_trust.replaced`.
 
@@ -283,14 +286,15 @@ async def asyncio(
     owner's. `repo` (`owner/name`) is looked up through the provider's public API for them (a private
     repository needs `repo_id` and `owner_id` instead); the name is kept for display only, so a
     repository deleted and re-created under the old name is not trusted. Refs are exact unless
-    `allow_wildcards` allows a trailing `*`; `pull_request` events are refused unless
-    `allow_pull_request` allows a plain one, and `pull_request_target` never signs in. Only a run
-    somebody with write access started signs in by default (`push`, `workflow_dispatch`, `schedule` and
-    `release`; on GitLab `push`, `web`, `schedule` and `api`): any other event, such as a comment, an
-    issue or a triggered workflow, is refused unless `allow_events` names it. The owner is a service
-    identity (`svc:<name>`) that already exists, through a service key: it owns what the job creates and
-    is charged for it. The sign-in lasts `ttl_secs` (900 to 3600), is never renewed, and holds the
-    role's scopes with no admin or sharing scope, and no deletion beyond what it created itself.
+    `allow_wildcards` allows a trailing `*`; a plain GitHub `pull_request` needs `allow_pull_request`,
+    and Forgejo, Gitea and GitLab pull or merge requests never sign in. `pull_request_target` and
+    `workflow_run` never sign in. Only a run somebody with write access started signs in by default
+    (`push`, `workflow_dispatch`, `schedule` and `release`; on GitLab `push`, `web`, `schedule` and
+    `api`): other events, such as a comment or an issue, are refused unless `allow_events` names them,
+    except the events that never sign in. The owner is a service identity (`svc:<name>`) that already
+    exists, through a service key: it owns what the job creates and is charged for it. The sign-in lasts
+    `ttl_secs` (900 to 3600), is never renewed, and holds the role's scopes with no admin or sharing
+    scope, and no deletion beyond what it created itself.
 
     Audited as `ci_trust.added` or `ci_trust.replaced`.
 

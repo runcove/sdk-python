@@ -22,7 +22,9 @@ class TrustAddRequest:
         allow_events (list[str] | Unset): Events beyond the provider's defaults (GitHub, Forgejo and Gitea:
             `push`, `workflow_dispatch`, `schedule`, `release`; GitLab: `push`,
             `web`, `schedule`, `api`) that may sign in under this policy.
-        allow_pull_request (bool | Unset): Let a plain pull-request event sign in.
+            `workflow_run` and `pull_request_target` can never be allowed.
+        allow_pull_request (bool | Unset): Let a plain GitHub pull-request event sign in; other providers' pull requests
+            never do.
         allow_wildcards (bool | Unset): Allow a trailing `*` in a ref.
         environment (None | str | Unset):
         issuer (None | str | Unset): The provider's issuer address. Left out, GitHub and GitLab.com use
