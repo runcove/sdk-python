@@ -163,21 +163,18 @@ def sync_detailed(
     be listed, gets `warpgate_admin_roles_error`, a failed item naming it, since with it they can still
     give themselves access to this instance's targets and a Warpgate admin must remove it. A user that
     could not be deleted is a failed item too; so is, deleting nothing, the user that owns Cove's own
-    Warpgate token, or a name several users share regardless of case. A Warpgate user whose name differs
-    only in letter case from the offboarded name and is another live Cove user's is left alone, with its
-    keys, tickets and sessions, and `warpgate_user` is a failed item naming it; so it is when that could
-    not be checked. The credential step then runs once more, so a key, webhook or share such a session
-    created in between is ended and reported too; if that sweep fails, `second_sweep_error` says why, a
-    failed item. Then they are removed from every team they belong to, every secret in their own (user)
-    scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
-    own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
-    transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
-    `second_sweep_error`, or a `warpgate_admin_roles_error`.
+    Warpgate token, or a name several users share regardless of case. The credential step then runs once
+    more, so a key, webhook or share such a session created in between is ended and reported too; if
+    that sweep fails, `second_sweep_error` says why, a failed item. Then they are removed from every
+    team they belong to, every secret in their own (user) scope is deleted (team, project and VM secrets
+    stay with the team, project or VM), and every VM they own is stopped, under its lifecycle lock and
+    as read again under it: one in the middle of a transition then is not touched and is a failed item.
+    VMs are never deleted or reassigned. On a host with the secrets feature off, the secrets entry is
+    one failed item (`name` `*`, `secrets feature disabled; nothing deleted`). A failure of one of these
+    items is reported in its entry and does not stop the others, so the response is 200 even when some
+    items failed; run the call again to retry them. A failed item is an entry with `ok` false, a VM
+    whose `outcome` is `failed`, a `warpgate_role` or `warpgate_user` whose `outcome` is `failed`, any
+    `cli_sessions_failed` entry, a `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
     to Warpgate (it only names the Warpgate role and user it would delete, lists their keys, tickets and
@@ -276,21 +273,18 @@ def sync(
     be listed, gets `warpgate_admin_roles_error`, a failed item naming it, since with it they can still
     give themselves access to this instance's targets and a Warpgate admin must remove it. A user that
     could not be deleted is a failed item too; so is, deleting nothing, the user that owns Cove's own
-    Warpgate token, or a name several users share regardless of case. A Warpgate user whose name differs
-    only in letter case from the offboarded name and is another live Cove user's is left alone, with its
-    keys, tickets and sessions, and `warpgate_user` is a failed item naming it; so it is when that could
-    not be checked. The credential step then runs once more, so a key, webhook or share such a session
-    created in between is ended and reported too; if that sweep fails, `second_sweep_error` says why, a
-    failed item. Then they are removed from every team they belong to, every secret in their own (user)
-    scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
-    own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
-    transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
-    `second_sweep_error`, or a `warpgate_admin_roles_error`.
+    Warpgate token, or a name several users share regardless of case. The credential step then runs once
+    more, so a key, webhook or share such a session created in between is ended and reported too; if
+    that sweep fails, `second_sweep_error` says why, a failed item. Then they are removed from every
+    team they belong to, every secret in their own (user) scope is deleted (team, project and VM secrets
+    stay with the team, project or VM), and every VM they own is stopped, under its lifecycle lock and
+    as read again under it: one in the middle of a transition then is not touched and is a failed item.
+    VMs are never deleted or reassigned. On a host with the secrets feature off, the secrets entry is
+    one failed item (`name` `*`, `secrets feature disabled; nothing deleted`). A failure of one of these
+    items is reported in its entry and does not stop the others, so the response is 200 even when some
+    items failed; run the call again to retry them. A failed item is an entry with `ok` false, a VM
+    whose `outcome` is `failed`, a `warpgate_role` or `warpgate_user` whose `outcome` is `failed`, any
+    `cli_sessions_failed` entry, a `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
     to Warpgate (it only names the Warpgate role and user it would delete, lists their keys, tickets and
@@ -384,21 +378,18 @@ async def asyncio_detailed(
     be listed, gets `warpgate_admin_roles_error`, a failed item naming it, since with it they can still
     give themselves access to this instance's targets and a Warpgate admin must remove it. A user that
     could not be deleted is a failed item too; so is, deleting nothing, the user that owns Cove's own
-    Warpgate token, or a name several users share regardless of case. A Warpgate user whose name differs
-    only in letter case from the offboarded name and is another live Cove user's is left alone, with its
-    keys, tickets and sessions, and `warpgate_user` is a failed item naming it; so it is when that could
-    not be checked. The credential step then runs once more, so a key, webhook or share such a session
-    created in between is ended and reported too; if that sweep fails, `second_sweep_error` says why, a
-    failed item. Then they are removed from every team they belong to, every secret in their own (user)
-    scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
-    own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
-    transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
-    `second_sweep_error`, or a `warpgate_admin_roles_error`.
+    Warpgate token, or a name several users share regardless of case. The credential step then runs once
+    more, so a key, webhook or share such a session created in between is ended and reported too; if
+    that sweep fails, `second_sweep_error` says why, a failed item. Then they are removed from every
+    team they belong to, every secret in their own (user) scope is deleted (team, project and VM secrets
+    stay with the team, project or VM), and every VM they own is stopped, under its lifecycle lock and
+    as read again under it: one in the middle of a transition then is not touched and is a failed item.
+    VMs are never deleted or reassigned. On a host with the secrets feature off, the secrets entry is
+    one failed item (`name` `*`, `secrets feature disabled; nothing deleted`). A failure of one of these
+    items is reported in its entry and does not stop the others, so the response is 200 even when some
+    items failed; run the call again to retry them. A failed item is an entry with `ok` false, a VM
+    whose `outcome` is `failed`, a `warpgate_role` or `warpgate_user` whose `outcome` is `failed`, any
+    `cli_sessions_failed` entry, a `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
     to Warpgate (it only names the Warpgate role and user it would delete, lists their keys, tickets and
@@ -495,21 +486,18 @@ async def asyncio(
     be listed, gets `warpgate_admin_roles_error`, a failed item naming it, since with it they can still
     give themselves access to this instance's targets and a Warpgate admin must remove it. A user that
     could not be deleted is a failed item too; so is, deleting nothing, the user that owns Cove's own
-    Warpgate token, or a name several users share regardless of case. A Warpgate user whose name differs
-    only in letter case from the offboarded name and is another live Cove user's is left alone, with its
-    keys, tickets and sessions, and `warpgate_user` is a failed item naming it; so it is when that could
-    not be checked. The credential step then runs once more, so a key, webhook or share such a session
-    created in between is ended and reported too; if that sweep fails, `second_sweep_error` says why, a
-    failed item. Then they are removed from every team they belong to, every secret in their own (user)
-    scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
-    own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
-    transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
-    `second_sweep_error`, or a `warpgate_admin_roles_error`.
+    Warpgate token, or a name several users share regardless of case. The credential step then runs once
+    more, so a key, webhook or share such a session created in between is ended and reported too; if
+    that sweep fails, `second_sweep_error` says why, a failed item. Then they are removed from every
+    team they belong to, every secret in their own (user) scope is deleted (team, project and VM secrets
+    stay with the team, project or VM), and every VM they own is stopped, under its lifecycle lock and
+    as read again under it: one in the middle of a transition then is not touched and is a failed item.
+    VMs are never deleted or reassigned. On a host with the secrets feature off, the secrets entry is
+    one failed item (`name` `*`, `secrets feature disabled; nothing deleted`). A failure of one of these
+    items is reported in its entry and does not stop the others, so the response is 200 even when some
+    items failed; run the call again to retry them. A failed item is an entry with `ok` false, a VM
+    whose `outcome` is `failed`, a `warpgate_role` or `warpgate_user` whose `outcome` is `failed`, any
+    `cli_sessions_failed` entry, a `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
     to Warpgate (it only names the Warpgate role and user it would delete, lists their keys, tickets and
