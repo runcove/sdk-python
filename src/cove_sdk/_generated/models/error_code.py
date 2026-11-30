@@ -54,6 +54,7 @@ class ErrorCode(StrEnum):
     TOO_MANY_TAGS = "too_many_tags"
     UNAVAILABLE = "unavailable"
     UNKNOWN_IMAGE = "unknown_image"
+    UPLOAD_STALLED = "upload_stalled"
     USER_DISABLED = "user_disabled"
     USER_NEVER_SIGNED_IN = "user_never_signed_in"
     USER_NOT_PROVISIONED = "user_not_provisioned"
