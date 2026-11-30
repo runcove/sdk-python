@@ -27,7 +27,14 @@ class OffboardWarpgateUser:
             outcome (OffboardWarpgateUserOutcome): What happened to the user's Warpgate user. The server sends only
                 `deleted`, `not_found` or `failed`. It never sends `unknown`: that is how a
                 client reads an outcome newer than itself, and it counts as a failure.
-            error (None | str | Unset): Why finding or deleting the user failed, when `outcome` is `failed`.
+            error (None | str | Unset): Why finding or deleting the user failed, or why another spelling of
+                the name was left alone, when `outcome` is `failed`. A Warpgate user
+                whose name differs only in letter case may belong to another Cove
+                user, or that could not be checked: it is then left untouched, and the
+                run stays failed on every re-run while that holds. When the note says
+                "their Warpgate user <id> was deleted" (a dry run: "would be
+                deleted"), the user itself was deleted (or would be) and `failed` is
+                only about the other spelling.
             id (None | str | Unset): Warpgate's id of the user, when Warpgate has one for them.
     """
 
