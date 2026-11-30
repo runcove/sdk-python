@@ -8,24 +8,14 @@ from ...client import AuthenticatedClient, Client
 from ...models.api_error import ApiError
 from ...models.cli_too_old_body import CliTooOldBody
 from ...models.scope_denied_body import ScopeDeniedBody
-from ...types import UNSET, Response, Unset
+from ...types import Response
 
 
-def _get_kwargs(
-    *,
-    include: str | Unset = UNSET,
-) -> dict[str, Any]:
-
-    params: dict[str, Any] = {}
-
-    params["include"] = include
-
-    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+def _get_kwargs() -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/api/lifecycle-events",
-        "params": params,
     }
 
     return _kwargs
@@ -78,7 +68,6 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    include: str | Unset = UNSET,
 ) -> Response[ApiError | CliTooOldBody | ScopeDeniedBody | str]:
     """Lifecycle event stream (SSE)
 
@@ -88,19 +77,12 @@ def sync_detailed(
     Scoped to what the caller may see: administrators receive the whole fleet, everyone else receives
     only events for VMs they owned at subscription time. The owned set is snapshotted when the stream
     opens, so a VM created after that does not appear on an already-open stream; reconnect to pick it
-    up. With `?include=team` a member also receives the events of the VMs of teams they are a member of
-    at the moment of each event, which are not snapshotted: a member removed from a team stops receiving
-    its events at once, and the team's `vm.team_attributed` and `vm.team_detached` events reach its
-    current members. The parameter is opt-in so that a client that does not ask for it sees what it
-    always saw. Any other `include` value is a 400 `validation_failed` with `field: "include"`.
+    up.
 
     Distinct from `GET /api/vms/events`, which carries raw state-machine transitions rather than typed
     lifecycle events.
 
     Served on every listener, including the external API listener (needs `vms:read`).
-
-    Args:
-        include (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,9 +92,7 @@ def sync_detailed(
         Response[ApiError | CliTooOldBody | ScopeDeniedBody | str]
     """
 
-    kwargs = _get_kwargs(
-        include=include,
-    )
+    kwargs = _get_kwargs()
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -124,7 +104,6 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    include: str | Unset = UNSET,
 ) -> ApiError | CliTooOldBody | ScopeDeniedBody | str | None:
     """Lifecycle event stream (SSE)
 
@@ -134,19 +113,12 @@ def sync(
     Scoped to what the caller may see: administrators receive the whole fleet, everyone else receives
     only events for VMs they owned at subscription time. The owned set is snapshotted when the stream
     opens, so a VM created after that does not appear on an already-open stream; reconnect to pick it
-    up. With `?include=team` a member also receives the events of the VMs of teams they are a member of
-    at the moment of each event, which are not snapshotted: a member removed from a team stops receiving
-    its events at once, and the team's `vm.team_attributed` and `vm.team_detached` events reach its
-    current members. The parameter is opt-in so that a client that does not ask for it sees what it
-    always saw. Any other `include` value is a 400 `validation_failed` with `field: "include"`.
+    up.
 
     Distinct from `GET /api/vms/events`, which carries raw state-machine transitions rather than typed
     lifecycle events.
 
     Served on every listener, including the external API listener (needs `vms:read`).
-
-    Args:
-        include (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,14 +130,12 @@ def sync(
 
     return sync_detailed(
         client=client,
-        include=include,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    include: str | Unset = UNSET,
 ) -> Response[ApiError | CliTooOldBody | ScopeDeniedBody | str]:
     """Lifecycle event stream (SSE)
 
@@ -175,19 +145,12 @@ async def asyncio_detailed(
     Scoped to what the caller may see: administrators receive the whole fleet, everyone else receives
     only events for VMs they owned at subscription time. The owned set is snapshotted when the stream
     opens, so a VM created after that does not appear on an already-open stream; reconnect to pick it
-    up. With `?include=team` a member also receives the events of the VMs of teams they are a member of
-    at the moment of each event, which are not snapshotted: a member removed from a team stops receiving
-    its events at once, and the team's `vm.team_attributed` and `vm.team_detached` events reach its
-    current members. The parameter is opt-in so that a client that does not ask for it sees what it
-    always saw. Any other `include` value is a 400 `validation_failed` with `field: "include"`.
+    up.
 
     Distinct from `GET /api/vms/events`, which carries raw state-machine transitions rather than typed
     lifecycle events.
 
     Served on every listener, including the external API listener (needs `vms:read`).
-
-    Args:
-        include (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,9 +160,7 @@ async def asyncio_detailed(
         Response[ApiError | CliTooOldBody | ScopeDeniedBody | str]
     """
 
-    kwargs = _get_kwargs(
-        include=include,
-    )
+    kwargs = _get_kwargs()
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -209,7 +170,6 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    include: str | Unset = UNSET,
 ) -> ApiError | CliTooOldBody | ScopeDeniedBody | str | None:
     """Lifecycle event stream (SSE)
 
@@ -219,19 +179,12 @@ async def asyncio(
     Scoped to what the caller may see: administrators receive the whole fleet, everyone else receives
     only events for VMs they owned at subscription time. The owned set is snapshotted when the stream
     opens, so a VM created after that does not appear on an already-open stream; reconnect to pick it
-    up. With `?include=team` a member also receives the events of the VMs of teams they are a member of
-    at the moment of each event, which are not snapshotted: a member removed from a team stops receiving
-    its events at once, and the team's `vm.team_attributed` and `vm.team_detached` events reach its
-    current members. The parameter is opt-in so that a client that does not ask for it sees what it
-    always saw. Any other `include` value is a 400 `validation_failed` with `field: "include"`.
+    up.
 
     Distinct from `GET /api/vms/events`, which carries raw state-machine transitions rather than typed
     lifecycle events.
 
     Served on every listener, including the external API listener (needs `vms:read`).
-
-    Args:
-        include (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -244,6 +197,5 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
-            include=include,
         )
     ).parsed
