@@ -37,6 +37,7 @@ from .errors import (
     ServerError,
     UnavailableError,
     UpgradeRequiredError,
+    UploadStalledError,
     ValidationError,
     VmFileNotFoundError,
 )
@@ -99,6 +100,7 @@ __all__ = [
     "TicketAuth",
     "UnavailableError",
     "UpgradeRequiredError",
+    "UploadStalledError",
     "ValidationError",
     "VmEvent",
     "VmFileNotFoundError",
