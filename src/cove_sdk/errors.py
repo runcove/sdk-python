@@ -228,6 +228,12 @@ class FileNotRegularError(ValidationError):
     symlink (symlinks are refused, never followed)."""
 
 
+class UploadStalledError(CoveAPIError):
+    """408 ``upload_stalled``: the host gave up on an upload because the request body stopped
+    arriving. Nothing was committed. The host does not retry it for you, and neither does
+    ``cove cp``: the sender stalled, so look at the sending side before trying again."""
+
+
 class UnavailableError(ServerError):
     """503 ``unavailable``: something the operation depends on is not available right now; the
     message says what. For file transfer: the guest agent connection was lost or timed out, or the
@@ -299,6 +305,7 @@ _CODE: dict[str, tuple[int, type[CoveAPIError]]] = {
     "file_path_denied": (403, FilePathDeniedError),
     "file_not_found": (404, VmFileNotFoundError),
     "file_not_regular": (422, FileNotRegularError),
+    "upload_stalled": (408, UploadStalledError),
     "unavailable": (503, UnavailableError),
 }
 

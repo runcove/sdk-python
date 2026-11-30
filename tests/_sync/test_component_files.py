@@ -27,6 +27,7 @@ from cove_sdk import (
     PermissionDeniedError,
     ServerError,
     UnavailableError,
+    UploadStalledError,
     ValidationError,
     VmFileNotFoundError,
     VmFileStat,
@@ -332,6 +333,7 @@ def test_component_files_download_errors_map_to_file_error_classes() -> None:
         (404, "file_not_found", VmFileNotFoundError),
         (404, "vm_not_found", NotFoundError),
         (503, "unavailable", UnavailableError),
+        (408, "upload_stalled", UploadStalledError),
     ]
     for status, code, cls in cases:
         _, vms = _vms(_error(status, code))
@@ -347,6 +349,7 @@ def test_component_files_error_classes_extend_their_status_class() -> None:
     assert issubclass(FileNotRegularError, ValidationError)
     assert issubclass(VmFileNotFoundError, NotFoundError)
     assert issubclass(UnavailableError, ServerError)
+    assert issubclass(UploadStalledError, CoveAPIError)
 
 
 # -- upload --------------------------------------------------------------------------------------
