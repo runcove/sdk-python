@@ -12,7 +12,6 @@ from ..._generated.api.meta import (
     get_me,
     get_openapi_document,
     health,
-    list_my_sign_ins,
     list_sessions,
     list_ssh_keys,
     list_users,
@@ -26,7 +25,6 @@ from ..._generated.models import (
     HealthResponse,
     ProfileSummary,
     Session,
-    SignInSummary,
     SshKey,
     WhoamiResponse,
 )
@@ -89,18 +87,6 @@ class Meta:
         """
         result = self._t.call(list_sessions, timeout=timeout)
         return cast(builtins.list[Session], result)
-
-    @operation("listMySignIns")
-    def sign_ins(
-        self, *, timeout: CallTimeout = CLIENT_DEFAULT
-    ) -> builtins.list[SignInSummary]:
-        """The caller's live sign-ins, newest first: their own CLI on each machine and each agent they approved.
-
-        No scope beyond a valid credential. A team key, a service key or an agent's sign-in gets
-        404. Revoking one is not served on the bearer listener.
-        """
-        result = self._t.call(list_my_sign_ins, timeout=timeout)
-        return cast(builtins.list[SignInSummary], result)
 
     @operation("getCliStatus")
     def cli_status(self, *, timeout: CallTimeout = CLIENT_DEFAULT) -> CliStatusResponse:

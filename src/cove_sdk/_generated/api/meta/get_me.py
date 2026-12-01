@@ -91,10 +91,6 @@ def sync_detailed(
     the team's admin. Filled for a person (a signed-in session or a personal key); empty for a team key,
     a service key or a connected app. It answers where to go, it is not a permission.
 
-    For an agent's sign-in (a `cvs_` token) the body names the person and the sign-in's own scopes only:
-    no roles, keys or CLI tickets, zero quota use and no team quotas, since the person's quota use
-    counts VMs outside its limit.
-
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -142,10 +138,6 @@ def sync(
     the team's admin. Filled for a person (a signed-in session or a personal key); empty for a team key,
     a service key or a connected app. It answers where to go, it is not a permission.
 
-    For an agent's sign-in (a `cvs_` token) the body names the person and the sign-in's own scopes only:
-    no roles, keys or CLI tickets, zero quota use and no team quotas, since the person's quota use
-    counts VMs outside its limit.
-
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -188,10 +180,6 @@ async def asyncio_detailed(
     The body also carries `team_admin_of`: the names of the teams whose keys the caller can manage as
     the team's admin. Filled for a person (a signed-in session or a personal key); empty for a team key,
     a service key or a connected app. It answers where to go, it is not a permission.
-
-    For an agent's sign-in (a `cvs_` token) the body names the person and the sign-in's own scopes only:
-    no roles, keys or CLI tickets, zero quota use and no team quotas, since the person's quota use
-    counts VMs outside its limit.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,10 +225,6 @@ async def asyncio(
     The body also carries `team_admin_of`: the names of the teams whose keys the caller can manage as
     the team's admin. Filled for a person (a signed-in session or a personal key); empty for a team key,
     a service key or a connected app. It answers where to go, it is not a permission.
-
-    For an agent's sign-in (a `cvs_` token) the body names the person and the sign-in's own scopes only:
-    no roles, keys or CLI tickets, zero quota use and no team quotas, since the person's quota use
-    counts VMs outside its limit.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

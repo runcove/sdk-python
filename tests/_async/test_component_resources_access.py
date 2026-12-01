@@ -29,7 +29,6 @@ from cove_sdk._generated.models import (
     RotateWebhookSecretResponse,
     ScopedImportResult,
     SecretEntryDto,
-    SignInSummary,
     SshKey,
     VmCountResult,
     WebhookDelivery,
@@ -346,22 +345,6 @@ async def test_component_meta_round_trips() -> None:
             "/api/me/keys",
             (200, [{"abbreviated": "ssh-ed25519 AAA…", "id": "s1", "label": "laptop"}]),
         )
-        .on(
-            "GET",
-            "/api/me/signins",
-            (
-                200,
-                [
-                    {
-                        "created_at": "2026-11-01T10:00:00Z",
-                        "expires_at": "2026-11-08T10:00:00Z",
-                        "hard_expires_at": "2027-01-30T10:00:00Z",
-                        "id": "app_1",
-                        "kind": "cli",
-                    }
-                ],
-            ),
-        )
         .on("GET", "/api/me/cli-status", (200, {"has_cli_ticket": True}))
     )
     meta = Meta(_t(api))
@@ -375,8 +358,6 @@ async def test_component_meta_round_trips() -> None:
     assert isinstance(me, ProfileSummary) and me.roles == ["user"]
     keys = await meta.me_keys()
     assert isinstance(keys[0], SshKey) and keys[0].label == "laptop"
-    sign_ins = await meta.sign_ins()
-    assert isinstance(sign_ins[0], SignInSummary) and sign_ins[0].id == "app_1"
     status = await meta.cli_status()
     assert isinstance(status, CliStatusResponse) and status.has_cli_ticket
     assert [r.url.path for r in api.seen] == [
@@ -385,6 +366,5 @@ async def test_component_meta_round_trips() -> None:
         "/api/whoami",
         "/api/me",
         "/api/me/keys",
-        "/api/me/signins",
         "/api/me/cli-status",
     ]

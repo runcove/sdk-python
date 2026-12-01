@@ -31,7 +31,8 @@ class WebhookSubscription:
             consec_fail_count (int):
             created_at (datetime.datetime):
             events (list[str]): Sorted event-kind strings the subscription matches (exact-match
-                dispatch, e.g. `"vm.stopped"`). `keys.*` kinds are rejected at creation.
+                dispatch, e.g. `"vm.stopped"`). The audit-log-only kinds (`keys.*` and
+                `warpgate.statement_pin`) are rejected at creation.
             id (UUID): UUID v7, internal row identity.
             owner_username (str):
             scope (WebhookScope): Wire shape of [`Subscription`]`.scope`, as hand-built by
