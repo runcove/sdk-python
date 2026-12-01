@@ -127,7 +127,7 @@ def sync_detailed(
      The `secret` (`whsec_<64 hex>`) is returned exactly once, in this response — capture it now. There
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
-    kind (e.g. `vm.stopped`); the audit-log-only kinds (`keys.*` and `warpgate.statement_pin`) are
+    kind (e.g. `vm.stopped`); the administrator-only kinds (`keys.*` and `warpgate.statement_pin`) are
     rejected with 422. A server-wide subscription (`scope=server`) receives every user's events, so it
     is admin-only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
@@ -164,7 +164,7 @@ def sync(
      The `secret` (`whsec_<64 hex>`) is returned exactly once, in this response — capture it now. There
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
-    kind (e.g. `vm.stopped`); the audit-log-only kinds (`keys.*` and `warpgate.statement_pin`) are
+    kind (e.g. `vm.stopped`); the administrator-only kinds (`keys.*` and `warpgate.statement_pin`) are
     rejected with 422. A server-wide subscription (`scope=server`) receives every user's events, so it
     is admin-only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
@@ -196,7 +196,7 @@ async def asyncio_detailed(
      The `secret` (`whsec_<64 hex>`) is returned exactly once, in this response — capture it now. There
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
-    kind (e.g. `vm.stopped`); the audit-log-only kinds (`keys.*` and `warpgate.statement_pin`) are
+    kind (e.g. `vm.stopped`); the administrator-only kinds (`keys.*` and `warpgate.statement_pin`) are
     rejected with 422. A server-wide subscription (`scope=server`) receives every user's events, so it
     is admin-only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
@@ -231,7 +231,7 @@ async def asyncio(
      The `secret` (`whsec_<64 hex>`) is returned exactly once, in this response — capture it now. There
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
-    kind (e.g. `vm.stopped`); the audit-log-only kinds (`keys.*` and `warpgate.statement_pin`) are
+    kind (e.g. `vm.stopped`); the administrator-only kinds (`keys.*` and `warpgate.statement_pin`) are
     rejected with 422. A server-wide subscription (`scope=server`) receives every user's events, so it
     is admin-only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
