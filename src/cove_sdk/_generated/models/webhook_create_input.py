@@ -23,7 +23,7 @@ class WebhookCreateInput:
 
     Attributes:
         events (list[str]): Event kind strings to subscribe to. `"server"` scope is scanned for
-            exact-match strings (e.g. `"vm.stopped"`); the administrator-only kinds
+            exact-match strings (e.g. `"vm.stopped"`); the kinds never sent to a webhook
             (`keys.*` and `warpgate.statement_pin`) are rejected.
         scope (str): `"server"` or `"vm"`.
         url (str):
