@@ -158,6 +158,7 @@ from .offboard_cli_session import OffboardCliSession
 from .offboard_connected_app import OffboardConnectedApp
 from .offboard_left_behind import OffboardLeftBehind
 from .offboard_minted_key import OffboardMintedKey
+from .offboard_other_spelling import OffboardOtherSpelling
 from .offboard_port_invite import OffboardPortInvite
 from .offboard_secret import OffboardSecret
 from .offboard_service_key import OffboardServiceKey
@@ -463,6 +464,7 @@ __all__ = (
     "OffboardConnectedApp",
     "OffboardLeftBehind",
     "OffboardMintedKey",
+    "OffboardOtherSpelling",
     "OffboardPortInvite",
     "OffboardSecret",
     "OffboardServiceKey",
