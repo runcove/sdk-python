@@ -70,11 +70,16 @@ class VmSummary:
             the same field in the VM's detail says. Sent only when
             true; absent from a Linux daemon and from older daemons, which read
             as false.
+        owner (None | str | Unset): The VM's owner, when it is not the caller's: sent only by
+            `GET /api/vms?include=team`, for a teammate's VM. Absent otherwise and
+            from older daemons.
         share_count (int | Unset): Number of active shares (grants) on this VM — user + team subjects.
             `0` when unshared or on legacy daemons; the owned-VM
             list row renders a "shared" badge when `> 0`. `#[serde(default)]` so
             older daemons deserialize cleanly.
         tags (VmSummaryTags | Unset): Tags on this VM. Absent on legacy daemons → empty map.
+        team (None | str | Unset): The name of the team a VM of `?include=team` belongs to. Absent
+            otherwise and from older daemons.
     """
 
     image: str
@@ -86,8 +91,10 @@ class VmSummary:
     degraded_reason: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     network_policy_needs_restart: bool | Unset = UNSET
+    owner: None | str | Unset = UNSET
     share_count: int | Unset = UNSET
     tags: VmSummaryTags | Unset = UNSET
+    team: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -125,11 +132,23 @@ class VmSummary:
 
         network_policy_needs_restart = self.network_policy_needs_restart
 
+        owner: None | str | Unset
+        if isinstance(self.owner, Unset):
+            owner = UNSET
+        else:
+            owner = self.owner
+
         share_count = self.share_count
 
         tags: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags.to_dict()
+
+        team: None | str | Unset
+        if isinstance(self.team, Unset):
+            team = UNSET
+        else:
+            team = self.team
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -152,10 +171,14 @@ class VmSummary:
             field_dict["ip_address"] = ip_address
         if network_policy_needs_restart is not UNSET:
             field_dict["network_policy_needs_restart"] = network_policy_needs_restart
+        if owner is not UNSET:
+            field_dict["owner"] = owner
         if share_count is not UNSET:
             field_dict["share_count"] = share_count
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if team is not UNSET:
+            field_dict["team"] = team
 
         return field_dict
 
@@ -210,6 +233,15 @@ class VmSummary:
 
         network_policy_needs_restart = d.pop("network_policy_needs_restart", UNSET)
 
+        def _parse_owner(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner = _parse_owner(d.pop("owner", UNSET))
+
         share_count = d.pop("share_count", UNSET)
 
         _tags = d.pop("tags", UNSET)
@@ -218,6 +250,15 @@ class VmSummary:
             tags = UNSET
         else:
             tags = VmSummaryTags.from_dict(_tags)
+
+        def _parse_team(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        team = _parse_team(d.pop("team", UNSET))
 
         vm_summary = cls(
             image=image,
@@ -229,8 +270,10 @@ class VmSummary:
             degraded_reason=degraded_reason,
             ip_address=ip_address,
             network_policy_needs_restart=network_policy_needs_restart,
+            owner=owner,
             share_count=share_count,
             tags=tags,
+            team=team,
         )
 
         vm_summary.additional_properties = d
