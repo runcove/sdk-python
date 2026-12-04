@@ -14,5 +14,13 @@ NOT_YET_WRAPPED: frozenset[str] = frozenset(
         # generated types and tests, which is a pull request of its own.
         "deleteTeamAdmin",
         "putTeamAdmin",
+        # The trust-policy and VM self-token operations are served on the bearer listener but not yet wrapped by
+        # the SDK: each needs a method in both clients, generated types and tests, which is a pull request of its own.
+        "deleteTrustPolicy",
+        "getVmSelfToken",
+        "listTrustPolicies",
+        "putTrustPolicy",
+        "setVmSelfToken",
+        "testTrustPolicy",
     }
 )
