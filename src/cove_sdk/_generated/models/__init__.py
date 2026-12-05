@@ -262,9 +262,6 @@ from .team_member_entry import TeamMemberEntry
 from .team_quota import TeamQuota
 from .team_role_change_response import TeamRoleChangeResponse
 from .team_summary import TeamSummary
-from .team_vm import TeamVm
-from .team_vm_page import TeamVmPage
-from .team_vm_tags import TeamVmTags
 from .test_delivery_result import TestDeliveryResult
 from .traffic_monitor_backend import TrafficMonitorBackend
 from .traffic_monitor_state import TrafficMonitorState
@@ -571,9 +568,6 @@ __all__ = (
     "TeamQuota",
     "TeamRoleChangeResponse",
     "TeamSummary",
-    "TeamVm",
-    "TeamVmPage",
-    "TeamVmTags",
     "TestDeliveryResult",
     "TrafficMonitorBackend",
     "TrafficMonitorState",

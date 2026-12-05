@@ -10,7 +10,6 @@ from cove_sdk._generated.models import (
     TeamDeleteOutcome,
     TeamMemberEntry,
     TeamSummary,
-    TeamVmPage,
 )
 from cove_sdk.auth import BearerAuth
 from cove_sdk.errors import CoveError
@@ -95,53 +94,3 @@ async def test_component_teams_refuse_dot_segments() -> None:
 async def test_component_teams_names_are_encoded_as_one_segment() -> None:
     api = Api().on("GET", "/api/teams/a%2Fb/members", (200, []))
     assert await Teams(_t(api)).members("a/b") == []
-
-
-async def test_component_teams_vms_reads_one_page_with_the_teams_quota() -> None:
-    page = {
-        "team": "eng",
-        "quota": {
-            "team_id": "t1",
-            "team_name": "eng",
-            "vcpus": {"max": 8, "current": 2},
-            "ram_mb": {"max": 16384, "current": 2048},
-            "vm_count": {"max": 4, "current": 1},
-            "disk_gb": {"max": 100, "current": 20},
-        },
-        "vms": [
-            {
-                "name": "box",
-                "owner": "team:eng",
-                "team": "eng",
-                "state": "running",
-                "image": "ubuntu",
-                "tags": {"env": "dev"},
-            }
-        ],
-        "next_cursor": "c2",
-    }
-    api = Api().on("GET", "/api/teams/eng/vms", (200, page))
-    out = await Teams(_t(api)).vms(
-        "eng", state="running", tag=["env=dev", "k=v"], limit=10, cursor="c1"
-    )
-    assert out.quota.vm_count.current == 1 and out.quota.vm_count.max_ == 4
-    assert isinstance(out, TeamVmPage)
-    assert out.team == "eng" and out.next_cursor == "c2"
-    assert out.vms[0].name == "box" and out.vms[0].tags["env"] == "dev"
-    assert (api.last.method, api.last.url.path) == ("GET", "/api/teams/eng/vms")
-    assert sorted(api.last.url.params.multi_items()) == [
-        ("cursor", "c1"),
-        ("limit", "10"),
-        ("state", "running"),
-        ("tag", "env=dev"),
-        ("tag", "k=v"),
-    ]
-    await Teams(_t(api)).vms("eng", tag="env=dev")
-    assert api.last.url.params.multi_items() == [("tag", "env=dev")]
-
-
-async def test_component_teams_vms_refuses_a_dot_segment() -> None:
-    api = Api()
-    with pytest.raises(CoveError):
-        await Teams(_t(api)).vms("..")
-    assert api.seen == []
