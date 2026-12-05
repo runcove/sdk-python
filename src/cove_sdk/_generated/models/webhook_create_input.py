@@ -23,7 +23,8 @@ class WebhookCreateInput:
 
     Attributes:
         events (list[str]): Event kind strings to subscribe to. `"server"` scope is scanned for
-            exact-match strings (e.g. `"vm.stopped"`); `keys.*` kinds are rejected.
+            exact-match strings (e.g. `"vm.stopped"`); the kinds never sent to a webhook
+            (`keys.*`, `warpgate.statement_pin` and `warpgate.session_statement`) are rejected.
         scope (str): `"server"` or `"vm"`.
         url (str):
         allowed_subnets (None | str | Unset): CSV of CIDR overrides for SSRF guard.
