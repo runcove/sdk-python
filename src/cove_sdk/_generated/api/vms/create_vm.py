@@ -401,9 +401,8 @@ def sync_detailed(
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
     or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
+    Warpgate's admin host. A name outside the rule, one in the reserved prefix, the reserved name, or
+    one held by a bastion target this server may not take over, is refused with **400**
     `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
@@ -485,9 +484,8 @@ def sync(
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
     or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
+    Warpgate's admin host. A name outside the rule, one in the reserved prefix, the reserved name, or
+    one held by a bastion target this server may not take over, is refused with **400**
     `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
@@ -563,9 +561,8 @@ async def asyncio_detailed(
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
     or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
+    Warpgate's admin host. A name outside the rule, one in the reserved prefix, the reserved name, or
+    one held by a bastion target this server may not take over, is refused with **400**
     `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
@@ -645,9 +642,8 @@ async def asyncio(
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
     or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
+    Warpgate's admin host. A name outside the rule, one in the reserved prefix, the reserved name, or
+    one held by a bastion target this server may not take over, is refused with **400**
     `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
