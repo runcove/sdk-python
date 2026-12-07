@@ -9,8 +9,10 @@ acts as the user only.
 from __future__ import annotations
 
 import builtins
+from collections.abc import Sequence
 from typing import cast
 
+from ..._args import opt
 from ..._generated.api.meta import (
     create_team,
     create_team_member,
@@ -19,6 +21,7 @@ from ..._generated.api.meta import (
     list_team_members,
     list_teams,
 )
+from ..._generated.api.vms import list_team_vms
 from ..._generated.models import (
     AddMemberRequest,
     CreateTeamRequest,
@@ -26,6 +29,7 @@ from ..._generated.models import (
     TeamDeleteOutcome,
     TeamMemberEntry,
     TeamSummary,
+    TeamVmPage,
 )
 from ..._operations import operation
 from .._transport import CLIENT_DEFAULT, SyncCoveTransport, CallTimeout
@@ -108,3 +112,40 @@ class Teams:
             timeout=timeout,
         )
         return cast(RemoveMemberOutcome, out)
+
+    @operation("listTeamVms")
+    def vms(
+        self,
+        name: str,
+        *,
+        state: str | None = None,
+        tag: str | Sequence[str] | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+        timeout: CallTimeout = CLIENT_DEFAULT,
+    ) -> TeamVmPage:
+        """One page of the VMs attributed to team ``name``, with the team's quota. Scope ``vms:read``.
+
+        For a live member of the team; an administrator may list any team. ``state``, ``tag``,
+        ``limit`` and ``cursor`` apply as for ``vms.list``: ordered by name, and ``next_cursor``
+        is ``None`` on the last page. The quota is the whole team's, not the page's. A team that
+        does not exist, a team you are not (or no longer) a member of, and a request made with a
+        team or service API key all raise the same 404 ``NotFoundError``.
+        """
+        tags = (
+            [tag]
+            if isinstance(tag, str)
+            else None
+            if tag is None
+            else builtins.list(tag)
+        )
+        page = self._t.call(
+            list_team_vms,
+            path={"name": name},
+            state=opt(state),
+            tag=opt(tags),
+            limit=opt(limit),
+            cursor=opt(cursor),
+            timeout=timeout,
+        )
+        return cast(TeamVmPage, page)
