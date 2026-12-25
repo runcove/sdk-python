@@ -11,6 +11,28 @@ tags, and Cove server releases no longer carry the SDK.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-25
+
+### Added
+
+- **An admin sees whether a worker could check the address its peers sign in from.** `PeerGuardEntry` gains an optional `sign_in_address`: `checked` or `not_checked`. Take an answer without it as `not_checked`.
+- **The SDK names itself to the server.** Its requests carry `User-Agent: cove-sdk-python/<version>`, so an administrator sees in the API metrics that programs use the Python SDK, and which version. A `User-Agent` your program sets on a request stays.
+- **An admin sees whether the table that keeps VMs off the link between hosts holds.** The host state gains an optional `peer_guard`: the host, its state, since when, and the reason when it is not known to be in force. It is `None` from an older server.
+- **A quota's history.** `client.meta.quota_history(scope, id, days=...)` calls `GET /api/quotas/history` and returns one quota's highest memory and disk use on each of the last 30 or 90 days, each with its limit when that peak was first reached, and the changes to its limits. It needs a server that speaks API version 15 or later.
+
+### Changed
+
+- **`API_VERSION` is 15.** The SDK sends it on every request, and an older server still serves it. With a server of cove v0.65.1 or older, each client warns once with `CoveApiVersionWarning`.
+- **The documentation of a create's `host` names who may set it: administrators, and accounts the server's administrator has listed in `[auth] choose_host_users`.** The user purge's documentation says that a name on that list is refused. No type or call changes.
+
+### Fixed
+
+- **The publish workflow uploads the wheel and the sdist to PyPI.** Its build job kept them in a folder whose name starts with a dot, which GitHub's upload step leaves out, so the run stopped with "No files were found" and published nothing.
+
+### Docs
+
+- **The examples `code_execution.py` and `file_processing.py` no longer suggest running code you don't trust.** The first is now called "Code per request": a fresh VM for each piece of your own code. Only run code you trust in these VMs.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added
