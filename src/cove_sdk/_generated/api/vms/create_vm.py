@@ -117,6 +117,11 @@ def _parse_response(
 
         return response_403
 
+    if response.status_code == 404:
+        response_404 = ApiError.from_dict(response.json())
+
+        return response_404
+
     if response.status_code == 409:
 
         def _parse_response_409(
@@ -400,11 +405,12 @@ def sync_detailed(
     **Names.** `name` is optional; omit it and the server picks one. A name must be **3-30 characters**
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
-    or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
-    `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
+    or `oci-bootstrap-` are reserved for Cove's own VMs, a name ending with `-desktop` is reserved for
+    the address of a VM's desktop, and the name `warpgate` is reserved for Warpgate's admin host. When
+    the web UI's host is one label under the domain VM web addresses use, that label is reserved too. A
+    name outside the rule, one in the reserved prefix, the reserved ending, the reserved name, or one
+    held by a bastion target this server may not take over, is refused with **400** `invalid_vm_name`,
+    with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
     **taken name** answers `vm_name_taken` with the rejected name and, when the name is in cooldown
@@ -416,6 +422,14 @@ def sync_detailed(
     the server's `[auth] admins` (an API key must also hold `admin:vms:nested-virt`) or in its `[auth]
     nested_virt_users` (an API key must also hold `vms:nested-virt`). An admitted opt-in always cold-
     boots, so it never takes a VM from the warm pool.
+
+    `host` names the host to create on (`local` is the control host); it is refused with **403**
+    `admin_required` unless the caller is in `[auth] admins` (an API key must be an admin key), or is an
+    account the server's administrator has listed in `[auth] choose_host_users` (a person, or a service
+    account as `svc:<name>`; any key of theirs that may create). Without it a control host with workers
+    picks the host with room, preferring one that has the image ready; a pinned host that is unknown is
+    a **422**, which lists the hosts to an administrator only, and one without room, or no host with
+    room, is a **503** `capacity_exhausted`. A VM stays on the host it was created on.
 
     **Tags.** `initial_tags` are all on the VM before it first reads as `running`, or none are: a create
     whose tags cannot be written fails after the 202 like any other late failure, and the VM is removed
@@ -484,11 +498,12 @@ def sync(
     **Names.** `name` is optional; omit it and the server picks one. A name must be **3-30 characters**
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
-    or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
-    `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
+    or `oci-bootstrap-` are reserved for Cove's own VMs, a name ending with `-desktop` is reserved for
+    the address of a VM's desktop, and the name `warpgate` is reserved for Warpgate's admin host. When
+    the web UI's host is one label under the domain VM web addresses use, that label is reserved too. A
+    name outside the rule, one in the reserved prefix, the reserved ending, the reserved name, or one
+    held by a bastion target this server may not take over, is refused with **400** `invalid_vm_name`,
+    with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
     **taken name** answers `vm_name_taken` with the rejected name and, when the name is in cooldown
@@ -500,6 +515,14 @@ def sync(
     the server's `[auth] admins` (an API key must also hold `admin:vms:nested-virt`) or in its `[auth]
     nested_virt_users` (an API key must also hold `vms:nested-virt`). An admitted opt-in always cold-
     boots, so it never takes a VM from the warm pool.
+
+    `host` names the host to create on (`local` is the control host); it is refused with **403**
+    `admin_required` unless the caller is in `[auth] admins` (an API key must be an admin key), or is an
+    account the server's administrator has listed in `[auth] choose_host_users` (a person, or a service
+    account as `svc:<name>`; any key of theirs that may create). Without it a control host with workers
+    picks the host with room, preferring one that has the image ready; a pinned host that is unknown is
+    a **422**, which lists the hosts to an administrator only, and one without room, or no host with
+    room, is a **503** `capacity_exhausted`. A VM stays on the host it was created on.
 
     **Tags.** `initial_tags` are all on the VM before it first reads as `running`, or none are: a create
     whose tags cannot be written fails after the 202 like any other late failure, and the VM is removed
@@ -562,11 +585,12 @@ async def asyncio_detailed(
     **Names.** `name` is optional; omit it and the server picks one. A name must be **3-30 characters**
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
-    or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
-    `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
+    or `oci-bootstrap-` are reserved for Cove's own VMs, a name ending with `-desktop` is reserved for
+    the address of a VM's desktop, and the name `warpgate` is reserved for Warpgate's admin host. When
+    the web UI's host is one label under the domain VM web addresses use, that label is reserved too. A
+    name outside the rule, one in the reserved prefix, the reserved ending, the reserved name, or one
+    held by a bastion target this server may not take over, is refused with **400** `invalid_vm_name`,
+    with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
     **taken name** answers `vm_name_taken` with the rejected name and, when the name is in cooldown
@@ -578,6 +602,14 @@ async def asyncio_detailed(
     the server's `[auth] admins` (an API key must also hold `admin:vms:nested-virt`) or in its `[auth]
     nested_virt_users` (an API key must also hold `vms:nested-virt`). An admitted opt-in always cold-
     boots, so it never takes a VM from the warm pool.
+
+    `host` names the host to create on (`local` is the control host); it is refused with **403**
+    `admin_required` unless the caller is in `[auth] admins` (an API key must be an admin key), or is an
+    account the server's administrator has listed in `[auth] choose_host_users` (a person, or a service
+    account as `svc:<name>`; any key of theirs that may create). Without it a control host with workers
+    picks the host with room, preferring one that has the image ready; a pinned host that is unknown is
+    a **422**, which lists the hosts to an administrator only, and one without room, or no host with
+    room, is a **503** `capacity_exhausted`. A VM stays on the host it was created on.
 
     **Tags.** `initial_tags` are all on the VM before it first reads as `running`, or none are: a create
     whose tags cannot be written fails after the 202 like any other late failure, and the VM is removed
@@ -644,11 +676,12 @@ async def asyncio(
     **Names.** `name` is optional; omit it and the server picks one. A name must be **3-30 characters**
     of lowercase ASCII letters, digits and hyphens (`[a-z0-9-]`), and must not start or end with a
     hyphen: `web-1` is a name, `Web_1`, `ab` and `-web` are not. Names starting with `pool-`, `capture-`
-    or `oci-bootstrap-` are reserved for Cove's own VMs, and the name `warpgate` is reserved for
-    Warpgate's admin host. When the web UI's host is one label under the domain VM web addresses use,
-    that label is reserved too. A name outside the rule, one in the reserved prefix, the reserved name,
-    or one held by a bastion target this server may not take over, is refused with **400**
-    `invalid_vm_name`, with `field: "name"` and the rejected name echoed in `name`.
+    or `oci-bootstrap-` are reserved for Cove's own VMs, a name ending with `-desktop` is reserved for
+    the address of a VM's desktop, and the name `warpgate` is reserved for Warpgate's admin host. When
+    the web UI's host is one label under the domain VM web addresses use, that label is reserved too. A
+    name outside the rule, one in the reserved prefix, the reserved ending, the reserved name, or one
+    held by a bastion target this server may not take over, is refused with **400** `invalid_vm_name`,
+    with `field: "name"` and the rejected name echoed in `name`.
 
     The **409** is never the usual `ApiError` envelope. It is one of two shapes, published as a union: a
     **taken name** answers `vm_name_taken` with the rejected name and, when the name is in cooldown
@@ -660,6 +693,14 @@ async def asyncio(
     the server's `[auth] admins` (an API key must also hold `admin:vms:nested-virt`) or in its `[auth]
     nested_virt_users` (an API key must also hold `vms:nested-virt`). An admitted opt-in always cold-
     boots, so it never takes a VM from the warm pool.
+
+    `host` names the host to create on (`local` is the control host); it is refused with **403**
+    `admin_required` unless the caller is in `[auth] admins` (an API key must be an admin key), or is an
+    account the server's administrator has listed in `[auth] choose_host_users` (a person, or a service
+    account as `svc:<name>`; any key of theirs that may create). Without it a control host with workers
+    picks the host with room, preferring one that has the image ready; a pinned host that is unknown is
+    a **422**, which lists the hosts to an administrator only, and one without room, or no host with
+    room, is a **503** `capacity_exhausted`. A VM stays on the host it was created on.
 
     **Tags.** `initial_tags` are all on the VM before it first reads as `running`, or none are: a create
     whose tags cannot be written fails after the 202 like any other late failure, and the VM is removed

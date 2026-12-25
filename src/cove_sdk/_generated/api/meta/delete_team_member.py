@@ -51,6 +51,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = ApiError.from_dict(response.json())
+
+        return response_422
+
     if response.status_code == 426:
         response_426 = CliTooOldBody.from_dict(response.json())
 
@@ -87,7 +92,8 @@ def sync_detailed(
     """Remove a member from a team
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
-    member-bound). Returns the fail-loud sweep outcome.
+    member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
+    changes). Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -124,7 +130,8 @@ def sync(
     """Remove a member from a team
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
-    member-bound). Returns the fail-loud sweep outcome.
+    member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
+    changes). Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -156,7 +163,8 @@ async def asyncio_detailed(
     """Remove a member from a team
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
-    member-bound). Returns the fail-loud sweep outcome.
+    member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
+    changes). Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -191,7 +199,8 @@ async def asyncio(
     """Remove a member from a team
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
-    member-bound). Returns the fail-loud sweep outcome.
+    member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
+    changes). Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 

@@ -11,6 +11,47 @@ tags, and Cove server releases no longer carry the SDK.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- **The attention calls and models**, for raising and clearing a VM's "needs a person" signal.
+- **`TeamVm` has `current_vcpus` and `current_memory_mb`**, the vCPUs and memory a team's VM has now and what the team's quota charges.
+- **`VmSummary` has an optional `reach` field** (`yours`, `shared` or `team`), sent by `list_vms` with `include=team`.
+- **`client.audit.facets(column, ...)` lists the values one audit column takes, each with its count.** It takes the filters of `client.audit.list` plus `q`, and wraps `GET /api/audit/facets`.
+- **`client.audit.list` and `iter` take one value or a list for each filter, and add `kind_group` and `key`.** `vm`, `user`, `kind`, `kind_group`, `key`, `key_id` and `source_ip` each match any of the values given; a single string still works as before.
+- The generated client carries the owner offer and accept routes.
+- **`VmDetail` gains an optional `membership_only_permissions`**: the permissions the caller holds only as a member of the VM's team, which a change of the VM's auto-pause policy refuses. Absent for everyone else and from an older server.
+- **The trust policy calls and models** (`list_trust_policies`, `put_trust_policy`, `delete_trust_policy`, `test_trust_policy`), for the CI trust policies an administrator manages.
+- The clone response has `warnings`: which tags of the source, by key, the clone was made without because the caller may not set them on it. Absent when there are none.
+- **`client.vms.raise_attention(name, reason)`, `client.vms.get_attention(name)` and `client.vms.clear_attention(name)` raise, read and clear a VM's "needs a person" signal**, in both clients. Raising and clearing need the `attention:write` scope; reading says whether the signal is up and since when, never its text.
+- **The generated type of a VM's address listing has `desktop_url`**, the VM's desktop address when it has one (sign-in only). No call changes.
+- **The generated `record_vm_desktop_opened` call**, for the web app's session-only route that records a person opening a VM's desktop. An API key cannot call it, and no client method wraps it.
+- **The generated models for a VM's desktop** (`VmDesktop` with its state, failure and control enums, and `SetVmDesktopRequest`), and the `desktop_not_supported` error code. The methods that call it come later.
+- **An admin sees which host holds a VM.** `AdminVmSummary` and `VmDetail` gain an optional `host` (`local` or the worker's name). Only an administrator's read carries it, and it is `None` from an older server or from a control host that has no name for the VM's worker.
+- **`client.admin.purge_user(username, dry_run=False)` deletes an offboarded person's leftover records** (`POST /api/admin/users/{username}/purge`). It returns the rows deleted per table (`PurgeUserReport`) and `left_in_place`, what a purge keeps: the audit log, the person's name as the actor on other records, and the service keys that were bound to them. A dry run counts the rows and deletes nothing. Like `offboard_user` it refuses every API key with 401 `sudo_required`.
+- **A stalled file upload raises `UploadStalledError`.** The host answers 408 `upload_stalled` when the request body stops arriving; the error is a `CoveAPIError` of its own, exported from the package, and nothing was committed, but the sender stalled, so look at the sending side before trying the upload again.
+- **The team VM listing.** `teams.vms(name)` calls `listTeamVms` (`GET /api/teams/{name}/vms`) and returns a `TeamVmPage`: one page of the team's VMs (`TeamVm` rows) with the team's quota, for a live member of the team or an administrator. It takes the `state`, `tag`, `limit` and `cursor` filters of `vms.list`.
+- **The sign-ins list.** `meta.sign_ins()` calls `listMySignIns` (`GET /api/me/signins`) and returns `SignInSummary` rows (how a CLI sign-in was made, `via`, and a device link's `from_address`). Revoking one (`revokeMySignIn`, `revokeAllMySignIns`) is not served on the bearer listener, so the SDK has no call for it.
+- **`VmDetail` has an optional `network_policy_warnings` field.** It is a list of plain sentences, one for each thing in the VM's stored network policy that is never in force (on a Mac, under an allowlist, rules naming port 53 or 853), and unset when there is nothing to say.
+- Both clients, sync and async, can offer a team VM to another member of its team, read the offer, withdraw it and accept it: `vms.offer_owner`, `vms.get_owner_offer`, `vms.withdraw_owner_offer` and `vms.accept_owner_offer`.
+- **`TeamSummary` has an optional `member_rights`, whether the server lets a team's own admin make or unmake team admins.**
+
+### Changed
+
+- **The generated `set_vm_tag` and `accept_vm_owner_offer` calls parse 422.** The server answers it when the VM runs on another host which may not be given the stored secrets that a `project` tag or the accept would bring there.
+- **The package's publish workflow builds the package from the release tag's own checkout.** The build job installs the build toolchain (only `build` and hatchling) from `requirements-build.lock` by hash, builds the wheel and the sdist without build isolation in a Python image pinned by digest (no toolchain download); a second job, the only one with `id-token: write`, uploads those exact files (their sha256s checked) to PyPI with attestations. Every action is pinned by commit sha, and the PyPI upload runs the publish action's image pinned by digest.
+- **`AuditFacets` has `rows_capped`.** True when the activity facets read matched more than 100,000 rows and counted only the newest of them.
+- **`vms.stop()` returns the server's answer, a `StopVmAnswer`, instead of `None`.** `schedules_deletion` is true when the stop deletes the VM (it is set to be deleted when it stops and you may delete it), with a sentence in `message`. A server that predates the answer replies with an empty 202, which reads as `schedules_deletion=False` rather than failing a stop that worked.
+- **`API_VERSION` is 14, the API version of cove v0.65.0.** The SDK sends it on every request, and an older server still serves it.
+
+### Fixed
+
+- **A key or ticket read from a file works with the newline at its end, and a malformed one is refused when the client is created.** Whitespace around it is dropped. A space, a line break or a character that is not visible ASCII inside it raises `CoveConfigError`, where the first call used to fail with `CoveConnectionError`.
+- **`client.audit.list` and `iter` take `who` and `team`.** `who` (`me`, `others_on_mine` or `anyone`) picks whose records are read, and `team` keeps only rows of that team's VMs.
+
+  **`client.audit.facets` takes `who` too**, so the counts can be of what others did to your VMs as well as your own records.
+
 ## [0.2.0] - 2026-11-24
 
 ### Fixed

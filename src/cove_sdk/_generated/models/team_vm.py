@@ -71,11 +71,22 @@ class TeamVm:
             tags (TeamVmTags): The VM's tags; `{}` if none.
             team (str): The team the VM is attributed to.
             created_at (None | str | Unset): RFC 3339 time the VM was created (a pool VM: claimed).
+            current_memory_mb (int | None | Unset): Memory in MiB the VM has now, as `current_memory_mb` of
+                `GET /api/vms/{name}`: what the team's quota charges for it while it
+                runs. `null` where `memory_mb` is, and from a server that predates the
+                field.
+            current_vcpus (int | None | Unset): vCPUs the VM has now, as `current_vcpus` of `GET /api/vms/{name}`:
+                what the team's quota charges for it while it runs. `null` where
+                `vcpus` is, and from a server that predates the field.
             disk_size_gb (int | None | Unset):
             last_active_at (None | str | Unset): RFC 3339 time of the VM's last recorded activity; `null` if none.
             max_lifetime_secs (int | None | Unset): Cap on the VM's life in seconds, counted from creation; `null` if none.
-            memory_mb (int | None | Unset):
-            vcpus (int | None | Unset):
+            memory_mb (int | None | Unset): Memory in MiB the VM boots with on a cold start, as `memory_mb` of
+                `GET /api/vms/{name}`. After a live resize it is not what the VM has:
+                `current_memory_mb` is.
+            vcpus (int | None | Unset): vCPUs the VM boots with on a cold start, as `vcpus` of
+                `GET /api/vms/{name}`. After a live resize it is not what the VM has:
+                `current_vcpus` is.
     """
 
     image: str
@@ -85,6 +96,8 @@ class TeamVm:
     tags: TeamVmTags
     team: str
     created_at: None | str | Unset = UNSET
+    current_memory_mb: int | None | Unset = UNSET
+    current_vcpus: int | None | Unset = UNSET
     disk_size_gb: int | None | Unset = UNSET
     last_active_at: None | str | Unset = UNSET
     max_lifetime_secs: int | None | Unset = UNSET
@@ -110,6 +123,18 @@ class TeamVm:
             created_at = UNSET
         else:
             created_at = self.created_at
+
+        current_memory_mb: int | None | Unset
+        if isinstance(self.current_memory_mb, Unset):
+            current_memory_mb = UNSET
+        else:
+            current_memory_mb = self.current_memory_mb
+
+        current_vcpus: int | None | Unset
+        if isinstance(self.current_vcpus, Unset):
+            current_vcpus = UNSET
+        else:
+            current_vcpus = self.current_vcpus
 
         disk_size_gb: int | None | Unset
         if isinstance(self.disk_size_gb, Unset):
@@ -155,6 +180,10 @@ class TeamVm:
         )
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if current_memory_mb is not UNSET:
+            field_dict["current_memory_mb"] = current_memory_mb
+        if current_vcpus is not UNSET:
+            field_dict["current_vcpus"] = current_vcpus
         if disk_size_gb is not UNSET:
             field_dict["disk_size_gb"] = disk_size_gb
         if last_active_at is not UNSET:
@@ -193,6 +222,24 @@ class TeamVm:
             return cast(None | str | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
+
+        def _parse_current_memory_mb(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        current_memory_mb = _parse_current_memory_mb(d.pop("current_memory_mb", UNSET))
+
+        def _parse_current_vcpus(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        current_vcpus = _parse_current_vcpus(d.pop("current_vcpus", UNSET))
 
         def _parse_disk_size_gb(data: object) -> int | None | Unset:
             if data is None:
@@ -247,6 +294,8 @@ class TeamVm:
             tags=tags,
             team=team,
             created_at=created_at,
+            current_memory_mb=current_memory_mb,
+            current_vcpus=current_vcpus,
             disk_size_gb=disk_size_gb,
             last_active_at=last_active_at,
             max_lifetime_secs=max_lifetime_secs,

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import datetime
 import uuid
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any, Protocol, Self, TypeVar
 
 import attrs
@@ -33,6 +33,13 @@ T = TypeVar("T")
 def opt(value: T | None) -> T | Unset:
     """``None`` (the Python "not given") as the generated calls' ``UNSET``."""
     return UNSET if value is None else value
+
+
+def many(value: str | Sequence[str] | None) -> list[str] | Unset:
+    """A repeatable query parameter: one value or several, ``None`` as ``UNSET``."""
+    if value is None:
+        return UNSET
+    return [value] if isinstance(value, str) else list(value)
 
 
 def _plain(value: Any) -> Any:

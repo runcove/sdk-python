@@ -111,6 +111,21 @@ def sync_detailed(
     distinct from an invite link (a time-limited, per-request URL any port can mint, not gated on this
     flag). Setting `public: false` always succeeds, on any port.
 
+    Port 80 is where a desktop's viewer listens, with no password of its own, so making it public on a
+    VM whose guest has the desktop (cove asks the guest for its desktop marker, whatever the image is
+    called) is refused with **422** `port_not_allowed` unless the body carries `allow_desktop: true` and
+    the caller also holds the shell right (a desktop is a shell as the desktop user), and an API key
+    also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
+    desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
+    80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
+    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
+    desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
+    used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
+    of `public: true` on a port that is already public changes nothing. Other ports and other images are
+    unaffected. Port 5900 (VNC) is never accepted on any port route, and a create asking for it is
+    refused with the same 422 before it is accepted.
+
     Returns **422** `port_not_primary` when setting `public: true` on a non-primary port — the body is
     an `ApiError` envelope with two extra fields not modeled in the schema: `port` (the port attempted)
     and `primary_port` (the VM's actual primary). A VM that does not exist, or is not visible to the
@@ -156,6 +171,21 @@ def sync(
     distinct from an invite link (a time-limited, per-request URL any port can mint, not gated on this
     flag). Setting `public: false` always succeeds, on any port.
 
+    Port 80 is where a desktop's viewer listens, with no password of its own, so making it public on a
+    VM whose guest has the desktop (cove asks the guest for its desktop marker, whatever the image is
+    called) is refused with **422** `port_not_allowed` unless the body carries `allow_desktop: true` and
+    the caller also holds the shell right (a desktop is a shell as the desktop user), and an API key
+    also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
+    desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
+    80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
+    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
+    desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
+    used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
+    of `public: true` on a port that is already public changes nothing. Other ports and other images are
+    unaffected. Port 5900 (VNC) is never accepted on any port route, and a create asking for it is
+    refused with the same 422 before it is accepted.
+
     Returns **422** `port_not_primary` when setting `public: true` on a non-primary port — the body is
     an `ApiError` envelope with two extra fields not modeled in the schema: `port` (the port attempted)
     and `primary_port` (the VM's actual primary). A VM that does not exist, or is not visible to the
@@ -195,6 +225,21 @@ async def asyncio_detailed(
     time, and only the primary port is eligible — this is the mechanism a public URL comes from,
     distinct from an invite link (a time-limited, per-request URL any port can mint, not gated on this
     flag). Setting `public: false` always succeeds, on any port.
+
+    Port 80 is where a desktop's viewer listens, with no password of its own, so making it public on a
+    VM whose guest has the desktop (cove asks the guest for its desktop marker, whatever the image is
+    called) is refused with **422** `port_not_allowed` unless the body carries `allow_desktop: true` and
+    the caller also holds the shell right (a desktop is a shell as the desktop user), and an API key
+    also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
+    desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
+    80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
+    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
+    desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
+    used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
+    of `public: true` on a port that is already public changes nothing. Other ports and other images are
+    unaffected. Port 5900 (VNC) is never accepted on any port route, and a create asking for it is
+    refused with the same 422 before it is accepted.
 
     Returns **422** `port_not_primary` when setting `public: true` on a non-primary port — the body is
     an `ApiError` envelope with two extra fields not modeled in the schema: `port` (the port attempted)
@@ -238,6 +283,21 @@ async def asyncio(
     time, and only the primary port is eligible — this is the mechanism a public URL comes from,
     distinct from an invite link (a time-limited, per-request URL any port can mint, not gated on this
     flag). Setting `public: false` always succeeds, on any port.
+
+    Port 80 is where a desktop's viewer listens, with no password of its own, so making it public on a
+    VM whose guest has the desktop (cove asks the guest for its desktop marker, whatever the image is
+    called) is refused with **422** `port_not_allowed` unless the body carries `allow_desktop: true` and
+    the caller also holds the shell right (a desktop is a shell as the desktop user), and an API key
+    also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
+    desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
+    80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
+    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
+    desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
+    used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
+    of `public: true` on a port that is already public changes nothing. Other ports and other images are
+    unaffected. Port 5900 (VNC) is never accepted on any port route, and a create asking for it is
+    refused with the same 422 before it is accepted.
 
     Returns **422** `port_not_primary` when setting `public: true` on a non-primary port — the body is
     an `ApiError` envelope with two extra fields not modeled in the schema: `port` (the port attempted)

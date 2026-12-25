@@ -127,6 +127,12 @@ def sync_detailed(
     configured allowlist). A VM that does not exist, or is not visible to the caller, returns 404
     (existence non-leak).
 
+    Port 80 is where a desktop's viewer listens, so an invite for port 80 is refused with the same
+    **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
+    cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
+    is a VM that is paused, hibernated or being created unless its last answer was that it has no
+    desktop): the link would hand the live session to anyone who holds it.
+
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
 
@@ -184,6 +190,12 @@ def sync(
     configured allowlist). A VM that does not exist, or is not visible to the caller, returns 404
     (existence non-leak).
 
+    Port 80 is where a desktop's viewer listens, so an invite for port 80 is refused with the same
+    **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
+    cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
+    is a VM that is paused, hibernated or being created unless its last answer was that it has no
+    desktop): the link would hand the live session to anyone who holds it.
+
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
 
@@ -235,6 +247,12 @@ async def asyncio_detailed(
     with two extra fields not modeled in the schema: `port` (the offending port) and `allowed` (the
     configured allowlist). A VM that does not exist, or is not visible to the caller, returns 404
     (existence non-leak).
+
+    Port 80 is where a desktop's viewer listens, so an invite for port 80 is refused with the same
+    **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
+    cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
+    is a VM that is paused, hibernated or being created unless its last answer was that it has no
+    desktop): the link would hand the live session to anyone who holds it.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
@@ -290,6 +308,12 @@ async def asyncio(
     with two extra fields not modeled in the schema: `port` (the offending port) and `allowed` (the
     configured allowlist). A VM that does not exist, or is not visible to the caller, returns 404
     (existence non-leak).
+
+    Port 80 is where a desktop's viewer listens, so an invite for port 80 is refused with the same
+    **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
+    cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
+    is a VM that is paused, hibernated or being created unless its last answer was that it has no
+    desktop): the link would hand the live session to anyone who holds it.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.

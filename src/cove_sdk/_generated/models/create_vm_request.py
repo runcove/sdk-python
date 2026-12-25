@@ -31,6 +31,13 @@ class CreateVmRequest:
         disk_size_gb (int | None | Unset): Requested root disk size in GB. `None` → service uses the configured
             default. When `Some`, the service validates against `disk_size_gb_min/max`
             and charges quota against the requested size.
+        host (None | str | Unset): Create the VM on this named host (`local` is the control host).
+            Administrators, and accounts the server's administrator has listed in
+            `[auth] choose_host_users`, only (anyone else is refused 403
+            `admin_required`); an unknown host is a 422, which lists the hosts to
+            an administrator only, and a host with no room is refused 503
+            `capacity_exhausted`, never moved to another host. Absent, the server
+            picks the host with room. Additive, backward-compatible.
         image (None | str | Unset):
         initial_secrets (list[SecretSpec] | Unset): Secrets to inject after VM creation succeeds. Older
             clients omit the field; the server treats absence as empty (additive,
@@ -53,8 +60,9 @@ class CreateVmRequest:
             not start or end with a hyphen, and must not start with `pool-`,
             `capture-` or `oci-bootstrap-`, which are reserved for VMs Cove keeps
             ready in advance, its saved-state capture VMs and its image-build VMs;
-            and must not be exactly `warpgate`, Warpgate's admin host. Any other
-            name is refused with 400 `invalid_vm_name`.
+            and must not be exactly `warpgate`, Warpgate's admin host, and must
+            not end with `-desktop`, which is reserved for the address of a VM's
+            desktop. Any other name is refused with 400 `invalid_vm_name`.
         nested_virt (bool | Unset): Expose nested virtualisation (VMX/SVM) to the
             new VM's guest. Off unless `true`; administrators and the accounts in
             `[auth] nested_virt_users` only (anyone else is refused 403). An opted-in VM is always cold-booted, never
@@ -79,6 +87,7 @@ class CreateVmRequest:
     )
     cpus: int | None | Unset = UNSET
     disk_size_gb: int | None | Unset = UNSET
+    host: None | str | Unset = UNSET
     image: None | str | Unset = UNSET
     initial_secrets: list[SecretSpec] | Unset = UNSET
     initial_tags: CreateVmRequestInitialTags | Unset = UNSET
@@ -120,6 +129,12 @@ class CreateVmRequest:
             disk_size_gb = UNSET
         else:
             disk_size_gb = self.disk_size_gb
+
+        host: None | str | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        else:
+            host = self.host
 
         image: None | str | Unset
         if isinstance(self.image, Unset):
@@ -179,6 +194,8 @@ class CreateVmRequest:
             field_dict["cpus"] = cpus
         if disk_size_gb is not UNSET:
             field_dict["disk_size_gb"] = disk_size_gb
+        if host is not UNSET:
+            field_dict["host"] = host
         if image is not UNSET:
             field_dict["image"] = image
         if initial_secrets is not UNSET:
@@ -267,6 +284,15 @@ class CreateVmRequest:
 
         disk_size_gb = _parse_disk_size_gb(d.pop("disk_size_gb", UNSET))
 
+        def _parse_host(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
+
         def _parse_image(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -344,6 +370,7 @@ class CreateVmRequest:
             auto_pause_policy=auto_pause_policy,
             cpus=cpus,
             disk_size_gb=disk_size_gb,
+            host=host,
             image=image,
             initial_secrets=initial_secrets,
             initial_tags=initial_tags,

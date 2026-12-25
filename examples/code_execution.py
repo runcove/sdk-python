@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Running untrusted code per request: every request gets a fresh VM that runs one snippet and is
-deleted straight after, so nothing one request does can reach the next. The handler uploads the
+"""Code per request: every request gets a fresh VM that runs one snippet and is deleted straight
+after, so nothing one request leaves behind gets in the way of the next. The handler uploads the
 snippet, runs it under a deadline, and answers with its exit code and output. Three requests: one
 succeeds, one fails, one runs past its deadline.
+
+Only run code you trust in these VMs.
 
     COVE_URL=http://127.0.0.1:8090 COVE_TOKEN=cvk_... python examples/code_execution.py
     python examples/code_execution.py --mock     # offline, against an in-process fake server

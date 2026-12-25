@@ -77,6 +77,15 @@ CallTimeout = TimeoutArg | _Default
 """What a resource method's ``timeout=`` takes: a timeout, ``None`` (none), or ``CLIENT_DEFAULT``."""
 
 
+# In place of the text of httpx's LocalProtocolError, which quotes a header value it refuses. The
+# error with this text is raised once that one is handled: raised inside the handler, it would keep
+# it as its __context__, whatever `from` says.
+_NOT_HTTP = (
+    "the request is not valid HTTP (a line break in a header or the credential, or a body "
+    "that does not match its length)"
+)
+
+
 def check_segment(value: str | int) -> str:
     """Return ``value`` as a path segment, refusing ``""``, ``"."`` and ``".."``.
 
@@ -234,10 +243,13 @@ class AsyncCoveTransport:
             None if timeout is CLIENT_DEFAULT else _as_timeout(timeout)
         )
         seen_token = _RESPONSE.set(None)
+        response = None
         try:
             response = await op.asyncio_detailed(client=self._gen, **segments, **kwargs)
         except httpx.TimeoutException as exc:
             raise CoveTimeoutError(f"request timed out: {exc}") from exc
+        except httpx.LocalProtocolError:
+            pass  # raised below: see _NOT_HTTP
         except httpx.RequestError as exc:
             raise CoveConnectionError(
                 f"request to {self.base_url} failed: {exc}"
@@ -263,6 +275,8 @@ class AsyncCoveTransport:
         finally:
             CALL_TIMEOUT.reset(token)
             _RESPONSE.reset(seen_token)
+        if response is None:
+            raise CoveConnectionError(f"request to {self.base_url} failed: {_NOT_HTTP}")
         parsed: object = response.parsed
         if parsed is None and response.content:
             # raise_on_unexpected_status=False: a 2xx the operation does not document parses to
@@ -314,12 +328,15 @@ class AsyncCoveTransport:
             )
         except httpx.TimeoutException as exc:
             raise CoveTimeoutError(f"request timed out: {exc}") from exc
+        except httpx.LocalProtocolError:
+            pass  # raised below: see _NOT_HTTP
         except httpx.RequestError as exc:
             raise CoveConnectionError(
                 f"request to {self.base_url} failed: {exc}"
             ) from exc
         finally:
             _RESPONSE.reset(seen_token)
+        raise CoveConnectionError(f"request to {self.base_url} failed: {_NOT_HTTP}")
 
     @asynccontextmanager
     async def stream(
@@ -361,14 +378,18 @@ class AsyncCoveTransport:
                 extensions={ACCEPT_EXTENSION: accept},
             ) as response:
                 yield response
+                return
         except httpx.TimeoutException as exc:
             raise CoveTimeoutError(f"stream timed out: {exc}") from exc
+        except httpx.LocalProtocolError:
+            pass  # raised below: see _NOT_HTTP
         except httpx.RequestError as exc:
             raise CoveConnectionError(
                 f"stream from {self.base_url} failed: {exc}"
             ) from exc
         finally:
             _RESPONSE.reset(seen_token)
+        raise CoveConnectionError(f"stream from {self.base_url} failed: {_NOT_HTTP}")
 
     async def aclose(self) -> None:
         await self._http.aclose()

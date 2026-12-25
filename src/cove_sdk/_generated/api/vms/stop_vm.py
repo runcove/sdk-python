@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -9,6 +9,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.api_error import ApiError
 from ...models.cli_too_old_body import CliTooOldBody
 from ...models.scope_denied_body import ScopeDeniedBody
+from ...models.stop_vm_answer import StopVmAnswer
 from ...types import Response
 
 
@@ -28,9 +29,10 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ApiError | CliTooOldBody | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer | None:
     if response.status_code == 202:
-        response_202 = cast(Any, None)
+        response_202 = StopVmAnswer.from_dict(response.json())
+
         return response_202
 
     if response.status_code == 401:
@@ -39,7 +41,27 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = ScopeDeniedBody.from_dict(response.json())
+
+        def _parse_response_403(data: object) -> ApiError | ScopeDeniedBody:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_vm_stop_forbidden_response_type_0 = (
+                    ScopeDeniedBody.from_dict(data)
+                )
+
+                return componentsschemas_vm_stop_forbidden_response_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            componentsschemas_vm_stop_forbidden_response_type_1 = ApiError.from_dict(
+                data
+            )
+
+            return componentsschemas_vm_stop_forbidden_response_type_1
+
+        response_403 = _parse_response_403(response.json())
 
         return response_403
 
@@ -71,7 +93,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ApiError | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,12 +106,14 @@ def sync_detailed(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | ApiError | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer]:
     """Stop a VM
 
-     Initiates a graceful shutdown and returns **202** with no body. The VM moves through `stopping` to
-    `stopped`; watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM
-    already stopped is accepted as a no-op.
+     Initiates a graceful shutdown and returns **202**. The VM moves through `stopping` to `stopped`;
+    watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM already stopped
+    is accepted as a no-op. A VM set to be deleted when it stops is stopped only by a caller who may
+    delete it (its owner, an admin of its team or a Cove administrator); for them the answer says the
+    stop schedules its deletion, and anyone else is refused with 403 and may pause the VM instead.
 
     Args:
         name (str):
@@ -99,7 +123,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | CliTooOldBody | ScopeDeniedBody]
+        Response[ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer]
     """
 
     kwargs = _get_kwargs(
@@ -117,12 +141,14 @@ def sync(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | ApiError | CliTooOldBody | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer | None:
     """Stop a VM
 
-     Initiates a graceful shutdown and returns **202** with no body. The VM moves through `stopping` to
-    `stopped`; watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM
-    already stopped is accepted as a no-op.
+     Initiates a graceful shutdown and returns **202**. The VM moves through `stopping` to `stopped`;
+    watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM already stopped
+    is accepted as a no-op. A VM set to be deleted when it stops is stopped only by a caller who may
+    delete it (its owner, an admin of its team or a Cove administrator); for them the answer says the
+    stop schedules its deletion, and anyone else is refused with 403 and may pause the VM instead.
 
     Args:
         name (str):
@@ -132,7 +158,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | CliTooOldBody | ScopeDeniedBody
+        ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer
     """
 
     return sync_detailed(
@@ -145,12 +171,14 @@ async def asyncio_detailed(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | ApiError | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer]:
     """Stop a VM
 
-     Initiates a graceful shutdown and returns **202** with no body. The VM moves through `stopping` to
-    `stopped`; watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM
-    already stopped is accepted as a no-op.
+     Initiates a graceful shutdown and returns **202**. The VM moves through `stopping` to `stopped`;
+    watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM already stopped
+    is accepted as a no-op. A VM set to be deleted when it stops is stopped only by a caller who may
+    delete it (its owner, an admin of its team or a Cove administrator); for them the answer says the
+    stop schedules its deletion, and anyone else is refused with 403 and may pause the VM instead.
 
     Args:
         name (str):
@@ -160,7 +188,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | CliTooOldBody | ScopeDeniedBody]
+        Response[ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer]
     """
 
     kwargs = _get_kwargs(
@@ -176,12 +204,14 @@ async def asyncio(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | ApiError | CliTooOldBody | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer | None:
     """Stop a VM
 
-     Initiates a graceful shutdown and returns **202** with no body. The VM moves through `stopping` to
-    `stopped`; watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM
-    already stopped is accepted as a no-op.
+     Initiates a graceful shutdown and returns **202**. The VM moves through `stopping` to `stopped`;
+    watch `GET /api/vms/{name}` or the lifecycle event stream for the transition. A VM already stopped
+    is accepted as a no-op. A VM set to be deleted when it stops is stopped only by a caller who may
+    delete it (its owner, an admin of its team or a Cove administrator); for them the answer says the
+    stop schedules its deletion, and anyone else is refused with 403 and may pause the VM instead.
 
     Args:
         name (str):
@@ -191,7 +221,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | CliTooOldBody | ScopeDeniedBody
+        ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | StopVmAnswer
     """
 
     return (

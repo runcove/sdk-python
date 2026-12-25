@@ -485,12 +485,13 @@ class Admin:
         record stays); ``left_in_place`` says what, and the audit log stays. Refused with 422 ``validation_failed``,
         changing nothing, unless the person is offboarded and nothing of theirs is live (a VM,
         an active key, a share, a team membership and the like: run :meth:`offboard_user` again
-        and deal with what it reports), while the name is in ``[auth] admins`` or
-        ``[auth] nested_virt_users`` in any ASCII case (take it out of the list and restart
-        Cove first), until an offboarding run has finished having kept nothing (offboard them
+        and deal with what it reports), while the name is in ``[auth] admins``,
+        ``[auth] nested_virt_users`` or ``[auth] choose_host_users`` in any ASCII case (take it
+        out of the list and restart Cove first), until an offboarding run has finished having kept nothing (offboard them
         again), while a secret is left in the person's own scope or those secrets cannot be
-        listed, on a host with a configured Warpgate while it has a user under the name, cannot
-        be asked, or the daemon started without a client for it, while the name of a deleted VM
+        listed, on a host with a configured Warpgate while it has a user under the name, lists
+        a ticket under it, a port invite they minted or a ticket with no user name, cannot be
+        asked, or the daemon started without a client for it, while the name of a deleted VM
         of theirs is still held after the delete, and while a rename of a deleted VM of theirs
         has not finished (for those two, purge again later), and when the name is a
         ``svc:`` or ``team:`` principal,

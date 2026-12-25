@@ -38,7 +38,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody | None:
+) -> Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody | None:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -74,7 +74,27 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = ScopeDeniedBody.from_dict(response.json())
+
+        def _parse_response_403(data: object) -> ApiError | ScopeDeniedBody:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_vm_expiry_forbidden_response_type_0 = (
+                    ScopeDeniedBody.from_dict(data)
+                )
+
+                return componentsschemas_vm_expiry_forbidden_response_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            componentsschemas_vm_expiry_forbidden_response_type_1 = ApiError.from_dict(
+                data
+            )
+
+            return componentsschemas_vm_expiry_forbidden_response_type_1
+
+        response_403 = _parse_response_403(response.json())
 
         return response_403
 
@@ -106,7 +126,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,15 +140,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateTtlPolicyRequest,
-) -> Response[Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody]:
     """Set the VM's expiry policy
 
      Replaces the VM's expiry (auto-destroy) policy — how long after stopping the VM is deleted, and/or a
     maximum total lifetime from creation. Takes effect immediately for the running expiry sweeper.
 
     A change that brings the VM's deletion forward (a shorter delete-after-stop, or a lifetime added or
-    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. Keeping,
-    lengthening or removing either rule needs none.
+    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. It also needs the
+    right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
+    only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
+    `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -148,7 +170,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]
+        Response[Any | ApiError | ApiError | ScopeDeniedBody | ApiError | SudoRequiredBody | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -168,15 +190,17 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateTtlPolicyRequest,
-) -> Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody | None:
+) -> Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody | None:
     """Set the VM's expiry policy
 
      Replaces the VM's expiry (auto-destroy) policy — how long after stopping the VM is deleted, and/or a
     maximum total lifetime from creation. Takes effect immediately for the running expiry sweeper.
 
     A change that brings the VM's deletion forward (a shorter delete-after-stop, or a lifetime added or
-    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. Keeping,
-    lengthening or removing either rule needs none.
+    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. It also needs the
+    right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
+    only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
+    `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -196,7 +220,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody
+        Any | ApiError | ApiError | ScopeDeniedBody | ApiError | SudoRequiredBody | CliTooOldBody
     """
 
     return sync_detailed(
@@ -211,15 +235,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateTtlPolicyRequest,
-) -> Response[Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]:
+) -> Response[Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody]:
     """Set the VM's expiry policy
 
      Replaces the VM's expiry (auto-destroy) policy — how long after stopping the VM is deleted, and/or a
     maximum total lifetime from creation. Takes effect immediately for the running expiry sweeper.
 
     A change that brings the VM's deletion forward (a shorter delete-after-stop, or a lifetime added or
-    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. Keeping,
-    lengthening or removing either rule needs none.
+    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. It also needs the
+    right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
+    only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
+    `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -239,7 +265,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]
+        Response[Any | ApiError | ApiError | ScopeDeniedBody | ApiError | SudoRequiredBody | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -257,15 +283,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateTtlPolicyRequest,
-) -> Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody | None:
+) -> Any | ApiError | ScopeDeniedBody | SudoRequiredBody | CliTooOldBody | None:
     """Set the VM's expiry policy
 
      Replaces the VM's expiry (auto-destroy) policy — how long after stopping the VM is deleted, and/or a
     maximum total lifetime from creation. Takes effect immediately for the running expiry sweeper.
 
     A change that brings the VM's deletion forward (a shorter delete-after-stop, or a lifetime added or
-    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. Keeping,
-    lengthening or removing either rule needs none.
+    moved earlier) needs a recent sign-in: without one it answers 401 `sudo_required`. It also needs the
+    right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
+    only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
+    `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -285,7 +313,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody
+        Any | ApiError | ApiError | ScopeDeniedBody | ApiError | SudoRequiredBody | CliTooOldBody
     """
 
     return (

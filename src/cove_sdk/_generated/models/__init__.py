@@ -34,7 +34,13 @@ from .admin_vm_summary_page import AdminVmSummaryPage
 from .admission_status import AdmissionStatus
 from .agent_update_result import AgentUpdateResult
 from .api_error import ApiError
+from .attention_list_entry import AttentionListEntry
+from .attention_message import AttentionMessage
+from .attention_status import AttentionStatus
 from .audit_entry import AuditEntry
+from .audit_facet_column import AuditFacetColumn
+from .audit_facet_value import AuditFacetValue
+from .audit_facets import AuditFacets
 from .audit_page import AuditPage
 from .auto_pause_policy_type_0 import AutoPausePolicyType0
 from .auto_pause_policy_type_0_type import AutoPausePolicyType0Type
@@ -105,8 +111,12 @@ from .deny_reason_type_15 import DenyReasonType15
 from .deny_reason_type_15_code import DenyReasonType15Code
 from .deny_reason_type_16 import DenyReasonType16
 from .deny_reason_type_16_code import DenyReasonType16Code
+from .desktop_control import DesktopControl
+from .desktop_failure import DesktopFailure
+from .desktop_state import DesktopState
 from .disk_capacity import DiskCapacity
 from .disk_format import DiskFormat
+from .disputed_name import DisputedName
 from .drain_target import DrainTarget
 from .drain_vm_dto import DrainVmDto
 from .enable_user_response import EnableUserResponse
@@ -122,6 +132,7 @@ from .get_openapi_document_response_200 import GetOpenapiDocumentResponse200
 from .grant_share_outcome import GrantShareOutcome
 from .grant_share_request import GrantShareRequest
 from .health_response import HealthResponse
+from .host_behind import HostBehind
 from .host_telemetry_point import HostTelemetryPoint
 from .host_telemetry_series import HostTelemetrySeries
 from .idle_kind_type_0 import IdleKindType0
@@ -178,6 +189,11 @@ from .offboard_warpgate_role_outcome import OffboardWarpgateRoleOutcome
 from .offboard_warpgate_user import OffboardWarpgateUser
 from .offboard_warpgate_user_outcome import OffboardWarpgateUserOutcome
 from .offboard_webhook import OffboardWebhook
+from .offer_vm_owner_request import OfferVmOwnerRequest
+from .owner_accept_dto import OwnerAcceptDto
+from .owner_offer_detail_dto import OwnerOfferDetailDto
+from .owner_offer_dto import OwnerOfferDto
+from .peer_guard_entry import PeerGuardEntry
 from .pending_action_type_0 import PendingActionType0
 from .pending_action_type_0_type import PendingActionType0Type
 from .pending_action_type_1 import PendingActionType1
@@ -205,8 +221,16 @@ from .purge_user_report import PurgeUserReport
 from .purge_user_request import PurgeUserRequest
 from .purged_rows import PurgedRows
 from .put_primary_port_body import PutPrimaryPortBody
+from .put_team_member_request import PutTeamMemberRequest
+from .quota_history import QuotaHistory
+from .quota_history_day import QuotaHistoryDay
+from .quota_history_scope import QuotaHistoryScope
+from .quota_limit_change import QuotaLimitChange
+from .quota_limits import QuotaLimits
 from .quota_usage_count import QuotaUsageCount
 from .quota_usage_size import QuotaUsageSize
+from .raise_attention_request import RaiseAttentionRequest
+from .raise_outcome import RaiseOutcome
 from .ram_capacity import RamCapacity
 from .removal_response import RemovalResponse
 from .remove_member_outcome import RemoveMemberOutcome
@@ -228,6 +252,8 @@ from .revoke_sessions_response import RevokeSessionsResponse
 from .revoke_share_outcome import RevokeShareOutcome
 from .rotate_summary import RotateSummary
 from .rotate_webhook_secret_response import RotateWebhookSecretResponse
+from .save_saved_view_request import SaveSavedViewRequest
+from .saved_view import SavedView
 from .scope_denied_body import ScopeDeniedBody
 from .scoped_import_result import ScopedImportResult
 from .secret_entry_dto import SecretEntryDto
@@ -241,6 +267,7 @@ from .session_state import SessionState
 from .set_public_request import SetPublicRequest
 from .set_secret_request import SetSecretRequest
 from .set_tag_request import SetTagRequest
+from .set_vm_desktop_request import SetVmDesktopRequest
 from .set_vm_self_token_request import SetVmSelfTokenRequest
 from .set_vm_team_request import SetVmTeamRequest
 from .shadowing_route import ShadowingRoute
@@ -251,14 +278,17 @@ from .sign_out_everywhere_result import SignOutEverywhereResult
 from .snapshot_image_usage import SnapshotImageUsage
 from .snapshot_reap_summary import SnapshotReapSummary
 from .ssh_key import SshKey
+from .stop_vm_answer import StopVmAnswer
 from .sudo_required_body import SudoRequiredBody
 from .system_status import SystemStatus
 from .tag_entry import TagEntry
 from .tag_filter import TagFilter
 from .tag_summary import TagSummary
+from .team_activity_page import TeamActivityPage
 from .team_admin_revoke_response import TeamAdminRevokeResponse
 from .team_delete_outcome import TeamDeleteOutcome
 from .team_member_entry import TeamMemberEntry
+from .team_member_role_response import TeamMemberRoleResponse
 from .team_quota import TeamQuota
 from .team_role_change_response import TeamRoleChangeResponse
 from .team_summary import TeamSummary
@@ -282,17 +312,21 @@ from .ttl_policy import TtlPolicy
 from .ttl_policy_view import TtlPolicyView
 from .update_agents_response import UpdateAgentsResponse
 from .update_auto_pause_request import UpdateAutoPauseRequest
+from .update_saved_view_request import UpdateSavedViewRequest
 from .update_ttl_policy_request import UpdateTtlPolicyRequest
 from .user_quota import UserQuota
 from .user_status import UserStatus
+from .vm_access_holder_dto import VmAccessHolderDto
 from .vm_console import VmConsole
 from .vm_count_result import VmCountResult
+from .vm_desktop import VmDesktop
 from .vm_detail import VmDetail
 from .vm_detail_tags import VmDetailTags
 from .vm_event import VmEvent
 from .vm_events_page import VmEventsPage
 from .vm_name_taken_body import VmNameTakenBody
 from .vm_process import VmProcess
+from .vm_reach import VmReach
 from .vm_self_token import VmSelfToken
 from .vm_state import VmState
 from .vm_stats import VmStats
@@ -343,7 +377,13 @@ __all__ = (
     "AdmissionStatus",
     "AgentUpdateResult",
     "ApiError",
+    "AttentionListEntry",
+    "AttentionMessage",
+    "AttentionStatus",
     "AuditEntry",
+    "AuditFacetColumn",
+    "AuditFacetValue",
+    "AuditFacets",
     "AuditPage",
     "AutoPausePolicyType0",
     "AutoPausePolicyType0Type",
@@ -414,8 +454,12 @@ __all__ = (
     "DenyReasonType15Code",
     "DenyReasonType16",
     "DenyReasonType16Code",
+    "DesktopControl",
+    "DesktopFailure",
+    "DesktopState",
     "DiskCapacity",
     "DiskFormat",
+    "DisputedName",
     "DrainTarget",
     "DrainVmDto",
     "EnableUserResponse",
@@ -431,6 +475,7 @@ __all__ = (
     "GrantShareOutcome",
     "GrantShareRequest",
     "HealthResponse",
+    "HostBehind",
     "HostTelemetryPoint",
     "HostTelemetrySeries",
     "IdleKindType0",
@@ -487,6 +532,11 @@ __all__ = (
     "OffboardWarpgateUser",
     "OffboardWarpgateUserOutcome",
     "OffboardWebhook",
+    "OfferVmOwnerRequest",
+    "OwnerAcceptDto",
+    "OwnerOfferDetailDto",
+    "OwnerOfferDto",
+    "PeerGuardEntry",
     "PendingActionType0",
     "PendingActionType0Type",
     "PendingActionType1",
@@ -514,8 +564,16 @@ __all__ = (
     "PurgeUserRequest",
     "PurgedRows",
     "PutPrimaryPortBody",
+    "PutTeamMemberRequest",
+    "QuotaHistory",
+    "QuotaHistoryDay",
+    "QuotaHistoryScope",
+    "QuotaLimitChange",
+    "QuotaLimits",
     "QuotaUsageCount",
     "QuotaUsageSize",
+    "RaiseAttentionRequest",
+    "RaiseOutcome",
     "RamCapacity",
     "RemovalResponse",
     "RemoveMemberOutcome",
@@ -537,6 +595,8 @@ __all__ = (
     "RevokeShareOutcome",
     "RotateSummary",
     "RotateWebhookSecretResponse",
+    "SaveSavedViewRequest",
+    "SavedView",
     "ScopeDeniedBody",
     "ScopedImportResult",
     "SecretEntryDto",
@@ -550,6 +610,7 @@ __all__ = (
     "SetPublicRequest",
     "SetSecretRequest",
     "SetTagRequest",
+    "SetVmDesktopRequest",
     "SetVmSelfTokenRequest",
     "SetVmTeamRequest",
     "ShadowingRoute",
@@ -560,14 +621,17 @@ __all__ = (
     "SnapshotImageUsage",
     "SnapshotReapSummary",
     "SshKey",
+    "StopVmAnswer",
     "SudoRequiredBody",
     "SystemStatus",
     "TagEntry",
     "TagFilter",
     "TagSummary",
+    "TeamActivityPage",
     "TeamAdminRevokeResponse",
     "TeamDeleteOutcome",
     "TeamMemberEntry",
+    "TeamMemberRoleResponse",
     "TeamQuota",
     "TeamRoleChangeResponse",
     "TeamSummary",
@@ -591,17 +655,21 @@ __all__ = (
     "TtlPolicyView",
     "UpdateAgentsResponse",
     "UpdateAutoPauseRequest",
+    "UpdateSavedViewRequest",
     "UpdateTtlPolicyRequest",
     "UserQuota",
     "UserStatus",
+    "VmAccessHolderDto",
     "VmConsole",
     "VmCountResult",
+    "VmDesktop",
     "VmDetail",
     "VmDetailTags",
     "VmEvent",
     "VmEventsPage",
     "VmNameTakenBody",
     "VmProcess",
+    "VmReach",
     "VmSelfToken",
     "VmState",
     "VmStats",

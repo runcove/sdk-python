@@ -101,7 +101,8 @@ def sync_detailed(
 ) -> Response[Any | ApiError | CliTooOldBody]:
     """Add a member to a team
 
-     Admin only. Returns 201 with no body.
+     Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
+    `viewer`; a viewer sees the team's VMs and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -137,7 +138,8 @@ def sync(
 ) -> Any | ApiError | CliTooOldBody | None:
     """Add a member to a team
 
-     Admin only. Returns 201 with no body.
+     Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
+    `viewer`; a viewer sees the team's VMs and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -168,7 +170,8 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError | CliTooOldBody]:
     """Add a member to a team
 
-     Admin only. Returns 201 with no body.
+     Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
+    `viewer`; a viewer sees the team's VMs and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -202,7 +205,8 @@ async def asyncio(
 ) -> Any | ApiError | CliTooOldBody | None:
     """Add a member to a team
 
-     Admin only. Returns 201 with no body.
+     Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
+    `viewer`; a viewer sees the team's VMs and nothing more.
 
     Served on every listener, including the external API listener.
 

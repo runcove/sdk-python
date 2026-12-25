@@ -1,0 +1,5 @@
+# The build job's toolchain alone (python -m build and the hatchling backend), so the publish build installs nothing
+# else: a dev dependency's .pth cannot run in it. Pinned exact; the lock is the pin; regenerate with the
+# command in requirements-build.lock's header, as requirements-dev.in says.
+build==1.6.1
+hatchling==1.32.4

@@ -32,6 +32,10 @@ class AdminCheckpointSummary:
 
                 Only the administrator's listing returns checkpoints in other states;
                 every other listing and lookup returns `available` checkpoints only.
+            host (None | str | Unset): The worker host holding the checkpoint: an orphan held on a worker (its
+                VM deleted there) or a checkpoint of a VM on a worker; absent for one on
+                the answering host. A worker that did not answer leaves its checkpoints
+                listed from the answering host's record, with `size_bytes` `0`.
             orphaned (bool | Unset):
             size_bytes (int | Unset):
             vm_name_at_creation (None | str | Unset):
@@ -41,6 +45,7 @@ class AdminCheckpointSummary:
     created_at: datetime.datetime
     owner_username: str
     state: CheckpointState
+    host: None | str | Unset = UNSET
     orphaned: bool | Unset = UNSET
     size_bytes: int | Unset = UNSET
     vm_name_at_creation: None | str | Unset = UNSET
@@ -54,6 +59,12 @@ class AdminCheckpointSummary:
         owner_username = self.owner_username
 
         state = self.state.value
+
+        host: None | str | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        else:
+            host = self.host
 
         orphaned = self.orphaned
 
@@ -75,6 +86,8 @@ class AdminCheckpointSummary:
                 "state": state,
             }
         )
+        if host is not UNSET:
+            field_dict["host"] = host
         if orphaned is not UNSET:
             field_dict["orphaned"] = orphaned
         if size_bytes is not UNSET:
@@ -94,6 +107,15 @@ class AdminCheckpointSummary:
         owner_username = d.pop("owner_username")
 
         state = CheckpointState(d.pop("state"))
+
+        def _parse_host(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
 
         orphaned = d.pop("orphaned", UNSET)
 
@@ -115,6 +137,7 @@ class AdminCheckpointSummary:
             created_at=created_at,
             owner_username=owner_username,
             state=state,
+            host=host,
             orphaned=orphaned,
             size_bytes=size_bytes,
             vm_name_at_creation=vm_name_at_creation,

@@ -7,10 +7,12 @@ from __future__ import annotations
 import builtins
 from typing import Any, cast
 
+from ..._args import opt
 from ..._generated.api.meta import (
     get_cli_status,
     get_me,
     get_openapi_document,
+    get_quota_history,
     health,
     list_my_sign_ins,
     list_sessions,
@@ -25,6 +27,8 @@ from ..._generated.models import (
     GetOpenapiDocumentResponse200,
     HealthResponse,
     ProfileSummary,
+    QuotaHistory,
+    QuotaHistoryScope,
     Session,
     SignInSummary,
     SshKey,
@@ -69,6 +73,33 @@ class Meta:
         """
         result = self._t.call(get_me, timeout=timeout)
         return cast(ProfileSummary, result)
+
+    @operation("getQuotaHistory")
+    def quota_history(
+        self,
+        scope: QuotaHistoryScope | str,
+        id: str,
+        *,
+        days: int | None = None,
+        timeout: CallTimeout = CLIENT_DEFAULT,
+    ) -> QuotaHistory:
+        """One quota's daily peaks and limit changes over the last 30 (the default) or 90 days.
+
+        ``scope`` is ``"user"`` with a username as ``id``, or ``"team"`` with a team id. ``daily``
+        has the highest memory and disk use of each UTC day, oldest first, each with its limit when
+        that peak was first reached; a day with no sample has no row. No scope beyond a valid
+        credential: whoever may read the quota may read its history, and anyone else gets the 404 an
+        unknown user or team gets. Served from API version 15; an older server answers 404 for every
+        quota.
+        """
+        result = self._t.call(
+            get_quota_history,
+            scope=QuotaHistoryScope(scope),
+            id=id,
+            days=opt(days),
+            timeout=timeout,
+        )
+        return cast(QuotaHistory, result)
 
     @operation("listSshKeys")
     def me_keys(

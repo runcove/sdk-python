@@ -138,7 +138,9 @@ def sync_detailed(
     project (owner must still be a current project member — re-verified fresh, not cached) immediately,
     in addition to the usual event-driven reinject on each VM's next lifecycle event — the response's
     `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee (contrast
-    `rotate`, below, which acks). ACL is member-or-admin.
+    `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker hosts holding
+    one of this scope's VMs that were not reached, so their running VMs did not get the change; it is
+    absent when every host was reached. ACL is member-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -201,7 +203,9 @@ def sync(
     project (owner must still be a current project member — re-verified fresh, not cached) immediately,
     in addition to the usual event-driven reinject on each VM's next lifecycle event — the response's
     `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee (contrast
-    `rotate`, below, which acks). ACL is member-or-admin.
+    `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker hosts holding
+    one of this scope's VMs that were not reached, so their running VMs did not get the change; it is
+    absent when every host was reached. ACL is member-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -259,7 +263,9 @@ async def asyncio_detailed(
     project (owner must still be a current project member — re-verified fresh, not cached) immediately,
     in addition to the usual event-driven reinject on each VM's next lifecycle event — the response's
     `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee (contrast
-    `rotate`, below, which acks). ACL is member-or-admin.
+    `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker hosts holding
+    one of this scope's VMs that were not reached, so their running VMs did not get the change; it is
+    absent when every host was reached. ACL is member-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -320,7 +326,9 @@ async def asyncio(
     project (owner must still be a current project member — re-verified fresh, not cached) immediately,
     in addition to the usual event-driven reinject on each VM's next lifecycle event — the response's
     `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee (contrast
-    `rotate`, below, which acks). ACL is member-or-admin.
+    `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker hosts holding
+    one of this scope's VMs that were not reached, so their running VMs did not get the change; it is
+    absent when every host was reached. ACL is member-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or

@@ -27,6 +27,19 @@ class HealthResponse:
         vms_running (int):
         api_version (int | Unset):
         build_info (BuildInfo | None | Unset):
+        egress_enforcing (bool | None | Unset): `true` while this daemon's config asks for egress enforcement
+            (`[network.egress] enforce`), which is in progress and for a test host
+            only. Absent when it does not, and from servers that predate the field.
+        egress_unenforced (None | str | Unset): Set while this daemon's egress table cannot enforce restricted
+            policies because a bridge netfilter switch (such as
+            `net.bridge.bridge-nf-call-iptables`) is not 1, naming the switch.
+            New restricted policies are refused while it is set, and VMs already
+            restricted are not enforced. `status` stays `ok`. Absent otherwise,
+            and from servers that predate the field.
+        instance (None | str | Unset): The `[daemon] instance_label` this daemon was configured with: set only
+            on a test instance, so test tooling can refuse destructive or upgrade
+            runs anywhere else. Absent from the body when not configured
+            (production), and from servers that predate the field.
         min_cli_version (str | Unset):
         oci_refused (None | str | Unset): Set while this daemon refuses every OCI image reference because it
             could not build its registry client, saying so and why. `status`
@@ -46,6 +59,9 @@ class HealthResponse:
     vms_running: int
     api_version: int | Unset = UNSET
     build_info: BuildInfo | None | Unset = UNSET
+    egress_enforcing: bool | None | Unset = UNSET
+    egress_unenforced: None | str | Unset = UNSET
+    instance: None | str | Unset = UNSET
     min_cli_version: str | Unset = UNSET
     oci_refused: None | str | Unset = UNSET
     server_version: str | Unset = UNSET
@@ -76,6 +92,24 @@ class HealthResponse:
             build_info = self.build_info.to_dict()
         else:
             build_info = self.build_info
+
+        egress_enforcing: bool | None | Unset
+        if isinstance(self.egress_enforcing, Unset):
+            egress_enforcing = UNSET
+        else:
+            egress_enforcing = self.egress_enforcing
+
+        egress_unenforced: None | str | Unset
+        if isinstance(self.egress_unenforced, Unset):
+            egress_unenforced = UNSET
+        else:
+            egress_unenforced = self.egress_unenforced
+
+        instance: None | str | Unset
+        if isinstance(self.instance, Unset):
+            instance = UNSET
+        else:
+            instance = self.instance
 
         min_cli_version = self.min_cli_version
 
@@ -115,6 +149,12 @@ class HealthResponse:
             field_dict["api_version"] = api_version
         if build_info is not UNSET:
             field_dict["build_info"] = build_info
+        if egress_enforcing is not UNSET:
+            field_dict["egress_enforcing"] = egress_enforcing
+        if egress_unenforced is not UNSET:
+            field_dict["egress_unenforced"] = egress_unenforced
+        if instance is not UNSET:
+            field_dict["instance"] = instance
         if min_cli_version is not UNSET:
             field_dict["min_cli_version"] = min_cli_version
         if oci_refused is not UNSET:
@@ -163,6 +203,33 @@ class HealthResponse:
 
         build_info = _parse_build_info(d.pop("build_info", UNSET))
 
+        def _parse_egress_enforcing(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        egress_enforcing = _parse_egress_enforcing(d.pop("egress_enforcing", UNSET))
+
+        def _parse_egress_unenforced(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        egress_unenforced = _parse_egress_unenforced(d.pop("egress_unenforced", UNSET))
+
+        def _parse_instance(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        instance = _parse_instance(d.pop("instance", UNSET))
+
         min_cli_version = d.pop("min_cli_version", UNSET)
 
         def _parse_oci_refused(data: object) -> None | str | Unset:
@@ -209,6 +276,9 @@ class HealthResponse:
             vms_running=vms_running,
             api_version=api_version,
             build_info=build_info,
+            egress_enforcing=egress_enforcing,
+            egress_unenforced=egress_unenforced,
+            instance=instance,
             min_cli_version=min_cli_version,
             oci_refused=oci_refused,
             server_version=server_version,

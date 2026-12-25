@@ -2,7 +2,7 @@
 
 A :class:`CoveAuth` is an ``httpx.Auth``: httpx runs its flow after the client's and the caller's
 headers are merged, so the headers it sets (``Authorization``, ``X-Cove-Api-Version``, ``Accept``)
-always win. httpx calls ``sync_auth_flow`` or ``async_auth_flow`` by client colour, so one class
+always win. ``User-Agent`` becomes ``cove-sdk-python/<version>`` unless the caller set one. httpx calls ``sync_auth_flow`` or ``async_auth_flow`` by client colour, so one class
 serves both clients; a strategy that must refresh a credential over I/O overrides
 ``async_auth_flow``.
 
@@ -13,12 +13,15 @@ Two schemes ship, as in the TypeScript SDK:
 - :class:`TicketAuth` -- a Warpgate SSO ticket, ``Authorization: Warpgate ...``, for the
   Warpgate-fronted listener.
 
-Credentials never print and never pickle.
+Credentials never print and never pickle. One that could not go in a header is refused when the
+strategy is made, by a message without it: httpx would refuse it at the first call, and quote it.
 """
 
 from __future__ import annotations
 
+import re
 from collections.abc import Generator
+from importlib.metadata import PackageNotFoundError, version
 from typing import NoReturn
 
 import httpx
@@ -33,15 +36,39 @@ __all__ = ["BearerAuth", "CoveAuth", "TicketAuth", "resolve_auth"]
 ACCEPT_EXTENSION = "cove_accept"
 
 
+def _user_agent() -> str:
+    try:
+        return f"cove-sdk-python/{version('runcove-sdk')}"
+    except PackageNotFoundError:  # run from a source tree that is not installed
+        return "cove-sdk-python/unknown"
+
+
+# The server counts API calls by client and version from this header.
+USER_AGENT = _user_agent()
+
+# What a credential may hold: visible ASCII, no space.
+_CREDENTIAL = re.compile(r"[\x21-\x7e]+")
+
+
 class CoveAuth(httpx.Auth):
-    """Base class of the SDK's credential strategies. Subclasses implement :meth:`_authorization`."""
+    """Base class of the SDK's credential strategies. Subclasses implement :meth:`_authorization`.
+
+    Whitespace around ``credential`` is dropped (a key read from a file ends in a newline). Any other
+    character that is not visible ASCII raises :class:`~cove_sdk.errors.CoveConfigError`.
+    """
 
     __slots__ = ("_api_version", "_credential")
 
     def __init__(self, credential: str, *, api_version: int = API_VERSION) -> None:
-        if not isinstance(credential, str) or not credential:
+        credential = credential.strip() if isinstance(credential, str) else ""
+        if not credential:
             raise CoveConfigError(
                 f"{type(self).__name__} requires a non-empty credential"
+            )
+        if not _CREDENTIAL.fullmatch(credential):
+            raise CoveConfigError(
+                f"{type(self).__name__}: the credential contains a space, a line break or "
+                "another character that is not visible ASCII"
             )
         self._credential = credential
         self._api_version = api_version
@@ -58,6 +85,9 @@ class CoveAuth(httpx.Auth):
         request.headers["Accept"] = (
             accept if isinstance(accept, str) else "application/json"
         )
+        # httpx's own default gives way; a User-Agent the caller set stays.
+        if request.headers.get("User-Agent", "python-httpx/").startswith("python-httpx/"):
+            request.headers["User-Agent"] = USER_AGENT
         yield request
 
     def __repr__(self) -> str:

@@ -109,11 +109,14 @@ def sync_detailed(
      Charges the VM's resources to the team's quota envelope instead of the owner's personal one. The
     VM's owner must already be a member of the target team.
 
-    Attribution is about **accounting, not access**: it grants nobody any new reach. Team members do not
-    gain access to the VM, and the VM does not gain the team's shared secrets. Access still comes only
-    from an explicit grant (`POST /api/vms/{name}/access`), and the secrets a VM receives are resolved
-    from its OWNER's scopes. See the Team/Project distinction in the vocabulary guide (Team is people
-    who share access; Project is a scope secrets belong to, with no VM access of its own).
+    Attribution gives every member of the team access to the VM, as a user of it with the team's shell,
+    console and power rights, and the team's admins hold the owner's right to share it. It does not hand
+    the VM the team's shared secrets: the secrets a VM receives are resolved from its OWNER's scopes.
+    Detaching it (`DELETE`) takes that access away again. Both need the `access:write` scope and a
+    person (a session, or a personal API key that is not a connected app); a team key, a service key and
+    a connected app get the same 404 as for an unknown VM. See the Team/Project distinction in the
+    vocabulary guide (Team is people who share access; Project is a scope secrets belong to, with no VM
+    access of its own).
 
     Args:
         name (str):
@@ -150,11 +153,14 @@ def sync(
      Charges the VM's resources to the team's quota envelope instead of the owner's personal one. The
     VM's owner must already be a member of the target team.
 
-    Attribution is about **accounting, not access**: it grants nobody any new reach. Team members do not
-    gain access to the VM, and the VM does not gain the team's shared secrets. Access still comes only
-    from an explicit grant (`POST /api/vms/{name}/access`), and the secrets a VM receives are resolved
-    from its OWNER's scopes. See the Team/Project distinction in the vocabulary guide (Team is people
-    who share access; Project is a scope secrets belong to, with no VM access of its own).
+    Attribution gives every member of the team access to the VM, as a user of it with the team's shell,
+    console and power rights, and the team's admins hold the owner's right to share it. It does not hand
+    the VM the team's shared secrets: the secrets a VM receives are resolved from its OWNER's scopes.
+    Detaching it (`DELETE`) takes that access away again. Both need the `access:write` scope and a
+    person (a session, or a personal API key that is not a connected app); a team key, a service key and
+    a connected app get the same 404 as for an unknown VM. See the Team/Project distinction in the
+    vocabulary guide (Team is people who share access; Project is a scope secrets belong to, with no VM
+    access of its own).
 
     Args:
         name (str):
@@ -186,11 +192,14 @@ async def asyncio_detailed(
      Charges the VM's resources to the team's quota envelope instead of the owner's personal one. The
     VM's owner must already be a member of the target team.
 
-    Attribution is about **accounting, not access**: it grants nobody any new reach. Team members do not
-    gain access to the VM, and the VM does not gain the team's shared secrets. Access still comes only
-    from an explicit grant (`POST /api/vms/{name}/access`), and the secrets a VM receives are resolved
-    from its OWNER's scopes. See the Team/Project distinction in the vocabulary guide (Team is people
-    who share access; Project is a scope secrets belong to, with no VM access of its own).
+    Attribution gives every member of the team access to the VM, as a user of it with the team's shell,
+    console and power rights, and the team's admins hold the owner's right to share it. It does not hand
+    the VM the team's shared secrets: the secrets a VM receives are resolved from its OWNER's scopes.
+    Detaching it (`DELETE`) takes that access away again. Both need the `access:write` scope and a
+    person (a session, or a personal API key that is not a connected app); a team key, a service key and
+    a connected app get the same 404 as for an unknown VM. See the Team/Project distinction in the
+    vocabulary guide (Team is people who share access; Project is a scope secrets belong to, with no VM
+    access of its own).
 
     Args:
         name (str):
@@ -225,11 +234,14 @@ async def asyncio(
      Charges the VM's resources to the team's quota envelope instead of the owner's personal one. The
     VM's owner must already be a member of the target team.
 
-    Attribution is about **accounting, not access**: it grants nobody any new reach. Team members do not
-    gain access to the VM, and the VM does not gain the team's shared secrets. Access still comes only
-    from an explicit grant (`POST /api/vms/{name}/access`), and the secrets a VM receives are resolved
-    from its OWNER's scopes. See the Team/Project distinction in the vocabulary guide (Team is people
-    who share access; Project is a scope secrets belong to, with no VM access of its own).
+    Attribution gives every member of the team access to the VM, as a user of it with the team's shell,
+    console and power rights, and the team's admins hold the owner's right to share it. It does not hand
+    the VM the team's shared secrets: the secrets a VM receives are resolved from its OWNER's scopes.
+    Detaching it (`DELETE`) takes that access away again. Both need the `access:write` scope and a
+    person (a session, or a personal API key that is not a connected app); a team key, a service key and
+    a connected app get the same 404 as for an unknown VM. See the Team/Project distinction in the
+    vocabulary guide (Team is people who share access; Project is a scope secrets belong to, with no VM
+    access of its own).
 
     Args:
         name (str):

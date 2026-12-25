@@ -102,6 +102,11 @@ def sync_detailed(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
+    link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
+    full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
+    `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
+    `null` on any other host.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -158,6 +163,11 @@ def sync(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
+    link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
+    full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
+    `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
+    `null` on any other host.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -210,6 +220,11 @@ async def asyncio_detailed(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
+    link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
+    full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
+    `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
+    `null` on any other host.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -264,6 +279,11 @@ async def asyncio(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
+    link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
+    full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
+    `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
+    `null` on any other host.
 
     Counters that say `this process` reset when the daemon restarts.
 

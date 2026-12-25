@@ -7,6 +7,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.vm_detail import VmDetail
 
@@ -17,8 +19,10 @@ T = TypeVar("T", bound="CloneResponse")
 @_attrs_define
 class CloneResponse:
     """POST /vms/{source}/clone response body: the new VM's detail + the
-    agent-reported SSH host-key fingerprints (pinned into Warpgate known-hosts
-    on registration so the first SSH sees no TOFU prompt).
+    agent-reported SSH host-key fingerprints of a clone made on this host
+    (empty for a clone a worker made). They are handed to the caller as they
+    came and printed by the CLI; the service does not use them to pin
+    anything (the host-key pin is a scan through Warpgate).
 
         Attributes:
             fingerprints (list[str]):
@@ -28,16 +32,24 @@ class CloneResponse:
                 `current_vcpus`, `current_memory_mb`) and the TTL fields are all
                 `#[serde(default)]` so legacy daemons that don't emit them deserialize
                 cleanly.
+            warnings (list[str] | Unset): Things the person should know about the clone, which went ahead
+                anyway: the keys of the source's tags it was made without, because
+                the caller may not set them on it. Absent when there are none.
     """
 
     fingerprints: list[str]
     new_vm: VmDetail
+    warnings: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         fingerprints = self.fingerprints
 
         new_vm = self.new_vm.to_dict()
+
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,6 +59,8 @@ class CloneResponse:
                 "new_vm": new_vm,
             }
         )
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
 
         return field_dict
 
@@ -59,9 +73,12 @@ class CloneResponse:
 
         new_vm = VmDetail.from_dict(d.pop("new_vm"))
 
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
         clone_response = cls(
             fingerprints=fingerprints,
             new_vm=new_vm,
+            warnings=warnings,
         )
 
         clone_response.additional_properties = d

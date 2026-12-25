@@ -36,7 +36,8 @@ class CloneRequest:
                 characters of lowercase ASCII letters, digits and hyphens, not starting
                 or ending with a hyphen, and not starting with the reserved `pool-`,
                 `capture-` or `oci-bootstrap-` prefixes, and not exactly the reserved
-                name `warpgate`. Any other name is refused with 400 `invalid_vm_name`.
+                name `warpgate`, and not ending with `-desktop`. Any other name is
+                refused with 400 `invalid_vm_name`.
             auto_pause_policy (AutoPausePolicyType0 | AutoPausePolicyType1 | None | Unset):
             source_checkpoint_id (None | str | Unset): Stringified UUID v7 of an existing checkpoint. Optional — when
                 `None` the server creates an implicit `pre_clone` checkpoint of

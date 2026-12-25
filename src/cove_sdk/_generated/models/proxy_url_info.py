@@ -26,6 +26,9 @@ class ProxyUrlInfo:
             ssh_url (str): The VM's SSH address through the bastion. Empty when the server has
                 no bastion (a Mac cove built without the embedded Warpgate).
             vm_name (str):
+            desktop_url (None | str | Unset): The address of the VM's desktop (`https://<vm>-desktop.<base>/`), present
+                only while the VM has a desktop address. Sign-in only: it is never
+                public and has no invite, so it is not one of `ports`.
             web_url (None | str | Unset): The address Cove's web app is served on, as the server is configured
                 (`[daemon.cli_releases] public_url`, else `https://<api_external_host>`):
                 the VM's page is `<web_url>/vms/<vm_name>`. Absent when neither is
@@ -35,6 +38,7 @@ class ProxyUrlInfo:
     ports: list[ProxyPortInfo]
     ssh_url: str
     vm_name: str
+    desktop_url: None | str | Unset = UNSET
     web_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,6 +51,12 @@ class ProxyUrlInfo:
         ssh_url = self.ssh_url
 
         vm_name = self.vm_name
+
+        desktop_url: None | str | Unset
+        if isinstance(self.desktop_url, Unset):
+            desktop_url = UNSET
+        else:
+            desktop_url = self.desktop_url
 
         web_url: None | str | Unset
         if isinstance(self.web_url, Unset):
@@ -63,6 +73,8 @@ class ProxyUrlInfo:
                 "vm_name": vm_name,
             }
         )
+        if desktop_url is not UNSET:
+            field_dict["desktop_url"] = desktop_url
         if web_url is not UNSET:
             field_dict["web_url"] = web_url
 
@@ -84,6 +96,15 @@ class ProxyUrlInfo:
 
         vm_name = d.pop("vm_name")
 
+        def _parse_desktop_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        desktop_url = _parse_desktop_url(d.pop("desktop_url", UNSET))
+
         def _parse_web_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -97,6 +118,7 @@ class ProxyUrlInfo:
             ports=ports,
             ssh_url=ssh_url,
             vm_name=vm_name,
+            desktop_url=desktop_url,
             web_url=web_url,
         )
 

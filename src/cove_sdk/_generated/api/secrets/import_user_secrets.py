@@ -138,7 +138,9 @@ def sync_detailed(
 
      Best-effort — entries with invalid names are silently skipped rather than failing the whole batch,
     same as the per-VM import. One merged fan-out runs after the whole batch lands, not one per entry.
-    ACL is self-or-admin.
+    `hosts_not_asked`, an array of strings, names the worker hosts holding one of this scope's VMs that
+    were not reached, so their running VMs did not get the change; it is absent when every host was
+    reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -198,7 +200,9 @@ def sync(
 
      Best-effort — entries with invalid names are silently skipped rather than failing the whole batch,
     same as the per-VM import. One merged fan-out runs after the whole batch lands, not one per entry.
-    ACL is self-or-admin.
+    `hosts_not_asked`, an array of strings, names the worker hosts holding one of this scope's VMs that
+    were not reached, so their running VMs did not get the change; it is absent when every host was
+    reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -248,7 +252,9 @@ async def asyncio_detailed(
 
      Best-effort — entries with invalid names are silently skipped rather than failing the whole batch,
     same as the per-VM import. One merged fan-out runs after the whole batch lands, not one per entry.
-    ACL is self-or-admin.
+    `hosts_not_asked`, an array of strings, names the worker hosts holding one of this scope's VMs that
+    were not reached, so their running VMs did not get the change; it is absent when every host was
+    reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -306,7 +312,9 @@ async def asyncio(
 
      Best-effort — entries with invalid names are silently skipped rather than failing the whole batch,
     same as the per-VM import. One merged fan-out runs after the whole batch lands, not one per entry.
-    ACL is self-or-admin.
+    `hosts_not_asked`, an array of strings, names the worker hosts holding one of this scope's VMs that
+    were not reached, so their running VMs did not get the change; it is absent when every host was
+    reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or

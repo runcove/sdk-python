@@ -25,6 +25,7 @@ from cove_sdk import (
     PayloadTooLargeError,
     PermissionDeniedError,
     ServerError,
+    SetupWipeUnconfirmedError,
     UnavailableError,
     UploadStalledError,
     ValidationError,
@@ -333,6 +334,7 @@ async def test_component_files_download_errors_map_to_file_error_classes() -> No
         (404, "vm_not_found", NotFoundError),
         (503, "unavailable", UnavailableError),
         (408, "upload_stalled", UploadStalledError),
+        (503, "setup_wipe_unconfirmed", SetupWipeUnconfirmedError),
     ]
     for status, code, cls in cases:
         _, vms = _vms(_error(status, code))
@@ -349,6 +351,10 @@ def test_component_files_error_classes_extend_their_status_class() -> None:
     assert issubclass(VmFileNotFoundError, NotFoundError)
     assert issubclass(UnavailableError, ServerError)
     assert issubclass(UploadStalledError, CoveAPIError)
+    # Not a retry: it is no ServerError, and not the retryable UnavailableError.
+    assert issubclass(SetupWipeUnconfirmedError, CoveAPIError)
+    assert not issubclass(SetupWipeUnconfirmedError, ServerError)
+    assert not issubclass(SetupWipeUnconfirmedError, UnavailableError)
 
 
 # -- upload --------------------------------------------------------------------------------------

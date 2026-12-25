@@ -79,6 +79,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 500:
+        response_500 = ApiError.from_dict(response.json())
+
+        return response_500
+
     if response.status_code == 503:
         response_503 = ApiError.from_dict(response.json())
 
@@ -142,8 +147,9 @@ def sync_detailed(
     version 4, and a server at API version 5 or later refuses a client older than version 5, so a
     version 5 client can always rely on it.
 
-    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone other
-    than the VM's owner is recorded in the audit log as `vm.exec.opened`.
+    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone (the
+    VM's owner, a sharee, an administrator) is recorded in the audit log in the opener's name as
+    `vm.exec.opened`.
 
     Args:
         name (str):
@@ -224,8 +230,9 @@ def sync(
     version 4, and a server at API version 5 or later refuses a client older than version 5, so a
     version 5 client can always rely on it.
 
-    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone other
-    than the VM's owner is recorded in the audit log as `vm.exec.opened`.
+    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone (the
+    VM's owner, a sharee, an administrator) is recorded in the audit log in the opener's name as
+    `vm.exec.opened`.
 
     Args:
         name (str):
@@ -301,8 +308,9 @@ async def asyncio_detailed(
     version 4, and a server at API version 5 or later refuses a client older than version 5, so a
     version 5 client can always rely on it.
 
-    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone other
-    than the VM's owner is recorded in the audit log as `vm.exec.opened`.
+    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone (the
+    VM's owner, a sharee, an administrator) is recorded in the audit log in the opener's name as
+    `vm.exec.opened`.
 
     Args:
         name (str):
@@ -381,8 +389,9 @@ async def asyncio(
     version 4, and a server at API version 5 or later refuses a client older than version 5, so a
     version 5 client can always rely on it.
 
-    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone other
-    than the VM's owner is recorded in the audit log as `vm.exec.opened`.
+    The caller needs SSH access to the VM (`vm.ssh`) as well as `vm.secrets`. An exec by anyone (the
+    VM's owner, a sharee, an administrator) is recorded in the audit log in the opener's name as
+    `vm.exec.opened`.
 
     Args:
         name (str):

@@ -48,7 +48,11 @@ class OffboardUserReport:
             connected_apps_revoked (list[OffboardConnectedApp]): The user's connected apps, revoked.
             dry_run (bool): True when nothing was changed and this is only what would happen.
             secrets_deleted (list[OffboardSecret]): The user's own (user-scope) secrets, deleted, one result each.
-            secrets_kept (str): Why secrets outside the user's own scope stay.
+            secrets_kept (str): Why secrets outside the user's own scope stay; with the secrets
+                feature off on the host, instead says so and whether the user's stored
+                secrets were removed, would be (dry run), there were none, could not
+                be read, or could not all be removed (`secrets_deleted` shows which
+                item failed).
             service_keys (list[OffboardServiceKey]): Service keys bound to the user: binding ended, keys revoked.
             sessions_closed (list[OffboardSession]): The user's live Warpgate sessions on every target, closed after the
                 tickets are deleted, one result each. Keys, tickets and sessions are

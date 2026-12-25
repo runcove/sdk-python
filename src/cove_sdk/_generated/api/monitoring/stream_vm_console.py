@@ -111,8 +111,9 @@ def sync_detailed(
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
 
-    The caller needs console access to the VM (`vm.console`). A stream opened by anyone other than the
-    VM's owner is recorded in the audit log as `vm.console.opened` (`mode` `stream`).
+    The caller needs console access to the VM (`vm.console`). A stream opened by anyone (the VM's owner,
+    a sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `stream`).
 
     Args:
         name (str):
@@ -155,8 +156,9 @@ def sync(
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
 
-    The caller needs console access to the VM (`vm.console`). A stream opened by anyone other than the
-    VM's owner is recorded in the audit log as `vm.console.opened` (`mode` `stream`).
+    The caller needs console access to the VM (`vm.console`). A stream opened by anyone (the VM's owner,
+    a sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `stream`).
 
     Args:
         name (str):
@@ -194,8 +196,9 @@ async def asyncio_detailed(
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
 
-    The caller needs console access to the VM (`vm.console`). A stream opened by anyone other than the
-    VM's owner is recorded in the audit log as `vm.console.opened` (`mode` `stream`).
+    The caller needs console access to the VM (`vm.console`). A stream opened by anyone (the VM's owner,
+    a sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `stream`).
 
     Args:
         name (str):
@@ -236,8 +239,9 @@ async def asyncio(
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
 
-    The caller needs console access to the VM (`vm.console`). A stream opened by anyone other than the
-    VM's owner is recorded in the audit log as `vm.console.opened` (`mode` `stream`).
+    The caller needs console access to the VM (`vm.console`). A stream opened by anyone (the VM's owner,
+    a sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `stream`).
 
     Args:
         name (str):

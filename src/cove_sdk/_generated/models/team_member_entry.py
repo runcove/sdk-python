@@ -28,7 +28,8 @@ class TeamMemberEntry:
                 sends it only to an administrator (a session, or an admin key, of an
                 `[auth] admins` user): to a member it would name who the administrators
                 are, so the field is absent.
-            role (None | str | Unset): `"admin"` for a team admin, `"member"` otherwise. Absent from a server
+            role (None | str | Unset): `"admin"` for a team admin, `"viewer"` for a viewer, `"member"` otherwise. Absent
+                from a server
                 that predates team admins (before API version 9).
     """
 

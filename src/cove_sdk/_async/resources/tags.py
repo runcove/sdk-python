@@ -74,7 +74,7 @@ class Tags:
     async def set_team(
         self, name: str, team: str, *, timeout: CallTimeout = CLIENT_DEFAULT
     ) -> None:
-        """Charge VM ``name`` to ``team``'s quota. Scope ``vms:write``."""
+        """Charge VM ``name`` to ``team``'s quota. Scope ``access:write``, and a person (a session or a personal key)."""
         req = build_body(SetVmTeamRequest, None, {"team": team})
         await self._t.call(set_vm_team, path={"name": name}, body=req, timeout=timeout)
 
@@ -82,5 +82,5 @@ class Tags:
     async def unset_team(
         self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
     ) -> None:
-        """Charge VM ``name`` to its owner again. Scope ``vms:write``."""
+        """Charge VM ``name`` to its owner again. Scope ``access:write``, and a person (a session or a personal key)."""
         await self._t.call(unset_vm_team, path={"name": name}, timeout=timeout)

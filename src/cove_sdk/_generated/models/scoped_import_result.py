@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ScopedImportResult")
 
@@ -22,16 +24,24 @@ class ScopedImportResult:
             imported (int): Entries actually stored; invalid names are silently skipped
                 (best-effort import).
             vm_count (int): Running, in-scope VMs the merged set was pushed to (best-effort).
+            hosts_not_asked (list[str] | Unset): The worker hosts holding one of this scope's VMs that could not be reached,
+                so those running VMs did not get the change; absent when every such host was reached, and from an older server's
+                reply.
     """
 
     imported: int
     vm_count: int
+    hosts_not_asked: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         imported = self.imported
 
         vm_count = self.vm_count
+
+        hosts_not_asked: list[str] | Unset = UNSET
+        if not isinstance(self.hosts_not_asked, Unset):
+            hosts_not_asked = self.hosts_not_asked
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +51,8 @@ class ScopedImportResult:
                 "vm_count": vm_count,
             }
         )
+        if hosts_not_asked is not UNSET:
+            field_dict["hosts_not_asked"] = hosts_not_asked
 
         return field_dict
 
@@ -51,9 +63,12 @@ class ScopedImportResult:
 
         vm_count = d.pop("vm_count")
 
+        hosts_not_asked = cast(list[str], d.pop("hosts_not_asked", UNSET))
+
         scoped_import_result = cls(
             imported=imported,
             vm_count=vm_count,
+            hosts_not_asked=hosts_not_asked,
         )
 
         scoped_import_result.additional_properties = d

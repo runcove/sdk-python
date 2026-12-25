@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.broadcast_lag_entry import BroadcastLagEntry
+    from ..models.peer_guard_entry import PeerGuardEntry
     from ..models.request_refusal_entry import RequestRefusalEntry
     from ..models.snapshot_image_usage import SnapshotImageUsage
     from ..models.snapshot_reap_summary import SnapshotReapSummary
@@ -60,6 +61,7 @@ class AdminHostStateResponse:
               They write no audit row, so this counter is where they show. Not
               `required` in the schema: a daemon that predates it omits it, and the
               generated SDKs must still decode that daemon's answer.
+          peer_guard (None | PeerGuardEntry | Unset):
           request_refusals (list[RequestRefusalEntry] | Unset): Requests the external listener refused this process, per
               (route
               group, reason): an address its `allow`/`deny` lists refuse, or a
@@ -78,11 +80,13 @@ class AdminHostStateResponse:
     agent_hot_patch: bool | Unset = UNSET
     embedded_agent_version: None | str | Unset = UNSET
     key_presentations_ignored_total: int | Unset = UNSET
+    peer_guard: None | PeerGuardEntry | Unset = UNSET
     request_refusals: list[RequestRefusalEntry] | Unset = UNSET
     snapshot_last_reap: None | SnapshotReapSummary | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.peer_guard_entry import PeerGuardEntry
         from ..models.snapshot_reap_summary import SnapshotReapSummary
 
         audit_emit_failed_total = self.audit_emit_failed_total
@@ -112,6 +116,14 @@ class AdminHostStateResponse:
             embedded_agent_version = self.embedded_agent_version
 
         key_presentations_ignored_total = self.key_presentations_ignored_total
+
+        peer_guard: dict[str, Any] | None | Unset
+        if isinstance(self.peer_guard, Unset):
+            peer_guard = UNSET
+        elif isinstance(self.peer_guard, PeerGuardEntry):
+            peer_guard = self.peer_guard.to_dict()
+        else:
+            peer_guard = self.peer_guard
 
         request_refusals: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.request_refusals, Unset):
@@ -148,6 +160,8 @@ class AdminHostStateResponse:
             field_dict["key_presentations_ignored_total"] = (
                 key_presentations_ignored_total
             )
+        if peer_guard is not UNSET:
+            field_dict["peer_guard"] = peer_guard
         if request_refusals is not UNSET:
             field_dict["request_refusals"] = request_refusals
         if snapshot_last_reap is not UNSET:
@@ -158,6 +172,7 @@ class AdminHostStateResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.broadcast_lag_entry import BroadcastLagEntry
+        from ..models.peer_guard_entry import PeerGuardEntry
         from ..models.request_refusal_entry import RequestRefusalEntry
         from ..models.snapshot_image_usage import SnapshotImageUsage
         from ..models.snapshot_reap_summary import SnapshotReapSummary
@@ -204,6 +219,23 @@ class AdminHostStateResponse:
             "key_presentations_ignored_total", UNSET
         )
 
+        def _parse_peer_guard(data: object) -> None | PeerGuardEntry | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                peer_guard_type_1 = PeerGuardEntry.from_dict(data)
+
+                return peer_guard_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PeerGuardEntry | Unset, data)
+
+        peer_guard = _parse_peer_guard(d.pop("peer_guard", UNSET))
+
         _request_refusals = d.pop("request_refusals", UNSET)
         request_refusals: list[RequestRefusalEntry] | Unset = UNSET
         if _request_refusals is not UNSET:
@@ -246,6 +278,7 @@ class AdminHostStateResponse:
             agent_hot_patch=agent_hot_patch,
             embedded_agent_version=embedded_agent_version,
             key_presentations_ignored_total=key_presentations_ignored_total,
+            peer_guard=peer_guard,
             request_refusals=request_refusals,
             snapshot_last_reap=snapshot_last_reap,
         )

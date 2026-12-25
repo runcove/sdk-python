@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from ..models.admin_bulk_scope_type_1 import AdminBulkScopeType1
     from ..models.admin_bulk_scope_type_2 import AdminBulkScopeType2
     from ..models.admin_bulk_vm_target import AdminBulkVmTarget
+    from ..models.disputed_name import DisputedName
 
 
 T = TypeVar("T", bound="AdminBulkVmResponse")
@@ -42,7 +43,14 @@ class AdminBulkVmResponse:
                 `{"type":"vms","vm_names":["…"]}`.
             succeeded (int):
             targets (list[AdminBulkVmTarget]):
+            disputed_names (list[DisputedName] | Unset): Names left out because two hosts claimed them and the record did
+                not
+                settle it: only that VM is missing from `targets` and was not touched;
+                the host's other VMs are in `targets` and were acted on. Omitted when no
+                name was disputed.
             include_pool (bool | Unset):
+            skipped_hosts (list[str] | Unset): Worker hosts left out because they did not answer: their VMs were not
+                listed, so none is in `targets` and none was touched. Omitted when every host answered.
     """
 
     attempted: int
@@ -51,7 +59,9 @@ class AdminBulkVmResponse:
     scope: AdminBulkScopeType0 | AdminBulkScopeType1 | AdminBulkScopeType2
     succeeded: int
     targets: list[AdminBulkVmTarget]
+    disputed_names: list[DisputedName] | Unset = UNSET
     include_pool: bool | Unset = UNSET
+    skipped_hosts: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -83,7 +93,18 @@ class AdminBulkVmResponse:
             targets_item = targets_item_data.to_dict()
             targets.append(targets_item)
 
+        disputed_names: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.disputed_names, Unset):
+            disputed_names = []
+            for disputed_names_item_data in self.disputed_names:
+                disputed_names_item = disputed_names_item_data.to_dict()
+                disputed_names.append(disputed_names_item)
+
         include_pool = self.include_pool
+
+        skipped_hosts: list[str] | Unset = UNSET
+        if not isinstance(self.skipped_hosts, Unset):
+            skipped_hosts = self.skipped_hosts
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -97,8 +118,12 @@ class AdminBulkVmResponse:
                 "targets": targets,
             }
         )
+        if disputed_names is not UNSET:
+            field_dict["disputed_names"] = disputed_names
         if include_pool is not UNSET:
             field_dict["include_pool"] = include_pool
+        if skipped_hosts is not UNSET:
+            field_dict["skipped_hosts"] = skipped_hosts
 
         return field_dict
 
@@ -114,6 +139,7 @@ class AdminBulkVmResponse:
             AdminBulkScopeType2,
         )
         from ..models.admin_bulk_vm_target import AdminBulkVmTarget
+        from ..models.disputed_name import DisputedName
 
         d = dict(src_dict)
         attempted = d.pop("attempted")
@@ -164,7 +190,18 @@ class AdminBulkVmResponse:
 
             targets.append(targets_item)
 
+        _disputed_names = d.pop("disputed_names", UNSET)
+        disputed_names: list[DisputedName] | Unset = UNSET
+        if _disputed_names is not UNSET:
+            disputed_names = []
+            for disputed_names_item_data in _disputed_names:
+                disputed_names_item = DisputedName.from_dict(disputed_names_item_data)
+
+                disputed_names.append(disputed_names_item)
+
         include_pool = d.pop("include_pool", UNSET)
+
+        skipped_hosts = cast(list[str], d.pop("skipped_hosts", UNSET))
 
         admin_bulk_vm_response = cls(
             attempted=attempted,
@@ -173,7 +210,9 @@ class AdminBulkVmResponse:
             scope=scope,
             succeeded=succeeded,
             targets=targets,
+            disputed_names=disputed_names,
             include_pool=include_pool,
+            skipped_hosts=skipped_hosts,
         )
 
         admin_bulk_vm_response.additional_properties = d

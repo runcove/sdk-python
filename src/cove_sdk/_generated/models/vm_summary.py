@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.vm_reach import VmReach
 from ..models.vm_state import VmState
 from ..types import UNSET, Unset
 
@@ -63,18 +64,34 @@ class VmSummary:
             reads `stopped`. Absent otherwise and from older daemons. Read-only
             label: it is not a `VmState` and never a state to wait for.
         created_at (None | str | Unset):
+        created_by (None | str | Unset): Who made the VM, for a team-owned VM. Reserved as `origin` is;
+            always absent for now.
         degraded (bool | Unset):
         degraded_reason (None | str | Unset):
+        expires_at (None | str | Unset): RFC 3339 time the VM expires. Reserved as `origin` is; always absent
+            for now.
         ip_address (None | str | Unset):
         network_policy_needs_restart (bool | Unset): The VM's stored network policy needs a restart to take effect, as
             the same field in the VM's detail says. Sent only when
             true; absent from a Linux daemon and from older daemons, which read
             as false.
+        origin (None | str | Unset): Where the VM came from (how it was made). Reserved for team-owned
+            VMs, which fill it in a later release; always absent for now.
+        owner (None | str | Unset): The VM's owner, when it is not the caller's: sent only by
+            `GET /api/vms?include=team`, for a person's `team` VM (and, once the
+            server sends `shared`, for a `shared` one). Absent otherwise and from
+            older daemons.
+        reach (None | Unset | VmReach):
         share_count (int | Unset): Number of active shares (grants) on this VM — user + team subjects.
             `0` when unshared or on legacy daemons; the owned-VM
             list row renders a "shared" badge when `> 0`. `#[serde(default)]` so
             older daemons deserialize cleanly.
         tags (VmSummaryTags | Unset): Tags on this VM. Absent on legacy daemons → empty map.
+        team (None | str | Unset): The name of the team a VM of `?include=team` is attributed to, when the
+            caller is a live member of it (`reach` is `team`, or `yours` for the
+            caller's own VM so attributed). Absent otherwise and from older daemons.
+        team_id (None | str | Unset): The id of the team named in `team`, stable where the name can change.
+            Reserved: always absent for now, and from older daemons.
     """
 
     image: str
@@ -82,12 +99,19 @@ class VmSummary:
     state: VmState
     activity: None | str | Unset = UNSET
     created_at: None | str | Unset = UNSET
+    created_by: None | str | Unset = UNSET
     degraded: bool | Unset = UNSET
     degraded_reason: None | str | Unset = UNSET
+    expires_at: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     network_policy_needs_restart: bool | Unset = UNSET
+    origin: None | str | Unset = UNSET
+    owner: None | str | Unset = UNSET
+    reach: None | Unset | VmReach = UNSET
     share_count: int | Unset = UNSET
     tags: VmSummaryTags | Unset = UNSET
+    team: None | str | Unset = UNSET
+    team_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -109,6 +133,12 @@ class VmSummary:
         else:
             created_at = self.created_at
 
+        created_by: None | str | Unset
+        if isinstance(self.created_by, Unset):
+            created_by = UNSET
+        else:
+            created_by = self.created_by
+
         degraded = self.degraded
 
         degraded_reason: None | str | Unset
@@ -116,6 +146,12 @@ class VmSummary:
             degraded_reason = UNSET
         else:
             degraded_reason = self.degraded_reason
+
+        expires_at: None | str | Unset
+        if isinstance(self.expires_at, Unset):
+            expires_at = UNSET
+        else:
+            expires_at = self.expires_at
 
         ip_address: None | str | Unset
         if isinstance(self.ip_address, Unset):
@@ -125,11 +161,43 @@ class VmSummary:
 
         network_policy_needs_restart = self.network_policy_needs_restart
 
+        origin: None | str | Unset
+        if isinstance(self.origin, Unset):
+            origin = UNSET
+        else:
+            origin = self.origin
+
+        owner: None | str | Unset
+        if isinstance(self.owner, Unset):
+            owner = UNSET
+        else:
+            owner = self.owner
+
+        reach: None | str | Unset
+        if isinstance(self.reach, Unset):
+            reach = UNSET
+        elif isinstance(self.reach, VmReach):
+            reach = self.reach.value
+        else:
+            reach = self.reach
+
         share_count = self.share_count
 
         tags: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags.to_dict()
+
+        team: None | str | Unset
+        if isinstance(self.team, Unset):
+            team = UNSET
+        else:
+            team = self.team
+
+        team_id: None | str | Unset
+        if isinstance(self.team_id, Unset):
+            team_id = UNSET
+        else:
+            team_id = self.team_id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -144,18 +212,32 @@ class VmSummary:
             field_dict["activity"] = activity
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if created_by is not UNSET:
+            field_dict["created_by"] = created_by
         if degraded is not UNSET:
             field_dict["degraded"] = degraded
         if degraded_reason is not UNSET:
             field_dict["degraded_reason"] = degraded_reason
+        if expires_at is not UNSET:
+            field_dict["expires_at"] = expires_at
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
         if network_policy_needs_restart is not UNSET:
             field_dict["network_policy_needs_restart"] = network_policy_needs_restart
+        if origin is not UNSET:
+            field_dict["origin"] = origin
+        if owner is not UNSET:
+            field_dict["owner"] = owner
+        if reach is not UNSET:
+            field_dict["reach"] = reach
         if share_count is not UNSET:
             field_dict["share_count"] = share_count
         if tags is not UNSET:
             field_dict["tags"] = tags
+        if team is not UNSET:
+            field_dict["team"] = team
+        if team_id is not UNSET:
+            field_dict["team_id"] = team_id
 
         return field_dict
 
@@ -188,6 +270,15 @@ class VmSummary:
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
 
+        def _parse_created_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_by = _parse_created_by(d.pop("created_by", UNSET))
+
         degraded = d.pop("degraded", UNSET)
 
         def _parse_degraded_reason(data: object) -> None | str | Unset:
@@ -198,6 +289,15 @@ class VmSummary:
             return cast(None | str | Unset, data)
 
         degraded_reason = _parse_degraded_reason(d.pop("degraded_reason", UNSET))
+
+        def _parse_expires_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        expires_at = _parse_expires_at(d.pop("expires_at", UNSET))
 
         def _parse_ip_address(data: object) -> None | str | Unset:
             if data is None:
@@ -210,6 +310,41 @@ class VmSummary:
 
         network_policy_needs_restart = d.pop("network_policy_needs_restart", UNSET)
 
+        def _parse_origin(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        origin = _parse_origin(d.pop("origin", UNSET))
+
+        def _parse_owner(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner = _parse_owner(d.pop("owner", UNSET))
+
+        def _parse_reach(data: object) -> None | Unset | VmReach:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reach_type_1 = VmReach(data)
+
+                return reach_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VmReach, data)
+
+        reach = _parse_reach(d.pop("reach", UNSET))
+
         share_count = d.pop("share_count", UNSET)
 
         _tags = d.pop("tags", UNSET)
@@ -219,18 +354,43 @@ class VmSummary:
         else:
             tags = VmSummaryTags.from_dict(_tags)
 
+        def _parse_team(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        team = _parse_team(d.pop("team", UNSET))
+
+        def _parse_team_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        team_id = _parse_team_id(d.pop("team_id", UNSET))
+
         vm_summary = cls(
             image=image,
             name=name,
             state=state,
             activity=activity,
             created_at=created_at,
+            created_by=created_by,
             degraded=degraded,
             degraded_reason=degraded_reason,
+            expires_at=expires_at,
             ip_address=ip_address,
             network_policy_needs_restart=network_policy_needs_restart,
+            origin=origin,
+            owner=owner,
+            reach=reach,
             share_count=share_count,
             tags=tags,
+            team=team,
+            team_id=team_id,
         )
 
         vm_summary.additional_properties = d

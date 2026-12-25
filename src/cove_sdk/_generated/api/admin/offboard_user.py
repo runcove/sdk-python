@@ -172,11 +172,12 @@ def sync_detailed(
     scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
     own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
     transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
+    with the secrets feature off, the user's stored secrets are still removed from the store (a dry run
+    lists them) and `secrets_kept` says the feature is off; with none stored the list is empty, which is
+    not a failed item. A failure of one of these items is reported in its entry and does not stop the
+    others, so the response is 200 even when some items failed; run the call again to retry them. A
+    failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role` or
+    `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
     `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
@@ -285,11 +286,12 @@ def sync(
     scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
     own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
     transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
+    with the secrets feature off, the user's stored secrets are still removed from the store (a dry run
+    lists them) and `secrets_kept` says the feature is off; with none stored the list is empty, which is
+    not a failed item. A failure of one of these items is reported in its entry and does not stop the
+    others, so the response is 200 even when some items failed; run the call again to retry them. A
+    failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role` or
+    `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
     `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
@@ -393,11 +395,12 @@ async def asyncio_detailed(
     scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
     own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
     transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
+    with the secrets feature off, the user's stored secrets are still removed from the store (a dry run
+    lists them) and `secrets_kept` says the feature is off; with none stored the list is empty, which is
+    not a failed item. A failure of one of these items is reported in its entry and does not stop the
+    others, so the response is 200 even when some items failed; run the call again to retry them. A
+    failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role` or
+    `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
     `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write
@@ -504,11 +507,12 @@ async def asyncio(
     scope is deleted (team, project and VM secrets stay with the team, project or VM), and every VM they
     own is stopped, under its lifecycle lock and as read again under it: one in the middle of a
     transition then is not touched and is a failed item. VMs are never deleted or reassigned. On a host
-    with the secrets feature off, the secrets entry is one failed item (`name` `*`, `secrets feature
-    disabled; nothing deleted`). A failure of one of these items is reported in its entry and does not
-    stop the others, so the response is 200 even when some items failed; run the call again to retry
-    them. A failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role`
-    or `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
+    with the secrets feature off, the user's stored secrets are still removed from the store (a dry run
+    lists them) and `secrets_kept` says the feature is off; with none stored the list is empty, which is
+    not a failed item. A failure of one of these items is reported in its entry and does not stop the
+    others, so the response is 200 even when some items failed; run the call again to retry them. A
+    failed item is an entry with `ok` false, a VM whose `outcome` is `failed`, a `warpgate_role` or
+    `warpgate_user` whose `outcome` is `failed`, any `cli_sessions_failed` entry, a
     `second_sweep_error`, or a `warpgate_admin_roles_error`.
 
     With `{"dry_run": true}` the response is the same report and nothing is changed: no record, no write

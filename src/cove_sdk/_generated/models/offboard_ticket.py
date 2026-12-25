@@ -27,12 +27,18 @@ class OffboardTicket:
             error (None | str | Unset): Why deleting (or listing) failed, when `ok` is false: the ticket
                 still works.
             target (None | str | Unset): The name of the target the ticket opens.
+            username (None | str | Unset): The name Warpgate lists the ticket under, given for each ticket step 2
+                found in Warpgate's own listing (deleted, or with `ok` false when its
+                delete failed): a CLI ticket Cove held no record of, a ticket under
+                another spelling of the person's name (differing only in letter
+                case), or an invite they minted in someone else's name.
     """
 
     id: str
     ok: bool
     error: None | str | Unset = UNSET
     target: None | str | Unset = UNSET
+    username: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,6 +58,12 @@ class OffboardTicket:
         else:
             target = self.target
 
+        username: None | str | Unset
+        if isinstance(self.username, Unset):
+            username = UNSET
+        else:
+            username = self.username
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -64,6 +76,8 @@ class OffboardTicket:
             field_dict["error"] = error
         if target is not UNSET:
             field_dict["target"] = target
+        if username is not UNSET:
+            field_dict["username"] = username
 
         return field_dict
 
@@ -92,11 +106,21 @@ class OffboardTicket:
 
         target = _parse_target(d.pop("target", UNSET))
 
+        def _parse_username(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        username = _parse_username(d.pop("username", UNSET))
+
         offboard_ticket = cls(
             id=id,
             ok=ok,
             error=error,
             target=target,
+            username=username,
         )
 
         offboard_ticket.additional_properties = d

@@ -133,11 +133,11 @@ def sync_detailed(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides and tags they set, VM renames and share withdrawals still waiting on Warpgate that they
-    asked for, offboardings they ran), deleted VMs of a service key that were charged to them, the
-    service keys that were bound to them (a key name is never re-bound, so its binding stays), and the
-    secrets they set on a team, project or VM. The response lists every table with the rows deleted (or,
-    in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
+    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
+    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
+    stays), and the secrets they set on a team, project or VM. The response lists every table with the
+    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -146,27 +146,31 @@ def sync_detailed(
     again and deal with what it reports. Refused too while the name is in `[auth] admins`, compared
     regardless of ASCII case, since the shut-out marker is all that keeps an offboarded name out and a
     listed name signs in as an administrator: take them out of the list and restart Cove first. The same
-    goes for `[auth] nested_virt_users`. Refused until an offboarding run has finished having kept
-    nothing (their Warpgate user deleted or not found, every secret in their own scope and every port
-    invite they minted on someone else's VM deleted): every run clears that record when it starts, so a
-    run that kept something, one still going, or an offboarding from before the upgrade that added the
-    record means offboarding them again first. Refused too while any secret is left in the person's own
-    scope, or while those secrets cannot be listed, and, on a host with a configured Warpgate, while
-    Warpgate has a user under the name (compared regardless of letter case) or cannot be asked: the
-    purge asks it each time, before its transaction, as it lists those secrets. Refused too while a
-    Warpgate is configured but the daemon started without a client for it (the embedded Warpgate on a
-    Mac), since what it holds cannot be read. For port invites the purge trusts the offboarding run's
-    record: it does not list Warpgate's tickets itself, so an invite offboarding could not find (one
-    with no audit record) is not caught. A dry run reports these with the other reasons. It also waits,
-    and says how (purge again, not offboard again): while the name of a deleted VM of theirs is still
-    held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since a purge would
-    free the name early), and while a rename of a deleted VM of theirs has not finished (the purge would
-    remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name, the
-    administrator themselves, and a name stored in more than one spelling that differs only by case, in
-    any table that holds a person (the answer names each spelling and where it is; a spelling found only
-    in a service-key binding that has ended or a deleted VM's charge does not count, since a purge keeps
-    those rows). The name is matched regardless of ASCII case and is not checked against the current
-    username rules: it names a record that exists. 404 when Cove has no record of the name.
+    goes for `[auth] nested_virt_users` and `[auth] choose_host_users`. Refused until an offboarding run
+    has finished having kept nothing (their Warpgate user deleted or not found, every secret in their
+    own scope and every port invite they minted on someone else's VM deleted): every run clears that
+    record when it starts, so a run that kept something, one still going, or an offboarding from before
+    the upgrade that added the record means offboarding them again first. Refused too while any secret
+    is left in the person's own scope, or while those secrets cannot be listed, and, on a host with a
+    configured Warpgate, while Warpgate has a user under the name (compared regardless of letter case),
+    lists a ticket for a user under the name (same comparison), a port invite they minted or a ticket
+    with no user name, or cannot be asked: the purge asks it each time, before its transaction, as it
+    lists those secrets. Offboard them again, revoke the invite (`cove share revoke <vm> <invite-id>`),
+    or delete the ticket in Warpgate's admin UI (a Mac's embedded Warpgate has none), then purge. When
+    Warpgate cannot be asked (stopped, or still starting just after Cove restarted), wait for it to come
+    up, then purge again (on a Mac, `cove status` shows its `Warpgate:` line as `ready` once it is up).
+    Refused too while a Warpgate is configured but the daemon started without a client for it (the
+    embedded Warpgate on a Mac), since what it holds cannot be read. A port invite with no audit record
+    cannot be tied to the person, so it is not caught. A dry run reports these with the other reasons.
+    It also waits, and says how (purge again, not offboard again): while the name of a deleted VM of
+    theirs is still held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since
+    a purge would free the name early), and while a rename of a deleted VM of theirs has not finished
+    (the purge would remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name,
+    the administrator themselves, and a name stored in more than one spelling that differs only by case,
+    in any table that holds a person (the answer names each spelling and where it is; a spelling found
+    only in a service-key binding that has ended or a deleted VM's charge does not count, since a purge
+    keeps those rows). The name is matched regardless of ASCII case and is not checked against the
+    current username rules: it names a record that exists. 404 when Cove has no record of the name.
 
     The purge also removes the shut-out: if the person is still in the identity provider they can sign
     in again and start from nothing. Remove them there first. Nothing is changed at Warpgate (the purge
@@ -232,11 +236,11 @@ def sync(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides and tags they set, VM renames and share withdrawals still waiting on Warpgate that they
-    asked for, offboardings they ran), deleted VMs of a service key that were charged to them, the
-    service keys that were bound to them (a key name is never re-bound, so its binding stays), and the
-    secrets they set on a team, project or VM. The response lists every table with the rows deleted (or,
-    in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
+    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
+    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
+    stays), and the secrets they set on a team, project or VM. The response lists every table with the
+    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -245,27 +249,31 @@ def sync(
     again and deal with what it reports. Refused too while the name is in `[auth] admins`, compared
     regardless of ASCII case, since the shut-out marker is all that keeps an offboarded name out and a
     listed name signs in as an administrator: take them out of the list and restart Cove first. The same
-    goes for `[auth] nested_virt_users`. Refused until an offboarding run has finished having kept
-    nothing (their Warpgate user deleted or not found, every secret in their own scope and every port
-    invite they minted on someone else's VM deleted): every run clears that record when it starts, so a
-    run that kept something, one still going, or an offboarding from before the upgrade that added the
-    record means offboarding them again first. Refused too while any secret is left in the person's own
-    scope, or while those secrets cannot be listed, and, on a host with a configured Warpgate, while
-    Warpgate has a user under the name (compared regardless of letter case) or cannot be asked: the
-    purge asks it each time, before its transaction, as it lists those secrets. Refused too while a
-    Warpgate is configured but the daemon started without a client for it (the embedded Warpgate on a
-    Mac), since what it holds cannot be read. For port invites the purge trusts the offboarding run's
-    record: it does not list Warpgate's tickets itself, so an invite offboarding could not find (one
-    with no audit record) is not caught. A dry run reports these with the other reasons. It also waits,
-    and says how (purge again, not offboard again): while the name of a deleted VM of theirs is still
-    held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since a purge would
-    free the name early), and while a rename of a deleted VM of theirs has not finished (the purge would
-    remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name, the
-    administrator themselves, and a name stored in more than one spelling that differs only by case, in
-    any table that holds a person (the answer names each spelling and where it is; a spelling found only
-    in a service-key binding that has ended or a deleted VM's charge does not count, since a purge keeps
-    those rows). The name is matched regardless of ASCII case and is not checked against the current
-    username rules: it names a record that exists. 404 when Cove has no record of the name.
+    goes for `[auth] nested_virt_users` and `[auth] choose_host_users`. Refused until an offboarding run
+    has finished having kept nothing (their Warpgate user deleted or not found, every secret in their
+    own scope and every port invite they minted on someone else's VM deleted): every run clears that
+    record when it starts, so a run that kept something, one still going, or an offboarding from before
+    the upgrade that added the record means offboarding them again first. Refused too while any secret
+    is left in the person's own scope, or while those secrets cannot be listed, and, on a host with a
+    configured Warpgate, while Warpgate has a user under the name (compared regardless of letter case),
+    lists a ticket for a user under the name (same comparison), a port invite they minted or a ticket
+    with no user name, or cannot be asked: the purge asks it each time, before its transaction, as it
+    lists those secrets. Offboard them again, revoke the invite (`cove share revoke <vm> <invite-id>`),
+    or delete the ticket in Warpgate's admin UI (a Mac's embedded Warpgate has none), then purge. When
+    Warpgate cannot be asked (stopped, or still starting just after Cove restarted), wait for it to come
+    up, then purge again (on a Mac, `cove status` shows its `Warpgate:` line as `ready` once it is up).
+    Refused too while a Warpgate is configured but the daemon started without a client for it (the
+    embedded Warpgate on a Mac), since what it holds cannot be read. A port invite with no audit record
+    cannot be tied to the person, so it is not caught. A dry run reports these with the other reasons.
+    It also waits, and says how (purge again, not offboard again): while the name of a deleted VM of
+    theirs is still held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since
+    a purge would free the name early), and while a rename of a deleted VM of theirs has not finished
+    (the purge would remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name,
+    the administrator themselves, and a name stored in more than one spelling that differs only by case,
+    in any table that holds a person (the answer names each spelling and where it is; a spelling found
+    only in a service-key binding that has ended or a deleted VM's charge does not count, since a purge
+    keeps those rows). The name is matched regardless of ASCII case and is not checked against the
+    current username rules: it names a record that exists. 404 when Cove has no record of the name.
 
     The purge also removes the shut-out: if the person is still in the identity provider they can sign
     in again and start from nothing. Remove them there first. Nothing is changed at Warpgate (the purge
@@ -326,11 +334,11 @@ async def asyncio_detailed(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides and tags they set, VM renames and share withdrawals still waiting on Warpgate that they
-    asked for, offboardings they ran), deleted VMs of a service key that were charged to them, the
-    service keys that were bound to them (a key name is never re-bound, so its binding stays), and the
-    secrets they set on a team, project or VM. The response lists every table with the rows deleted (or,
-    in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
+    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
+    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
+    stays), and the secrets they set on a team, project or VM. The response lists every table with the
+    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -339,27 +347,31 @@ async def asyncio_detailed(
     again and deal with what it reports. Refused too while the name is in `[auth] admins`, compared
     regardless of ASCII case, since the shut-out marker is all that keeps an offboarded name out and a
     listed name signs in as an administrator: take them out of the list and restart Cove first. The same
-    goes for `[auth] nested_virt_users`. Refused until an offboarding run has finished having kept
-    nothing (their Warpgate user deleted or not found, every secret in their own scope and every port
-    invite they minted on someone else's VM deleted): every run clears that record when it starts, so a
-    run that kept something, one still going, or an offboarding from before the upgrade that added the
-    record means offboarding them again first. Refused too while any secret is left in the person's own
-    scope, or while those secrets cannot be listed, and, on a host with a configured Warpgate, while
-    Warpgate has a user under the name (compared regardless of letter case) or cannot be asked: the
-    purge asks it each time, before its transaction, as it lists those secrets. Refused too while a
-    Warpgate is configured but the daemon started without a client for it (the embedded Warpgate on a
-    Mac), since what it holds cannot be read. For port invites the purge trusts the offboarding run's
-    record: it does not list Warpgate's tickets itself, so an invite offboarding could not find (one
-    with no audit record) is not caught. A dry run reports these with the other reasons. It also waits,
-    and says how (purge again, not offboard again): while the name of a deleted VM of theirs is still
-    held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since a purge would
-    free the name early), and while a rename of a deleted VM of theirs has not finished (the purge would
-    remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name, the
-    administrator themselves, and a name stored in more than one spelling that differs only by case, in
-    any table that holds a person (the answer names each spelling and where it is; a spelling found only
-    in a service-key binding that has ended or a deleted VM's charge does not count, since a purge keeps
-    those rows). The name is matched regardless of ASCII case and is not checked against the current
-    username rules: it names a record that exists. 404 when Cove has no record of the name.
+    goes for `[auth] nested_virt_users` and `[auth] choose_host_users`. Refused until an offboarding run
+    has finished having kept nothing (their Warpgate user deleted or not found, every secret in their
+    own scope and every port invite they minted on someone else's VM deleted): every run clears that
+    record when it starts, so a run that kept something, one still going, or an offboarding from before
+    the upgrade that added the record means offboarding them again first. Refused too while any secret
+    is left in the person's own scope, or while those secrets cannot be listed, and, on a host with a
+    configured Warpgate, while Warpgate has a user under the name (compared regardless of letter case),
+    lists a ticket for a user under the name (same comparison), a port invite they minted or a ticket
+    with no user name, or cannot be asked: the purge asks it each time, before its transaction, as it
+    lists those secrets. Offboard them again, revoke the invite (`cove share revoke <vm> <invite-id>`),
+    or delete the ticket in Warpgate's admin UI (a Mac's embedded Warpgate has none), then purge. When
+    Warpgate cannot be asked (stopped, or still starting just after Cove restarted), wait for it to come
+    up, then purge again (on a Mac, `cove status` shows its `Warpgate:` line as `ready` once it is up).
+    Refused too while a Warpgate is configured but the daemon started without a client for it (the
+    embedded Warpgate on a Mac), since what it holds cannot be read. A port invite with no audit record
+    cannot be tied to the person, so it is not caught. A dry run reports these with the other reasons.
+    It also waits, and says how (purge again, not offboard again): while the name of a deleted VM of
+    theirs is still held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since
+    a purge would free the name early), and while a rename of a deleted VM of theirs has not finished
+    (the purge would remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name,
+    the administrator themselves, and a name stored in more than one spelling that differs only by case,
+    in any table that holds a person (the answer names each spelling and where it is; a spelling found
+    only in a service-key binding that has ended or a deleted VM's charge does not count, since a purge
+    keeps those rows). The name is matched regardless of ASCII case and is not checked against the
+    current username rules: it names a record that exists. 404 when Cove has no record of the name.
 
     The purge also removes the shut-out: if the person is still in the identity provider they can sign
     in again and start from nothing. Remove them there first. Nothing is changed at Warpgate (the purge
@@ -423,11 +435,11 @@ async def asyncio(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides and tags they set, VM renames and share withdrawals still waiting on Warpgate that they
-    asked for, offboardings they ran), deleted VMs of a service key that were charged to them, the
-    service keys that were bound to them (a key name is never re-bound, so its binding stays), and the
-    secrets they set on a team, project or VM. The response lists every table with the rows deleted (or,
-    in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
+    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
+    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
+    stays), and the secrets they set on a team, project or VM. The response lists every table with the
+    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -436,27 +448,31 @@ async def asyncio(
     again and deal with what it reports. Refused too while the name is in `[auth] admins`, compared
     regardless of ASCII case, since the shut-out marker is all that keeps an offboarded name out and a
     listed name signs in as an administrator: take them out of the list and restart Cove first. The same
-    goes for `[auth] nested_virt_users`. Refused until an offboarding run has finished having kept
-    nothing (their Warpgate user deleted or not found, every secret in their own scope and every port
-    invite they minted on someone else's VM deleted): every run clears that record when it starts, so a
-    run that kept something, one still going, or an offboarding from before the upgrade that added the
-    record means offboarding them again first. Refused too while any secret is left in the person's own
-    scope, or while those secrets cannot be listed, and, on a host with a configured Warpgate, while
-    Warpgate has a user under the name (compared regardless of letter case) or cannot be asked: the
-    purge asks it each time, before its transaction, as it lists those secrets. Refused too while a
-    Warpgate is configured but the daemon started without a client for it (the embedded Warpgate on a
-    Mac), since what it holds cannot be read. For port invites the purge trusts the offboarding run's
-    record: it does not list Warpgate's tickets itself, so an invite offboarding could not find (one
-    with no audit record) is not caught. A dry run reports these with the other reasons. It also waits,
-    and says how (purge again, not offboard again): while the name of a deleted VM of theirs is still
-    held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since a purge would
-    free the name early), and while a rename of a deleted VM of theirs has not finished (the purge would
-    remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name, the
-    administrator themselves, and a name stored in more than one spelling that differs only by case, in
-    any table that holds a person (the answer names each spelling and where it is; a spelling found only
-    in a service-key binding that has ended or a deleted VM's charge does not count, since a purge keeps
-    those rows). The name is matched regardless of ASCII case and is not checked against the current
-    username rules: it names a record that exists. 404 when Cove has no record of the name.
+    goes for `[auth] nested_virt_users` and `[auth] choose_host_users`. Refused until an offboarding run
+    has finished having kept nothing (their Warpgate user deleted or not found, every secret in their
+    own scope and every port invite they minted on someone else's VM deleted): every run clears that
+    record when it starts, so a run that kept something, one still going, or an offboarding from before
+    the upgrade that added the record means offboarding them again first. Refused too while any secret
+    is left in the person's own scope, or while those secrets cannot be listed, and, on a host with a
+    configured Warpgate, while Warpgate has a user under the name (compared regardless of letter case),
+    lists a ticket for a user under the name (same comparison), a port invite they minted or a ticket
+    with no user name, or cannot be asked: the purge asks it each time, before its transaction, as it
+    lists those secrets. Offboard them again, revoke the invite (`cove share revoke <vm> <invite-id>`),
+    or delete the ticket in Warpgate's admin UI (a Mac's embedded Warpgate has none), then purge. When
+    Warpgate cannot be asked (stopped, or still starting just after Cove restarted), wait for it to come
+    up, then purge again (on a Mac, `cove status` shows its `Warpgate:` line as `ready` once it is up).
+    Refused too while a Warpgate is configured but the daemon started without a client for it (the
+    embedded Warpgate on a Mac), since what it holds cannot be read. A port invite with no audit record
+    cannot be tied to the person, so it is not caught. A dry run reports these with the other reasons.
+    It also waits, and says how (purge again, not offboard again): while the name of a deleted VM of
+    theirs is still held after the delete (up to `hostname_cooldown_secs`, 60 seconds by default, since
+    a purge would free the name early), and while a rename of a deleted VM of theirs has not finished
+    (the purge would remove the address its DNS clean-up needs). Also refused: a `svc:` or `team:` name,
+    the administrator themselves, and a name stored in more than one spelling that differs only by case,
+    in any table that holds a person (the answer names each spelling and where it is; a spelling found
+    only in a service-key binding that has ended or a deleted VM's charge does not count, since a purge
+    keeps those rows). The name is matched regardless of ASCII case and is not checked against the
+    current username rules: it names a record that exists. 404 when Cove has no record of the name.
 
     The purge also removes the shut-out: if the person is still in the identity provider they can sign
     in again and start from nothing. Remove them there first. Nothing is changed at Warpgate (the purge

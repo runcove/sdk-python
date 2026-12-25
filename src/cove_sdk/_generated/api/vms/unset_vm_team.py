@@ -88,7 +88,9 @@ def sync_detailed(
     """Detach a VM from its team
 
      Returns the VM to being personally owned. Idempotent — detaching an already-personal VM still
-    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422).
+    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422), nor can
+    a VM owned by a team (`team:<slug>`): it stays with its team. Needs the `access:write` scope and a
+    person, as attributing does.
 
     Args:
         name (str):
@@ -120,7 +122,9 @@ def sync(
     """Detach a VM from its team
 
      Returns the VM to being personally owned. Idempotent — detaching an already-personal VM still
-    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422).
+    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422), nor can
+    a VM owned by a team (`team:<slug>`): it stays with its team. Needs the `access:write` scope and a
+    person, as attributing does.
 
     Args:
         name (str):
@@ -147,7 +151,9 @@ async def asyncio_detailed(
     """Detach a VM from its team
 
      Returns the VM to being personally owned. Idempotent — detaching an already-personal VM still
-    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422).
+    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422), nor can
+    a VM owned by a team (`team:<slug>`): it stays with its team. Needs the `access:write` scope and a
+    person, as attributing does.
 
     Args:
         name (str):
@@ -177,7 +183,9 @@ async def asyncio(
     """Detach a VM from its team
 
      Returns the VM to being personally owned. Idempotent — detaching an already-personal VM still
-    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422).
+    returns 204. A VM owned by a service key and attributed to a team cannot be detached (422), nor can
+    a VM owned by a team (`team:<slug>`): it stays with its team. Needs the `access:write` scope and a
+    person, as attributing does.
 
     Args:
         name (str):

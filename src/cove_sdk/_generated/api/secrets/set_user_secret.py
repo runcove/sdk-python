@@ -137,7 +137,9 @@ def sync_detailed(
      Insert-or-overwrite on the user scope. Best-effort fans out to the named user's RUNNING VMs
     immediately in addition to the usual event-driven reinject on their next lifecycle event — the
     response's `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee
-    (contrast `rotate`, below, which acks). ACL is self-or-admin.
+    (contrast `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker
+    hosts holding one of this scope's VMs that were not reached, so their running VMs did not get the
+    change; it is absent when every host was reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -199,7 +201,9 @@ def sync(
      Insert-or-overwrite on the user scope. Best-effort fans out to the named user's RUNNING VMs
     immediately in addition to the usual event-driven reinject on their next lifecycle event — the
     response's `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee
-    (contrast `rotate`, below, which acks). ACL is self-or-admin.
+    (contrast `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker
+    hosts holding one of this scope's VMs that were not reached, so their running VMs did not get the
+    change; it is absent when every host was reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -256,7 +260,9 @@ async def asyncio_detailed(
      Insert-or-overwrite on the user scope. Best-effort fans out to the named user's RUNNING VMs
     immediately in addition to the usual event-driven reinject on their next lifecycle event — the
     response's `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee
-    (contrast `rotate`, below, which acks). ACL is self-or-admin.
+    (contrast `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker
+    hosts holding one of this scope's VMs that were not reached, so their running VMs did not get the
+    change; it is absent when every host was reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or
@@ -316,7 +322,9 @@ async def asyncio(
      Insert-or-overwrite on the user scope. Best-effort fans out to the named user's RUNNING VMs
     immediately in addition to the usual event-driven reinject on their next lifecycle event — the
     response's `vm_count` reports how many running VMs the fan-out reached, with no ack guarantee
-    (contrast `rotate`, below, which acks). ACL is self-or-admin.
+    (contrast `rotate`, below, which acks). `hosts_not_asked`, an array of strings, names the worker
+    hosts holding one of this scope's VMs that were not reached, so their running VMs did not get the
+    change; it is absent when every host was reached. ACL is self-or-admin.
 
     An API key needs MORE than `secrets:write` to reach a principal it is not. The admin half of the ACL
     above is gated on the key's own grants: writing another user's secrets, or those of a team or

@@ -234,6 +234,13 @@ class UploadStalledError(CoveAPIError):
     ``cove cp``: the sender stalled, so look at the sending side before trying again."""
 
 
+class SetupWipeUnconfirmedError(CoveAPIError):
+    """503 ``setup_wipe_unconfirmed``: a ``setup_tag`` exec ran its command, but the guest did not
+    confirm that the setup secrets were wiped. The command's output is not returned, the secrets
+    are already deleted from the host, and their removal from the VM is retried by the host.
+    Not a retry: running the command again would run it without those secrets."""
+
+
 class UnavailableError(ServerError):
     """503 ``unavailable``: something the operation depends on is not available right now; the
     message says what. For file transfer: the guest agent connection was lost or timed out, or the
@@ -306,6 +313,7 @@ _CODE: dict[str, tuple[int, type[CoveAPIError]]] = {
     "file_not_found": (404, VmFileNotFoundError),
     "file_not_regular": (422, FileNotRegularError),
     "upload_stalled": (408, UploadStalledError),
+    "setup_wipe_unconfirmed": (503, SetupWipeUnconfirmedError),
     "unavailable": (503, UnavailableError),
 }
 

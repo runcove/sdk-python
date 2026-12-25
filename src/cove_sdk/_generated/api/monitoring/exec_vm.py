@@ -187,8 +187,9 @@ def sync_detailed(
 
     The caller needs SSH access to the VM (`vm.ssh`): the owner, a sharee, or an administrator (an
     admin-listed user's session or admin key; their ordinary API key or connected app is not one, and
-    gets the same 404 as a VM that does not exist). An exec by anyone other than the VM's owner is
-    recorded in the audit log as `vm.exec.opened`; the command line is not recorded.
+    gets the same 404 as a VM that does not exist). An exec by anyone (the VM's owner, a sharee, an
+    administrator) is recorded in the audit log in the opener's name as `vm.exec.opened`; the command
+    line is not recorded.
 
     Args:
         name (str):
@@ -300,8 +301,9 @@ def sync(
 
     The caller needs SSH access to the VM (`vm.ssh`): the owner, a sharee, or an administrator (an
     admin-listed user's session or admin key; their ordinary API key or connected app is not one, and
-    gets the same 404 as a VM that does not exist). An exec by anyone other than the VM's owner is
-    recorded in the audit log as `vm.exec.opened`; the command line is not recorded.
+    gets the same 404 as a VM that does not exist). An exec by anyone (the VM's owner, a sharee, an
+    administrator) is recorded in the audit log in the opener's name as `vm.exec.opened`; the command
+    line is not recorded.
 
     Args:
         name (str):
@@ -408,8 +410,9 @@ async def asyncio_detailed(
 
     The caller needs SSH access to the VM (`vm.ssh`): the owner, a sharee, or an administrator (an
     admin-listed user's session or admin key; their ordinary API key or connected app is not one, and
-    gets the same 404 as a VM that does not exist). An exec by anyone other than the VM's owner is
-    recorded in the audit log as `vm.exec.opened`; the command line is not recorded.
+    gets the same 404 as a VM that does not exist). An exec by anyone (the VM's owner, a sharee, an
+    administrator) is recorded in the audit log in the opener's name as `vm.exec.opened`; the command
+    line is not recorded.
 
     Args:
         name (str):
@@ -519,8 +522,9 @@ async def asyncio(
 
     The caller needs SSH access to the VM (`vm.ssh`): the owner, a sharee, or an administrator (an
     admin-listed user's session or admin key; their ordinary API key or connected app is not one, and
-    gets the same 404 as a VM that does not exist). An exec by anyone other than the VM's owner is
-    recorded in the audit log as `vm.exec.opened`; the command line is not recorded.
+    gets the same 404 as a VM that does not exist). An exec by anyone (the VM's owner, a sharee, an
+    administrator) is recorded in the audit log in the opener's name as `vm.exec.opened`; the command
+    line is not recorded.
 
     Args:
         name (str):

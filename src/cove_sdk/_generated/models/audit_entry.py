@@ -41,6 +41,10 @@ class AuditEntry:
 
             `#[serde(default)]` so a legacy daemon that omits the column (pre-migration
             018) deserializes to `None`.
+        team (None | str | Unset): The name of the team the VM was charged to when the row was written,
+            present only when the reader may read that team (a member of it, or a
+            Cove admin). Absent for a row with no team, and for a team the reader
+            cannot read: the two look alike.
         vm_id (None | str | Unset):
         vm_name (None | str | Unset):
     """
@@ -58,6 +62,7 @@ class AuditEntry:
     source_ip: None | str | Unset = UNSET
     sudo_auth_at: None | str | Unset = UNSET
     sudo_satisfied: bool | None | Unset = UNSET
+    team: None | str | Unset = UNSET
     vm_id: None | str | Unset = UNSET
     vm_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -121,6 +126,12 @@ class AuditEntry:
         else:
             sudo_satisfied = self.sudo_satisfied
 
+        team: None | str | Unset
+        if isinstance(self.team, Unset):
+            team = UNSET
+        else:
+            team = self.team
+
         vm_id: None | str | Unset
         if isinstance(self.vm_id, Unset):
             vm_id = UNSET
@@ -160,6 +171,8 @@ class AuditEntry:
             field_dict["sudo_auth_at"] = sudo_auth_at
         if sudo_satisfied is not UNSET:
             field_dict["sudo_satisfied"] = sudo_satisfied
+        if team is not UNSET:
+            field_dict["team"] = team
         if vm_id is not UNSET:
             field_dict["vm_id"] = vm_id
         if vm_name is not UNSET:
@@ -252,6 +265,15 @@ class AuditEntry:
 
         sudo_satisfied = _parse_sudo_satisfied(d.pop("sudo_satisfied", UNSET))
 
+        def _parse_team(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        team = _parse_team(d.pop("team", UNSET))
+
         def _parse_vm_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -284,6 +306,7 @@ class AuditEntry:
             source_ip=source_ip,
             sudo_auth_at=sudo_auth_at,
             sudo_satisfied=sudo_satisfied,
+            team=team,
             vm_id=vm_id,
             vm_name=vm_name,
         )

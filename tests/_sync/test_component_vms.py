@@ -10,6 +10,7 @@ from cove_sdk._sync._transport import SyncCoveTransport
 from cove_sdk._sync.resources.vms import Vms
 from cove_sdk._colour import monotonic
 from cove_sdk._generated.models import (
+    AttentionStatus,
     CloneResponse,
     ConnectionInfo,
     CreateVmRequest,
@@ -18,7 +19,10 @@ from cove_sdk._generated.models import (
     ProxyInvite,
     ProxyPortInfo,
     ProxyUrlInfo,
+    RaiseOutcome,
+    RemovalResponse,
     ResizeResult,
+    StopVmAnswer,
     VmConsole,
     VmDetail,
     VmEvent,
@@ -29,7 +33,15 @@ from cove_sdk._generated.models import (
     VmTelemetrySeries,
 )
 from cove_sdk.auth import BearerAuth
-from cove_sdk.errors import ConflictError, CoveError, CoveTimeoutError, NotFoundError
+from cove_sdk.errors import (
+    ConflictError,
+    CoveError,
+    CoveTimeoutError,
+    NotFoundError,
+    PermissionDeniedError,
+    RateLimitError,
+    ValidationError,
+)
 
 
 def _vms(api: Api) -> Vms:
@@ -160,14 +172,18 @@ def test_component_vms_get_maps_404() -> None:
         _vms(api).get("x")
 
 
-def test_component_vms_lifecycle_verbs_post_and_return_none() -> None:
+def test_component_vms_lifecycle_verbs_post() -> None:
     api = Api()
     api.on("POST", "/api/vms/v/stop", 202)
     for verb in ("start", "pause", "resume", "recover"):
         api.on("POST", f"/api/vms/v/{verb}", 200)
     api.on("DELETE", "/api/vms/v", 202)
     vms = _vms(api)
-    assert vms.stop("v") is None
+    # A server that predates the stop answer replies with an empty 202: no deletion scheduled.
+    stopped = vms.stop("v")
+    assert isinstance(stopped, StopVmAnswer)
+    assert stopped.schedules_deletion is False
+    assert not stopped.message
     assert vms.start("v") is None
     assert vms.pause("v") is None
     assert vms.resume("v") is None
@@ -181,6 +197,19 @@ def test_component_vms_lifecycle_verbs_post_and_return_none() -> None:
         ("POST", "/api/vms/v/recover"),
         ("DELETE", "/api/vms/v"),
     ]
+
+
+def test_component_vms_stop_returns_the_answer() -> None:
+    message = "v is ephemeral: this stop deletes it once it is stopped."
+    api = Api().on(
+        "POST",
+        "/api/vms/v/stop",
+        (202, {"schedules_deletion": True, "message": message}),
+    )
+    stopped = _vms(api).stop("v")
+    assert isinstance(stopped, StopVmAnswer)
+    assert stopped.schedules_deletion is True
+    assert stopped.message == message
 
 
 def test_component_vms_wake_resize_clone_connect() -> None:
@@ -333,6 +362,70 @@ def test_component_vms_ports_and_invites() -> None:
     assert [i.invite_id for i in invites] == ["inv1"]
     assert vms.revoke_invite("v", "inv1") is None
     assert api.last.url.path == "/api/vms/v/invites/inv1"
+
+
+def test_component_vms_attention_raise_read_and_clear() -> None:
+    api = (
+        Api()
+        .on(
+            "PUT",
+            "/api/vms/v/attention",
+            (200, {"expires_at": "2026-12-12T12:00:00Z", "refreshed": False}),
+            (200, {"expires_at": "2026-12-12T13:00:00Z", "refreshed": True}),
+        )
+        .on(
+            "GET",
+            "/api/vms/v/attention",
+            (200, {"needs_a_person": True, "raised_at": "2026-12-12T00:00:00Z"}),
+            (200, {"needs_a_person": False}),
+        )
+        .on(
+            "DELETE",
+            "/api/vms/v/attention",
+            (200, {"existed": True}),
+            (200, {"existed": False}),
+        )
+    )
+    vms = _vms(api)
+    raised = vms.raise_attention("v", "stuck on a prompt")
+    assert (api.last.method, api.last_json()) == (
+        "PUT",
+        {"reason": "stuck on a prompt"},
+    )
+    assert isinstance(raised, RaiseOutcome) and raised.refreshed is False
+    again = vms.raise_attention("v", "stuck on a prompt")
+    assert again.refreshed is True
+    up = vms.get_attention("v")
+    assert api.last.method == "GET" and api.last.url.path == "/api/vms/v/attention"
+    assert isinstance(up, AttentionStatus) and up.needs_a_person is True
+    assert up.raised_at is not None
+    down = vms.get_attention("v")
+    assert down.needs_a_person is False
+    cleared = vms.clear_attention("v")
+    assert api.last.method == "DELETE"
+    assert isinstance(cleared, RemovalResponse) and cleared.existed is True
+    assert (vms.clear_attention("v")).existed is False
+
+
+def test_component_vms_attention_raise_refusals_are_typed() -> None:
+    cases: list[tuple[int, str, type[CoveError]]] = [
+        (403, "scope_denied", PermissionDeniedError),
+        (404, "vm_not_found", NotFoundError),
+        (422, "validation_failed", ValidationError),
+        (429, "rate_limited", RateLimitError),
+    ]
+    for status, code, error in cases:
+        api = Api().on(
+            "PUT", "/api/vms/v/attention", (status, {"code": code, "message": "no"})
+        )
+        with pytest.raises(error) as info:
+            _vms(api).raise_attention("v", "x")
+        assert (info.value.status, info.value.code) == (status, code)
+
+
+def test_component_vms_attention_name_is_one_path_segment() -> None:
+    api = Api().on("GET", "/api/vms/a%2Fb/attention", (200, {"needs_a_person": False}))
+    assert (_vms(api).get_attention("a/b")).needs_a_person is False
 
 
 def test_component_vms_monitoring() -> None:

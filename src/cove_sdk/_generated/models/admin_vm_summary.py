@@ -72,6 +72,10 @@ class AdminVmSummary:
             vm_id (str):
             vm_name (str):
             degraded (bool | Unset):
+            host (None | str | Unset): The host the VM is recorded on: `local` for the control host's own
+                core, else the worker's name. Absent when the server does not name one
+                (an older server, or a control host that holds no VMs of its own and
+                has no name for its worker).
             last_activity_at (None | str | Unset):
             owner (None | str | Unset):
             ttl_policy (TtlPolicy | Unset): Per-VM TTL policy bundle. Both knobs default to "off" (`Never` / `None`);
@@ -85,6 +89,7 @@ class AdminVmSummary:
     vm_id: str
     vm_name: str
     degraded: bool | Unset = UNSET
+    host: None | str | Unset = UNSET
     last_activity_at: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
     ttl_policy: TtlPolicy | Unset = UNSET
@@ -104,6 +109,12 @@ class AdminVmSummary:
         vm_name = self.vm_name
 
         degraded = self.degraded
+
+        host: None | str | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        else:
+            host = self.host
 
         last_activity_at: None | str | Unset
         if isinstance(self.last_activity_at, Unset):
@@ -135,6 +146,8 @@ class AdminVmSummary:
         )
         if degraded is not UNSET:
             field_dict["degraded"] = degraded
+        if host is not UNSET:
+            field_dict["host"] = host
         if last_activity_at is not UNSET:
             field_dict["last_activity_at"] = last_activity_at
         if owner is not UNSET:
@@ -162,6 +175,15 @@ class AdminVmSummary:
         vm_name = d.pop("vm_name")
 
         degraded = d.pop("degraded", UNSET)
+
+        def _parse_host(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
 
         def _parse_last_activity_at(data: object) -> None | str | Unset:
             if data is None:
@@ -196,6 +218,7 @@ class AdminVmSummary:
             vm_id=vm_id,
             vm_name=vm_name,
             degraded=degraded,
+            host=host,
             last_activity_at=last_activity_at,
             owner=owner,
             ttl_policy=ttl_policy,

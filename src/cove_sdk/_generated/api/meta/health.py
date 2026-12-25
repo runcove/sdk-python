@@ -80,6 +80,22 @@ def sync_detailed(
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
 
+    `egress_unenforced` is set while this daemon's egress table cannot enforce restricted network
+    policies because a bridge netfilter switch (`net.bridge.bridge-nf-call-iptables` or `-ip6tables`) is
+    not 1, as the egress repair pass last read it, and names the switch. New restricted policies are
+    refused while it is set, and VMs already restricted are not enforced, so deploy checks should fail
+    on the field. `status` stays `ok`. It is absent while every switch is on, on a host that does not
+    enforce with nftables, and from servers that predate it. It is also set, with the reason, on a host
+    whose config asks for enforcement and that cannot give it.
+
+    `egress_enforcing` is `true` while this server's config asks for egress enforcement
+    (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
+    and from servers that predate it.
+
+    `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
+    other server, and from servers that predate it, so test tooling that must not run destructive or
+    upgrade checks elsewhere can refuse unless it reads the label it expects.
+
     Root `GET /health` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
     exclusion list in `crate::openapi`). This `/api/health` operation is the described one, and it is
@@ -127,6 +143,22 @@ def sync(
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
 
+    `egress_unenforced` is set while this daemon's egress table cannot enforce restricted network
+    policies because a bridge netfilter switch (`net.bridge.bridge-nf-call-iptables` or `-ip6tables`) is
+    not 1, as the egress repair pass last read it, and names the switch. New restricted policies are
+    refused while it is set, and VMs already restricted are not enforced, so deploy checks should fail
+    on the field. `status` stays `ok`. It is absent while every switch is on, on a host that does not
+    enforce with nftables, and from servers that predate it. It is also set, with the reason, on a host
+    whose config asks for enforcement and that cannot give it.
+
+    `egress_enforcing` is `true` while this server's config asks for egress enforcement
+    (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
+    and from servers that predate it.
+
+    `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
+    other server, and from servers that predate it, so test tooling that must not run destructive or
+    upgrade checks elsewhere can refuse unless it reads the label it expects.
+
     Root `GET /health` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
     exclusion list in `crate::openapi`). This `/api/health` operation is the described one, and it is
@@ -169,6 +201,22 @@ async def asyncio_detailed(
     its registry client, and says why. `status` stays `ok`: its VMs and golden images still work, so
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
+
+    `egress_unenforced` is set while this daemon's egress table cannot enforce restricted network
+    policies because a bridge netfilter switch (`net.bridge.bridge-nf-call-iptables` or `-ip6tables`) is
+    not 1, as the egress repair pass last read it, and names the switch. New restricted policies are
+    refused while it is set, and VMs already restricted are not enforced, so deploy checks should fail
+    on the field. `status` stays `ok`. It is absent while every switch is on, on a host that does not
+    enforce with nftables, and from servers that predate it. It is also set, with the reason, on a host
+    whose config asks for enforcement and that cannot give it.
+
+    `egress_enforcing` is `true` while this server's config asks for egress enforcement
+    (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
+    and from servers that predate it.
+
+    `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
+    other server, and from servers that predate it, so test tooling that must not run destructive or
+    upgrade checks elsewhere can refuse unless it reads the label it expects.
 
     Root `GET /health` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
@@ -214,6 +262,22 @@ async def asyncio(
     its registry client, and says why. `status` stays `ok`: its VMs and golden images still work, so
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
+
+    `egress_unenforced` is set while this daemon's egress table cannot enforce restricted network
+    policies because a bridge netfilter switch (`net.bridge.bridge-nf-call-iptables` or `-ip6tables`) is
+    not 1, as the egress repair pass last read it, and names the switch. New restricted policies are
+    refused while it is set, and VMs already restricted are not enforced, so deploy checks should fail
+    on the field. `status` stays `ok`. It is absent while every switch is on, on a host that does not
+    enforce with nftables, and from servers that predate it. It is also set, with the reason, on a host
+    whose config asks for enforcement and that cannot give it.
+
+    `egress_enforcing` is `true` while this server's config asks for egress enforcement
+    (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
+    and from servers that predate it.
+
+    `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
+    other server, and from servers that predate it, so test tooling that must not run destructive or
+    upgrade checks elsewhere can refuse unless it reads the label it expects.
 
     Root `GET /health` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the

@@ -16,6 +16,11 @@ from typing import Any, cast
 
 from ..._args import build_body, opt
 from ..._colour import sync_sleep, monotonic
+from ..._generated.api.attention import (
+    clear_vm_attention,
+    get_vm_attention,
+    raise_vm_attention,
+)
 from ..._generated.api.monitoring import (
     exec_vm_with_secrets,
     get_vm_console,
@@ -35,15 +40,18 @@ from ..._generated.api.proxy import (
     set_vm_port_public,
 )
 from ..._generated.api.vms import (
+    accept_vm_owner_offer,
     clone_vm,
     connect_vm,
     create_vm,
     delete_vm,
     get_vm,
+    get_vm_owner_offer,
     grant_vm_access,
     list_shared_vms,
     list_vm_access,
     list_vms,
+    offer_vm_owner,
     pause_vm,
     recover_vm,
     rename_vm,
@@ -53,9 +61,11 @@ from ..._generated.api.vms import (
     start_vm,
     stop_vm,
     wake_vm,
+    withdraw_vm_owner_offer,
 )
 from ..._generated.models import (
     AddPortRequest,
+    AttentionStatus,
     CloneRequest,
     CloneResponse,
     ConnectionInfo,
@@ -66,9 +76,15 @@ from ..._generated.models import (
     ExecWithSecretsRequest,
     GrantShareOutcome,
     GrantShareRequest,
+    OfferVmOwnerRequest,
+    OwnerAcceptDto,
+    OwnerOfferDetailDto,
+    OwnerOfferDto,
     ProxyInvite,
     ProxyPortInfo,
     ProxyUrlInfo,
+    RaiseAttentionRequest,
+    RaiseOutcome,
     RemovalResponse,
     RenameVmRequest,
     ResizeRequest,
@@ -77,6 +93,7 @@ from ..._generated.models import (
     SetPublicRequest,
     SharedVmSummary,
     ShareEntry,
+    StopVmAnswer,
     VmConsole,
     VmDetail,
     VmEvent,
@@ -225,9 +242,23 @@ class Vms:
         self._t.call(delete_vm, path={"name": name}, timeout=timeout)
 
     @operation("stopVm")
-    def stop(self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT) -> None:
-        """Stop a VM (graceful, asynchronous). Scope ``vms:write``. 409 from an invalid state."""
-        self._t.call(stop_vm, path={"name": name}, timeout=timeout)
+    def stop(self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT) -> StopVmAnswer:
+        """Stop a VM (graceful, asynchronous). Scope ``vms:write``. 409 from an invalid state.
+
+        Returns the server's answer: ``schedules_deletion`` is true when this stop deletes the
+        VM (an ephemeral VM stopped by a caller who may delete it), with a sentence in
+        ``message``. A server that predates the answer replies with an empty 202, read as
+        ``schedules_deletion=False``. 403 when the VM is ephemeral and the caller may not
+        delete it.
+        """
+        try:
+            answer = self._t.call(stop_vm, path={"name": name}, timeout=timeout)
+        except CoveDecodeError as exc:
+            # A server older than the stop answer replies with an empty 202.
+            if not exc.body.strip():
+                return StopVmAnswer(schedules_deletion=False)
+            raise
+        return cast(StopVmAnswer, answer)
 
     @operation("startVm")
     def start(self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT) -> None:
@@ -345,8 +376,11 @@ class Vms:
         (``code == "vm_name_taken"``, ``retry_after_secs`` set while the name is in its cooldown,
         ``None`` when another VM holds it) or ``invalid_state_transition`` (the VM is being created
         or deleted, or another operation or an earlier rename is still running on it: retry
-        shortly). 502 means the rename was undone and the VM keeps its name; 503 that it failed and
-        was undone, or is being undone in the background: read the VM's name before retrying.
+        shortly). 502 with ``code == "unavailable"`` means the access proxy refused and the rename was
+        undone, so the VM keeps its name; a 502 or 504 with ``internal_error`` is a remote core's
+        answer that was unreadable or never came whole, so the rename may have happened. 503 means
+        it failed and was undone, or is being undone in the background. After a 502 with
+        ``internal_error``, a 504 or a 503, read the VM's name before retrying.
         """
         req = build_body(RenameVmRequest, body, fields)
         vm = self._t.call(rename_vm, path={"name": name}, body=req, timeout=timeout)
@@ -503,6 +537,58 @@ class Vms:
             timeout=timeout,
         )
 
+    # -- attention: the "needs a person" signal ---------------------------------------------------
+
+    @operation("raiseVmAttention")
+    def raise_attention(
+        self, name: str, reason: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> RaiseOutcome:
+        """Say VM ``name`` needs a person, with a one-line ``reason``. Scope ``attention:write``.
+
+        People who can see the VM see a "Needs you" badge on it in the web app, and ``reason`` on
+        the VM's page as plain text, labelled with this key. Cove sends no notification. The caller
+        also needs the VM's SSH right; without it the answer is the unknown-VM 404.
+
+        One signal per VM: a raise with a different ``reason`` replaces it, and a raise of the
+        reason already shown moves its expiry (``refreshed`` is ``True``). It lasts 12 hours from the
+        last raise and ends sooner when it is cleared, the VM stops, hibernates or is deleted, or
+        this key is revoked. A raise on the same VM within 10 seconds of the last one, or the 61st
+        by one key within an hour, is a 429 :class:`~cove_sdk.RateLimitError`.
+
+        422 ``validation_failed`` (nothing stored) when ``reason`` is empty after trimming, longer
+        than 200 characters or 800 bytes, or holds a control character (a newline, tab or ESC
+        included) or a Unicode format character (a bidi override, a zero-width character).
+        """
+        req = build_body(RaiseAttentionRequest, None, {"reason": reason})
+        out = self._t.call(
+            raise_vm_attention, path={"name": name}, body=req, timeout=timeout
+        )
+        return cast(RaiseOutcome, out)
+
+    @operation("getVmAttention")
+    def get_attention(
+        self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> AttentionStatus:
+        """Whether VM ``name`` has a "needs a person" signal up, and since when. Scope ``vms:read``.
+
+        ``needs_a_person`` and, when true, ``raised_at``. The reason is not part of the answer: no
+        API key can read it, it is shown to people in the web app.
+        """
+        status = self._t.call(get_vm_attention, path={"name": name}, timeout=timeout)
+        return cast(AttentionStatus, status)
+
+    @operation("clearVmAttention")
+    def clear_attention(
+        self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> RemovalResponse:
+        """Clear VM ``name``'s "needs a person" signal. Scope ``attention:write``.
+
+        Idempotent: ``existed`` is ``True`` when there was a signal and ``False`` when there was
+        not. The caller also needs the VM's SSH right; without it the answer is the unknown-VM 404.
+        """
+        out = self._t.call(clear_vm_attention, path={"name": name}, timeout=timeout)
+        return cast(RemovalResponse, out)
+
     # -- monitoring ------------------------------------------------------------------------------
 
     @operation("listVmProcesses")
@@ -619,6 +705,15 @@ class Vms:
         ``setup_tag`` selector's secrets are still wiped. A command that exits 124 on its own has
         ``timed_out`` false. ``timeout`` is this client's bound on the whole buffered request, so
         keep it longer than ``timeout_secs``. 503 ``feature_disabled`` when secrets are off.
+
+        A ``setup_tag`` run has two more 503s. ``unavailable`` means the command did not run
+        (the wipe its setup secrets owe the guest could not be recorded): run the same call again.
+        ``setup_wipe_unconfirmed`` (``SetupWipeUnconfirmedError``) means the command ran, its output
+        is not returned, and its setup secrets are deleted from the host while their removal from
+        the VM is retried: do not run it again expecting those secrets. When the message says the
+        secrets are not confirmed deleted, delete them with ``cove secret unset``. A 500 during a ``setup_tag``
+        run means the command may have run (the exec failed after the secrets were sent): do not
+        run it again blindly.
         """
         fields: dict[str, Any] = {"command": list(command), "selector": selector}
         if timeout_secs is not None:
@@ -836,3 +931,72 @@ class Vms:
             timeout=timeout,
         )
         return cast(RevokeShareOutcome, out)
+
+    # -- owner offer: handing a team VM to another member of its team -----------------------------
+
+    @operation("offerVmOwner")
+    def offer_owner(
+        self, name: str, *, recipient: str, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> OwnerOfferDto:
+        """Offer VM ``name`` to ``recipient``, another current member of its team. Scope ``access:write``.
+
+        The VM must be owned by a person and attributed to a team. Nothing changes hands until the
+        recipient calls :meth:`accept_owner_offer`. The caller is the VM's owner, a fleet
+        administrator or an admin of the VM's team, as a person (a session, or a personal API key
+        that is not a connected app). The offer lapses after seven days and when the situation it
+        rests on changes. The answer's ``notice`` says that anything already copied out of the VM is
+        not recalled by the transfer.
+
+        403 the recipient is not a member of the team; 404 absent or not yours (a team or service
+        key, a connected app and an agent's restricted sign-in get the same 404); 409 the VM already
+        has a pending offer, is still being created, or changed owner or team meanwhile; 422 the VM
+        is owned by a team or a service key, has no team, or the recipient already owns it or is a
+        team or service account.
+        """
+        req = build_body(OfferVmOwnerRequest, None, {"recipient": recipient})
+        out = self._t.call(
+            offer_vm_owner, path={"name": name}, body=req, timeout=timeout
+        )
+        return cast(OwnerOfferDto, out)
+
+    @operation("getVmOwnerOffer")
+    def get_owner_offer(
+        self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> OwnerOfferDetailDto:
+        """VM ``name``'s pending owner offer, and ``who_keeps_access``. Scope ``access:read``.
+
+        ``who_keeps_access`` is everyone who can still SSH into the VM or run commands in it once
+        the recipient owns it, so the recipient sees where their user-scope secrets will land before
+        accepting. The offerer side and the recipient may read it. 404 absent, not yours, or no
+        pending offer.
+        """
+        out = self._t.call(get_vm_owner_offer, path={"name": name}, timeout=timeout)
+        return cast(OwnerOfferDetailDto, out)
+
+    @operation("withdrawVmOwnerOffer")
+    def withdraw_owner_offer(
+        self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> None:
+        """End VM ``name``'s pending owner offer. Scope ``access:write``.
+
+        The offerer side (the owner, a fleet administrator, an admin of the team) withdraws it, the
+        recipient declines it. Nothing else changes. 404 absent, not yours, or no pending offer.
+        """
+        self._t.call(withdraw_vm_owner_offer, path={"name": name}, timeout=timeout)
+
+    @operation("acceptVmOwnerOffer")
+    def accept_owner_offer(
+        self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> OwnerAcceptDto:
+        """Accept VM ``name``'s pending owner offer, making the caller its owner. Scope ``access:write``.
+
+        Only the recipient accepts, as a person (their own session or personal API key, not a
+        connected app). The VM's secrets are delivered again: the previous owner's user-scope
+        secrets leave the guest, then the new owner's arrive. ``secrets_redelivery`` says how that
+        went (``delivered``, ``not_running``, ``failed`` or ``not_applicable``) and
+        ``who_keeps_access`` lists everyone who can still SSH or exec into the VM. 404 absent, no
+        pending offer or it lapsed, or the caller may not accept it; 409 the owner, team or offer
+        changed meanwhile: read it and retry.
+        """
+        out = self._t.call(accept_vm_owner_offer, path={"name": name}, timeout=timeout)
+        return cast(OwnerAcceptDto, out)

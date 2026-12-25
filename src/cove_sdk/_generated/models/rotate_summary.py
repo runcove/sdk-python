@@ -23,19 +23,27 @@ class RotateSummary:
     session), so the change was never delivered there. A skipped VM is never
     reported as confirmed (wipe honesty); the resume converge scrubs it when
     the VM comes back. `unconfirmed`/`skipped` default-empty so an older
-    server's `{"vm_count":N}` body still deserialises.
+    server's `{"vm_count":N}` body still deserialises. `hosts_not_asked` names
+    the worker hosts holding one of the scope's VMs that did not answer, or
+    whose listing left out such a VM because two hosts claim its name (some of
+    the scope's running VMs there were not reached); it is left out of the body
+    when every such host answered.
 
         Attributes:
             vm_count (int):
             existed (bool | None | Unset): Set by a secret delete only: `true` when the secret was stored and is now gone,
                 `false` when nothing was stored under that name in that scope (the wipe is still sent; absent from rotate and
                 set replies, and from an older server's delete reply).
+            hosts_not_asked (list[str] | Unset): The worker hosts holding one of this scope's VMs that could not be reached:
+                the host did not answer, or its listing left out a VM because two hosts claim its name. Run the command again
+                once they answer. Absent when every such host answered, and from an older server's reply.
             skipped (list[str] | Unset):
             unconfirmed (list[str] | Unset):
     """
 
     vm_count: int
     existed: bool | None | Unset = UNSET
+    hosts_not_asked: list[str] | Unset = UNSET
     skipped: list[str] | Unset = UNSET
     unconfirmed: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -48,6 +56,10 @@ class RotateSummary:
             existed = UNSET
         else:
             existed = self.existed
+
+        hosts_not_asked: list[str] | Unset = UNSET
+        if not isinstance(self.hosts_not_asked, Unset):
+            hosts_not_asked = self.hosts_not_asked
 
         skipped: list[str] | Unset = UNSET
         if not isinstance(self.skipped, Unset):
@@ -66,6 +78,8 @@ class RotateSummary:
         )
         if existed is not UNSET:
             field_dict["existed"] = existed
+        if hosts_not_asked is not UNSET:
+            field_dict["hosts_not_asked"] = hosts_not_asked
         if skipped is not UNSET:
             field_dict["skipped"] = skipped
         if unconfirmed is not UNSET:
@@ -87,6 +101,8 @@ class RotateSummary:
 
         existed = _parse_existed(d.pop("existed", UNSET))
 
+        hosts_not_asked = cast(list[str], d.pop("hosts_not_asked", UNSET))
+
         skipped = cast(list[str], d.pop("skipped", UNSET))
 
         unconfirmed = cast(list[str], d.pop("unconfirmed", UNSET))
@@ -94,6 +110,7 @@ class RotateSummary:
         rotate_summary = cls(
             vm_count=vm_count,
             existed=existed,
+            hosts_not_asked=hosts_not_asked,
             skipped=skipped,
             unconfirmed=unconfirmed,
         )

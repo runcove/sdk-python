@@ -14,12 +14,22 @@ NOT_YET_WRAPPED: frozenset[str] = frozenset(
         # generated types and tests, which is a pull request of its own.
         "deleteTeamAdmin",
         "putTeamAdmin",
+        # Setting a team member's role (the viewer role) is served before Teams is switched on (`[web] teams_enabled`,
+        # off by default): the method that wraps it, in both clients, comes with the Teams piece.
+        "putTeamMember",
+        # A team's activity listing is served before Teams is switched on, like the role above: the method that
+        # wraps it, in both clients, comes with the Teams piece.
+        "listTeamActivity",
         # The trust-policy and VM self-token operations are served on the bearer listener but not yet wrapped by
         # the SDK: each needs a method in both clients, generated types and tests, which is a pull request of its own.
         "deleteTrustPolicy",
         "getVmSelfToken",
+        # The VM desktop operations are in the contract before anything answers them (they refuse with
+        # `desktop_not_supported`): the methods that wrap them come with the piece that builds the desktop.
+        "getVmDesktop",
         "listTrustPolicies",
         "putTrustPolicy",
+        "setVmDesktop",
         "setVmSelfToken",
         "testTrustPolicy",
     }

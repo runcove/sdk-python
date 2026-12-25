@@ -3,12 +3,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from typing import cast
 
-from ..._args import opt
-from ..._generated.api.audit import list_audit
-from ..._generated.models import AuditEntry, AuditPage
+from ..._args import many, opt
+from ..._generated.api.audit import list_audit, list_audit_facets
+from ..._generated.models import AuditEntry, AuditFacets, AuditPage
 from ..._operations import operation
 from .._pagination import paginate
 from .._transport import CLIENT_DEFAULT, SyncCoveTransport, CallTimeout
@@ -24,25 +24,38 @@ class Audit:
     def list(
         self,
         *,
-        vm: str | None = None,
-        user: str | None = None,
-        kind: str | None = None,
-        key_id: str | None = None,
-        source_ip: str | None = None,
+        vm: str | Sequence[str] | None = None,
+        user: str | Sequence[str] | None = None,
+        kind: str | Sequence[str] | None = None,
+        kind_group: str | Sequence[str] | None = None,
+        key: str | Sequence[str] | None = None,
+        key_id: str | Sequence[str] | None = None,
+        source_ip: str | Sequence[str] | None = None,
+        who: str | None = None,
+        team: str | None = None,
         since: str | None = None,
         until: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
         timeout: CallTimeout = CLIENT_DEFAULT,
     ) -> AuditPage:
-        """One page of audit entries matching every filter given. Scope ``audit:read``."""
+        """One page of audit entries matching every filter given. Scope ``audit:read``.
+
+        Each filter but ``who``, ``team``, ``since``, ``until``, ``limit`` and ``cursor`` takes one
+        value or a list, matching any of them. ``who`` (``me``, ``others_on_mine`` or ``anyone``)
+        picks whose records are read; ``team`` keeps only rows of that team's VMs.
+        """
         page = self._t.call(
             list_audit,
-            vm=opt(vm),
-            user=opt(user),
-            kind=opt(kind),
-            key_id=opt(key_id),
-            source_ip=opt(source_ip),
+            vm=many(vm),
+            user=many(user),
+            kind=many(kind),
+            kind_group=many(kind_group),
+            key=many(key),
+            key_id=many(key_id),
+            source_ip=many(source_ip),
+            who=opt(who),
+            team=opt(team),
             since=opt(since),
             until=opt(until),
             limit=opt(limit),
@@ -51,14 +64,61 @@ class Audit:
         )
         return cast(AuditPage, page)
 
+    @operation("listAuditFacets")
+    def facets(
+        self,
+        column: str,
+        *,
+        q: str | None = None,
+        vm: str | Sequence[str] | None = None,
+        user: str | Sequence[str] | None = None,
+        kind: str | Sequence[str] | None = None,
+        kind_group: str | Sequence[str] | None = None,
+        key: str | Sequence[str] | None = None,
+        key_id: str | Sequence[str] | None = None,
+        source_ip: str | Sequence[str] | None = None,
+        who: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        timeout: CallTimeout = CLIENT_DEFAULT,
+    ) -> AuditFacets:
+        """The values one column takes under the other filters, each with its count. Scope ``audit:read``.
+
+        ``column`` is one of ``vm``, ``user``, ``kind``, ``key`` or ``time``; ``q`` narrows
+        the values by text. The filters are those of :meth:`list`, and the column's own
+        filter is left out of its counts.
+        ``who`` (``me``, ``others_on_mine`` or ``anyone``) picks whose records are counted.
+        """
+        facets = self._t.call(
+            list_audit_facets,
+            column=column,
+            q=opt(q),
+            vm=many(vm),
+            user=many(user),
+            kind=many(kind),
+            kind_group=many(kind_group),
+            key=many(key),
+            key_id=many(key_id),
+            source_ip=many(source_ip),
+            who=opt(who),
+            since=opt(since),
+            until=opt(until),
+            timeout=timeout,
+        )
+        return cast(AuditFacets, facets)
+
     def iter(
         self,
         *,
-        vm: str | None = None,
-        user: str | None = None,
-        kind: str | None = None,
-        key_id: str | None = None,
-        source_ip: str | None = None,
+        vm: str | Sequence[str] | None = None,
+        user: str | Sequence[str] | None = None,
+        kind: str | Sequence[str] | None = None,
+        kind_group: str | Sequence[str] | None = None,
+        key: str | Sequence[str] | None = None,
+        key_id: str | Sequence[str] | None = None,
+        source_ip: str | Sequence[str] | None = None,
+        who: str | None = None,
+        team: str | None = None,
         since: str | None = None,
         until: str | None = None,
         limit: int | None = None,
@@ -72,8 +132,12 @@ class Audit:
                 vm=vm,
                 user=user,
                 kind=kind,
+                kind_group=kind_group,
+                key=key,
                 key_id=key_id,
                 source_ip=source_ip,
+                who=who,
+                team=team,
                 since=since,
                 until=until,
                 limit=limit,

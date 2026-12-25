@@ -22,7 +22,8 @@ class SecretSpec:
     * `lifetime`: `"persistent"` | `"setup_only"` | `"ttl"`
 
     `target_unit` is required when `exposure == "env"`.
-    `setup_tag` is optional when `lifetime == "setup_only"`.
+    `setup_tag` is required, and not empty, when `lifetime == "setup_only"`:
+    an entry without one is skipped and named in the create's `warnings`.
     `ttl_seconds` is required when `lifetime == "ttl"`.
 
         Attributes:
@@ -30,7 +31,7 @@ class SecretSpec:
             lifetime (str): `"persistent"` | `"setup_only"` | `"ttl"`.
             name (str):
             value_b64 (str): base64-encoded secret bytes (so non-UTF8 binary tokens survive JSON).
-            setup_tag (None | str | Unset): Required only when `lifetime == "setup_only"` and a tag is present.
+            setup_tag (None | str | Unset): Required, and not empty, when `lifetime == "setup_only"`.
             target_unit (None | str | Unset): Required only when `exposure == "env"`. Skipped otherwise.
             ttl_seconds (int | None | Unset): Required only when `lifetime == "ttl"`.
     """

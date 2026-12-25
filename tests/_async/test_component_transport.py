@@ -1,5 +1,7 @@
 """AsyncCoveTransport against httpx.MockTransport (mirrored to the sync transport by unasync)."""
 
+import socket
+import traceback
 import warnings
 from collections.abc import Callable
 from typing import Any
@@ -11,7 +13,7 @@ from cove_sdk._async._transport import _RESPONSE, AsyncCoveTransport
 from cove_sdk._generated.api.vms import delete_vm, get_vm
 from cove_sdk._generated.models import VmDetail
 from cove_sdk._meta import API_VERSION
-from cove_sdk.auth import BearerAuth
+from cove_sdk.auth import BearerAuth, CoveAuth
 from cove_sdk.errors import (
     CoveApiVersionWarning,
     CoveConfigError,
@@ -243,6 +245,37 @@ async def test_component_documented_empty_success_still_returns_none() -> None:
     for status in (202, 204):
         t = _t(lambda request, status=status: httpx.Response(status))
         assert await t.call(delete_vm, path={"name": "x"}) is None
+        await t.aclose()
+
+
+class _BrokenAuth(CoveAuth):
+    """A caller's own strategy whose header httpx refuses, quoting it."""
+
+    __slots__ = ()
+
+    def _authorization(self) -> str:
+        return f"Bearer {self._credential}\n"
+
+
+async def test_component_a_refused_header_is_never_quoted() -> None:
+    # A real connection: only httpx's own transport checks a header's value.
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        base = f"http://127.0.0.1:{server.getsockname()[1]}"
+        t = AsyncCoveTransport(base, auth=_BrokenAuth("cvk_secret"))
+
+        async def stream() -> None:
+            async with t.stream("GET", "/api/events"):
+                pass
+
+        for send in (
+            lambda: t.call(get_vm, path={"name": "x"}),
+            lambda: t.request("GET", "/api/vms/x"),
+            stream,
+        ):
+            with pytest.raises(CoveConnectionError, match="not valid HTTP") as e:
+                await send()
+            assert "cvk_secret" not in "".join(traceback.format_exception(e.value))
+            assert e.value.__cause__ is None and e.value.__context__ is None
         await t.aclose()
 
 

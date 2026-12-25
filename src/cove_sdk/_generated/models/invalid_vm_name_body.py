@@ -20,6 +20,7 @@ class InvalidVmNameBody:
     A name must be 3-30 characters of lowercase ASCII letters, digits and
     hyphens, and must not start or end with a hyphen; a name starting with
     `pool-`, `capture-` or `oci-bootstrap-` (reserved for Cove's own VMs), the
+    ending `-desktop` (reserved for the address of a VM's desktop), the
     exact name `warpgate` (reserved for Warpgate's admin host), the name
     reserved for the web UI's host and a name held by a bastion target this server may not take over are refused too.
     `message`

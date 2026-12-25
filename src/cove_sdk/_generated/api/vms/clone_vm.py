@@ -407,8 +407,10 @@ def sync_detailed(
 
      Clones `source` into a new VM. When `source_checkpoint_id` is omitted, the service first takes an
     implicit `pre_clone` checkpoint of `source` and clones from that — callers never have to take a
-    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints,
-    pinned into Warpgate's known-hosts on registration so the first SSH sees no TOFU prompt.
+    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints as
+    its agent reported them, empty for a clone made on a worker host; they are for the caller to show.
+    The first SSH sees no TOFU prompt because the gateway scans the clone's host key when the clone is
+    registered.
 
     The clone resumes from the checkpoint's memory, so processes running in `source` carry on in the
     copy; its name, address and host keys are new. The exception is a command an exec request was still
@@ -422,15 +424,15 @@ def sync_detailed(
     from the clone's own creation) and its tags. `tags`, `auto_pause_policy` and `ttl_policy` in the
     body replace the inherited value; an empty `tags` object clones with no tags. A tag of `source`'s
     that the clone's owner could not set (a `project` tag for a project they are not a member of, or a
-    key today's rules refuse) stays behind, and the response's `tags` show what the clone has. The
-    clone's tags are all on it before it reads as `running`, or none are: a clone whose tags cannot be
-    written is removed and the request fails.
+    key today's rules refuse) stays behind: the response's `tags` show what the clone has, and its
+    `warnings` name the keys left out. The clone's tags are all on it before it reads as `running`, or
+    none are: a clone whose tags cannot be written is removed and the request fails.
 
     `new_vm_name` follows the same rule as a created VM's name: **3-30 characters** of lowercase ASCII
     letters, digits and hyphens, not starting or ending with a hyphen, and not starting with a reserved
-    prefix (`pool-`, `capture-`, `oci-bootstrap-`) and not the reserved name `warpgate` or the name
-    reserved for the web UI's host. Any other name is refused with **400** `invalid_vm_name` before
-    `source` is looked up.
+    prefix (`pool-`, `capture-`, `oci-bootstrap-`), not ending with `-desktop` and not the reserved name
+    `warpgate` or the name reserved for the web UI's host. Any other name is refused with **400**
+    `invalid_vm_name` before `source` is looked up.
 
     Args:
         source (str):
@@ -499,8 +501,10 @@ def sync(
 
      Clones `source` into a new VM. When `source_checkpoint_id` is omitted, the service first takes an
     implicit `pre_clone` checkpoint of `source` and clones from that — callers never have to take a
-    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints,
-    pinned into Warpgate's known-hosts on registration so the first SSH sees no TOFU prompt.
+    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints as
+    its agent reported them, empty for a clone made on a worker host; they are for the caller to show.
+    The first SSH sees no TOFU prompt because the gateway scans the clone's host key when the clone is
+    registered.
 
     The clone resumes from the checkpoint's memory, so processes running in `source` carry on in the
     copy; its name, address and host keys are new. The exception is a command an exec request was still
@@ -514,15 +518,15 @@ def sync(
     from the clone's own creation) and its tags. `tags`, `auto_pause_policy` and `ttl_policy` in the
     body replace the inherited value; an empty `tags` object clones with no tags. A tag of `source`'s
     that the clone's owner could not set (a `project` tag for a project they are not a member of, or a
-    key today's rules refuse) stays behind, and the response's `tags` show what the clone has. The
-    clone's tags are all on it before it reads as `running`, or none are: a clone whose tags cannot be
-    written is removed and the request fails.
+    key today's rules refuse) stays behind: the response's `tags` show what the clone has, and its
+    `warnings` name the keys left out. The clone's tags are all on it before it reads as `running`, or
+    none are: a clone whose tags cannot be written is removed and the request fails.
 
     `new_vm_name` follows the same rule as a created VM's name: **3-30 characters** of lowercase ASCII
     letters, digits and hyphens, not starting or ending with a hyphen, and not starting with a reserved
-    prefix (`pool-`, `capture-`, `oci-bootstrap-`) and not the reserved name `warpgate` or the name
-    reserved for the web UI's host. Any other name is refused with **400** `invalid_vm_name` before
-    `source` is looked up.
+    prefix (`pool-`, `capture-`, `oci-bootstrap-`), not ending with `-desktop` and not the reserved name
+    `warpgate` or the name reserved for the web UI's host. Any other name is refused with **400**
+    `invalid_vm_name` before `source` is looked up.
 
     Args:
         source (str):
@@ -585,8 +589,10 @@ async def asyncio_detailed(
 
      Clones `source` into a new VM. When `source_checkpoint_id` is omitted, the service first takes an
     implicit `pre_clone` checkpoint of `source` and clones from that — callers never have to take a
-    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints,
-    pinned into Warpgate's known-hosts on registration so the first SSH sees no TOFU prompt.
+    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints as
+    its agent reported them, empty for a clone made on a worker host; they are for the caller to show.
+    The first SSH sees no TOFU prompt because the gateway scans the clone's host key when the clone is
+    registered.
 
     The clone resumes from the checkpoint's memory, so processes running in `source` carry on in the
     copy; its name, address and host keys are new. The exception is a command an exec request was still
@@ -600,15 +606,15 @@ async def asyncio_detailed(
     from the clone's own creation) and its tags. `tags`, `auto_pause_policy` and `ttl_policy` in the
     body replace the inherited value; an empty `tags` object clones with no tags. A tag of `source`'s
     that the clone's owner could not set (a `project` tag for a project they are not a member of, or a
-    key today's rules refuse) stays behind, and the response's `tags` show what the clone has. The
-    clone's tags are all on it before it reads as `running`, or none are: a clone whose tags cannot be
-    written is removed and the request fails.
+    key today's rules refuse) stays behind: the response's `tags` show what the clone has, and its
+    `warnings` name the keys left out. The clone's tags are all on it before it reads as `running`, or
+    none are: a clone whose tags cannot be written is removed and the request fails.
 
     `new_vm_name` follows the same rule as a created VM's name: **3-30 characters** of lowercase ASCII
     letters, digits and hyphens, not starting or ending with a hyphen, and not starting with a reserved
-    prefix (`pool-`, `capture-`, `oci-bootstrap-`) and not the reserved name `warpgate` or the name
-    reserved for the web UI's host. Any other name is refused with **400** `invalid_vm_name` before
-    `source` is looked up.
+    prefix (`pool-`, `capture-`, `oci-bootstrap-`), not ending with `-desktop` and not the reserved name
+    `warpgate` or the name reserved for the web UI's host. Any other name is refused with **400**
+    `invalid_vm_name` before `source` is looked up.
 
     Args:
         source (str):
@@ -675,8 +681,10 @@ async def asyncio(
 
      Clones `source` into a new VM. When `source_checkpoint_id` is omitted, the service first takes an
     implicit `pre_clone` checkpoint of `source` and clones from that — callers never have to take a
-    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints,
-    pinned into Warpgate's known-hosts on registration so the first SSH sees no TOFU prompt.
+    checkpoint themselves. The response's `fingerprints` are the clone's SSH host-key fingerprints as
+    its agent reported them, empty for a clone made on a worker host; they are for the caller to show.
+    The first SSH sees no TOFU prompt because the gateway scans the clone's host key when the clone is
+    registered.
 
     The clone resumes from the checkpoint's memory, so processes running in `source` carry on in the
     copy; its name, address and host keys are new. The exception is a command an exec request was still
@@ -690,15 +698,15 @@ async def asyncio(
     from the clone's own creation) and its tags. `tags`, `auto_pause_policy` and `ttl_policy` in the
     body replace the inherited value; an empty `tags` object clones with no tags. A tag of `source`'s
     that the clone's owner could not set (a `project` tag for a project they are not a member of, or a
-    key today's rules refuse) stays behind, and the response's `tags` show what the clone has. The
-    clone's tags are all on it before it reads as `running`, or none are: a clone whose tags cannot be
-    written is removed and the request fails.
+    key today's rules refuse) stays behind: the response's `tags` show what the clone has, and its
+    `warnings` name the keys left out. The clone's tags are all on it before it reads as `running`, or
+    none are: a clone whose tags cannot be written is removed and the request fails.
 
     `new_vm_name` follows the same rule as a created VM's name: **3-30 characters** of lowercase ASCII
     letters, digits and hyphens, not starting or ending with a hyphen, and not starting with a reserved
-    prefix (`pool-`, `capture-`, `oci-bootstrap-`) and not the reserved name `warpgate` or the name
-    reserved for the web UI's host. Any other name is refused with **400** `invalid_vm_name` before
-    `source` is looked up.
+    prefix (`pool-`, `capture-`, `oci-bootstrap-`), not ending with `-desktop` and not the reserved name
+    `warpgate` or the name reserved for the web UI's host. Any other name is refused with **400**
+    `invalid_vm_name` before `source` is looked up.
 
     Args:
         source (str):

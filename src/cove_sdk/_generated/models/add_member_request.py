@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AddMemberRequest")
 
@@ -15,13 +17,22 @@ class AddMemberRequest:
     """
     Attributes:
         username (str):
+        role (None | str | Unset): The role the person joins in: `member`, `admin` or `viewer`. Absent
+            means `member`.
     """
 
     username: str
+    role: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         username = self.username
+
+        role: None | str | Unset
+        if isinstance(self.role, Unset):
+            role = UNSET
+        else:
+            role = self.role
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -30,6 +41,8 @@ class AddMemberRequest:
                 "username": username,
             }
         )
+        if role is not UNSET:
+            field_dict["role"] = role
 
         return field_dict
 
@@ -38,8 +51,18 @@ class AddMemberRequest:
         d = dict(src_dict)
         username = d.pop("username")
 
+        def _parse_role(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        role = _parse_role(d.pop("role", UNSET))
+
         add_member_request = cls(
             username=username,
+            role=role,
         )
 
         add_member_request.additional_properties = d

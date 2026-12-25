@@ -139,7 +139,10 @@ def sync_detailed(
 
     `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
     `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`.
+    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
+    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
+    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
+    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -197,7 +200,10 @@ def sync(
 
     `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
     `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`.
+    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
+    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
+    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
+    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -250,7 +256,10 @@ async def asyncio_detailed(
 
     `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
     `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`.
+    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
+    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
+    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
+    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -306,7 +315,10 @@ async def asyncio(
 
     `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
     `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`.
+    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
+    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
+    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
+    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).

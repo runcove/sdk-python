@@ -115,8 +115,9 @@ def sync_detailed(
     match the enforcing code, for the same reason the streaming form requires it: reading a machine's
     serial console is data-plane access to whatever is running inside the VM, not metadata about it.
 
-    The caller needs console access to the VM (`vm.console`). A read by anyone other than the VM's owner
-    (a sharee, an administrator) is recorded in the audit log as `vm.console.opened` (`mode` `lines`).
+    The caller needs console access to the VM (`vm.console`). A read by anyone (the VM's owner, a
+    sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `lines`).
 
     Args:
         name (str):
@@ -161,8 +162,9 @@ def sync(
     match the enforcing code, for the same reason the streaming form requires it: reading a machine's
     serial console is data-plane access to whatever is running inside the VM, not metadata about it.
 
-    The caller needs console access to the VM (`vm.console`). A read by anyone other than the VM's owner
-    (a sharee, an administrator) is recorded in the audit log as `vm.console.opened` (`mode` `lines`).
+    The caller needs console access to the VM (`vm.console`). A read by anyone (the VM's owner, a
+    sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `lines`).
 
     Args:
         name (str):
@@ -202,8 +204,9 @@ async def asyncio_detailed(
     match the enforcing code, for the same reason the streaming form requires it: reading a machine's
     serial console is data-plane access to whatever is running inside the VM, not metadata about it.
 
-    The caller needs console access to the VM (`vm.console`). A read by anyone other than the VM's owner
-    (a sharee, an administrator) is recorded in the audit log as `vm.console.opened` (`mode` `lines`).
+    The caller needs console access to the VM (`vm.console`). A read by anyone (the VM's owner, a
+    sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `lines`).
 
     Args:
         name (str):
@@ -246,8 +249,9 @@ async def asyncio(
     match the enforcing code, for the same reason the streaming form requires it: reading a machine's
     serial console is data-plane access to whatever is running inside the VM, not metadata about it.
 
-    The caller needs console access to the VM (`vm.console`). A read by anyone other than the VM's owner
-    (a sharee, an administrator) is recorded in the audit log as `vm.console.opened` (`mode` `lines`).
+    The caller needs console access to the VM (`vm.console`). A read by anyone (the VM's owner, a
+    sharee, an administrator) is recorded in the audit log in the opener's name as `vm.console.opened`
+    (`mode` `lines`).
 
     Args:
         name (str):

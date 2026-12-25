@@ -20,11 +20,16 @@ class OffboardTeam:
         ok (bool):
         team (str): The team's name.
         error (None | str | Unset): Why leaving failed, when `ok` is false.
+        left_without_admin (bool | Unset): With `[teams] member_rights` on: the person was the team's only admin
+            and the team has none now (in a dry run: would have none). Offboarding
+            is never refused for it, so this names the teams to give a new admin.
+            Absent when false.
     """
 
     ok: bool
     team: str
     error: None | str | Unset = UNSET
+    left_without_admin: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,6 +43,8 @@ class OffboardTeam:
         else:
             error = self.error
 
+        left_without_admin = self.left_without_admin
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -48,6 +55,8 @@ class OffboardTeam:
         )
         if error is not UNSET:
             field_dict["error"] = error
+        if left_without_admin is not UNSET:
+            field_dict["left_without_admin"] = left_without_admin
 
         return field_dict
 
@@ -67,10 +76,13 @@ class OffboardTeam:
 
         error = _parse_error(d.pop("error", UNSET))
 
+        left_without_admin = d.pop("left_without_admin", UNSET)
+
         offboard_team = cls(
             ok=ok,
             team=team,
             error=error,
+            left_without_admin=left_without_admin,
         )
 
         offboard_team.additional_properties = d

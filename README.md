@@ -130,8 +130,8 @@ mapping. Each method's docstring names the API-key scope it needs (`vms:read`, `
 
 VM names: `create()` without a `name` lets the server pick one. A name you choose must be 3-30
 characters of lowercase ASCII letters, digits and hyphens, and must not start or end with a hyphen
-(`web-1`, not `Web_1`, `ab` or `-web`), and must not start with `pool-`, `capture-` or `oci-bootstrap-`, and must not be exactly `warpgate`; these
-are reserved for Cove's own VMs and Warpgate's admin host; a clone's `new_vm_name` and a rename's `new_name` follow the same rule. Any other
+(`web-1`, not `Web_1`, `ab` or `-web`), and must not start with `pool-`, `capture-` or `oci-bootstrap-`, must not be exactly `warpgate`, and must not end with `-desktop`; these
+are reserved for Cove's own VMs, Warpgate's admin host and the address of a VM's desktop; a clone's `new_vm_name` and a rename's `new_name` follow the same rule. Any other
 name raises `CoveAPIError` with `status == 400` and `code == "invalid_vm_name"`, before anything is
 created, and `err.body["name"]` echoes the refused name.
 
@@ -205,7 +205,12 @@ with client.vms.exec("my-vm", command=["ls", "-la"]) as stream:
   Its `timeout_secs=` is the server's deadline on the command (30 s when omitted, at most 3600:
   the server refuses more with 400 `validation_failed`); a command still running then is killed
   with everything that stayed in its process group, and the result has `exit_code` 124 and
-  `timed_out` true.
+  `timed_out` true. With a `setup_tag` selector, 503 `unavailable` means the command did not run
+  (run it again); 503 `setup_wipe_unconfirmed` is `SetupWipeUnconfirmedError`: the command ran, its
+  output is not returned, and its setup secrets are deleted, so do not run it again expecting them (when the message says they are not confirmed
+  deleted, delete them with `cove secret unset`).
+  A 500 during a `setup_tag` run means the command may have run (the exec failed after the secrets
+  were sent): do not run it again blindly.
 - `vms.stream_console(name)` yields raw console lines: `lines=` historical ones first (the
   server sends 20 when `lines` is not given), then the live tail, which never ends on its own,
   so leave the block to stop. It does not reconnect unless you pass `reconnect=True`.
@@ -252,6 +257,8 @@ CoveError
     │   └── FilePathDeniedError    403 file_path_denied
     ├── NotFoundError          404
     │   └── VmFileNotFoundError    404 file_not_found
+    ├── UploadStalledError     408 upload_stalled
+    ├── SetupWipeUnconfirmedError  503 setup_wipe_unconfirmed
     ├── ConflictError          409: .deny, .retry_after_secs
     ├── PayloadTooLargeError   413
     │   └── FileTooLargeError      413 file_too_large
@@ -282,12 +289,16 @@ own. `body` is the parsed JSON body, or the text when it is not JSON.
 - **`vms.rename(name, new_name=...)` refuses in a few ways.** A 409 is a taken `new_name`
   (`code == "vm_name_taken"`, `retry_after_secs` set while the name is in its cooldown, `None`
   when another VM holds it) or a VM that cannot be renamed now (`invalid_state_transition`: being
-  created or deleted, or another operation is running on it; retry shortly). A 502 means the
-  rename was undone and the VM keeps its name; a 503 that it failed and was undone or is being
-  undone in the background, so read the VM's name before retrying.
+  created or deleted, or another operation is running on it; retry shortly). A 502 with
+  `code == "unavailable"` means the access proxy refused and the rename was undone, so the VM keeps
+  its name; a 502 or 504 with `internal_error` is a remote core's answer that was unreadable or
+  never came whole, so the rename may have happened. A 503 means it failed and was undone or is
+  being undone in the background. After a 502 with `internal_error`, a 504 or a 503, read the
+  VM's name before retrying.
 - **503** with `feature_disabled` means the feature (secrets, webhooks) is off on that host, not
   that the server is down.
-- **429 `rate_limited` means this source IP is over its request budget.** The bearer listener
+- **429 `rate_limited` means this source IP is over its request budget.** (A `vms.raise_attention`
+  over its per-VM or per-key limit answers 429 `rate_limited` too.) The bearer listener
   allows each source IP 30 requests per second by default (the operator sets it with
   `[api] rate_limit_per_ip`). The budget is per IP, not per key or per client, so every caller
   behind one NAT or tunnel shares it, and a program that fires many calls at once
@@ -378,7 +389,9 @@ client.vms.files.upload("my-vm", "/root/out.bin", chunks(), size=total)   # an i
   path; a key without the scope is a plain `PermissionDeniedError`. 404 `file_not_found` is
   `VmFileNotFoundError`, and a missing VM is a plain `NotFoundError`. 422 `file_not_regular` is
   `FileNotRegularError`: a directory, a device, or a symlink anywhere in the path, since symlinks
-  are refused and never followed. 503 `unavailable` is `UnavailableError` (any endpoint's 503
+  are refused and never followed. 408 `upload_stalled` is `UploadStalledError`: the upload's body
+  stopped arriving, nothing was committed, and the sender stalled, so look at the sending side
+  before trying again. 503 `unavailable` is `UnavailableError` (any endpoint's 503
   `unavailable`; here, the guest agent was lost or timed out, or it already has as many transfers
   open as it allows). Retry it. A `HEAD` error has
   no body; the server names its code in `X-Cove-Error-Code`, so `stat` raises the same class a
@@ -520,9 +533,9 @@ received, never re-serialised JSON.
 ## What is covered
 
 Both clients have a method for every operation the external bearer listener serves, except the
-9 operations in `tests/coverage_allowlist.py` that no method wraps yet: `listMyConnectedApps`,
-`deleteTeamAdmin`, `putTeamAdmin`, `deleteTrustPolicy`, `getVmSelfToken`, `listTrustPolicies`,
-`putTrustPolicy`, `setVmSelfToken` and `testTrustPolicy`.
+13 operations in `tests/coverage_allowlist.py` that no method wraps yet: `listMyConnectedApps`,
+`deleteTeamAdmin`, `putTeamAdmin`, `putTeamMember`, `listTeamActivity`, `deleteTrustPolicy`, `getVmSelfToken`, `listTrustPolicies`,
+`putTrustPolicy`, `setVmSelfToken`, `testTrustPolicy`, `getVmDesktop` and `setVmDesktop`.
 `tests/test_unit_coverage.py` fails when an operation
 is added to the contract without a method or an allowlist entry. Operations the bearer listener
 does not serve have no method.

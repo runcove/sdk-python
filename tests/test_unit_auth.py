@@ -1,6 +1,7 @@
 """Auth strategies: the header each sets, SDK headers winning, redaction, exactly one credential."""
 
 import pickle
+from importlib.metadata import version
 
 import httpx
 import pytest
@@ -44,6 +45,16 @@ def test_unit_stream_accept_comes_from_the_request_extension() -> None:
     assert r.headers["Accept"] == "text/event-stream"
 
 
+def test_unit_the_sdk_names_itself_unless_the_caller_does() -> None:
+    def sent(**headers: str) -> str:
+        with httpx.Client() as client:
+            req = client.build_request("GET", "https://h/api/vms", headers=headers)
+        return next(BearerAuth("cvk_x").sync_auth_flow(req)).headers["User-Agent"]
+
+    assert sent() == f"cove-sdk-python/{version('runcove-sdk')}"
+    assert sent(**{"User-Agent": "my-tool/1.0"}) == "my-tool/1.0"
+
+
 def test_unit_credentials_are_redacted_and_unpicklable() -> None:
     a = BearerAuth("cvk_secret", api_version=5)
     assert (
@@ -65,6 +76,20 @@ def test_unit_credentials_are_redacted_and_unpicklable() -> None:
 def test_unit_exactly_one_credential(kw: dict[str, str]) -> None:
     with pytest.raises(CoveConfigError):
         resolve_auth(**kw, api_version=5)
+
+
+@pytest.mark.parametrize("strategy", [BearerAuth, TicketAuth])
+def test_unit_a_credential_no_header_can_carry_is_refused_without_quoting_it(
+    strategy: type[CoveAuth],
+) -> None:
+    sent = _flow(strategy(" \tcvk_secret\r\n", api_version=5)).headers["Authorization"]
+    assert sent.split(" ")[1:] == ["cvk_secret"]
+    for bad in ("cvk_sec\nret", "cvk_sec ret", "cvk_sec\x00ret", "cvk_sec\x7fret", "cvk_secrét"):
+        with pytest.raises(CoveConfigError) as e:
+            strategy(bad, api_version=5)
+        assert "cvk_" not in str(e.value) and strategy.__name__ in str(e.value)
+    with pytest.raises(CoveConfigError, match="non-empty"):
+        strategy(" \n", api_version=5)
 
 
 def test_unit_resolve_auth_returns_the_one_supplied() -> None:

@@ -75,12 +75,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[ApiError | CliTooOldBody | list[TeamSummary]]:
-    """List every team
+    """List the caller's teams
 
-     Any signed-in session (SSH, web, local socket) may call it. Over an API key it needs an admin key
-    (`cove key create --admin`) of a user in `[auth] admins`: a personal key or a team key that is not
-    an admin key is refused `403 admin_required`, even when it holds `teams:read`. A member reads their
-    own team's roster through `GET /api/teams/{name}/members`.
+     Lists the teams the caller is in, each row carrying the caller's own `role` in it (`admin`, `member`
+    or `viewer`); a Cove administrator sees every team, and the `role` is absent on a team they are not
+    in. Any signed-in session (SSH, web, local socket) may call it, and so may a person's own API key,
+    which lists the teams that person is in. A team key, a service key or a connected app has no list
+    and is refused `403 admin_required`, even when it holds `teams:read`. A member reads their own
+    team's roster through `GET /api/teams/{name}/members`.
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
@@ -108,12 +110,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> ApiError | CliTooOldBody | list[TeamSummary] | None:
-    """List every team
+    """List the caller's teams
 
-     Any signed-in session (SSH, web, local socket) may call it. Over an API key it needs an admin key
-    (`cove key create --admin`) of a user in `[auth] admins`: a personal key or a team key that is not
-    an admin key is refused `403 admin_required`, even when it holds `teams:read`. A member reads their
-    own team's roster through `GET /api/teams/{name}/members`.
+     Lists the teams the caller is in, each row carrying the caller's own `role` in it (`admin`, `member`
+    or `viewer`); a Cove administrator sees every team, and the `role` is absent on a team they are not
+    in. Any signed-in session (SSH, web, local socket) may call it, and so may a person's own API key,
+    which lists the teams that person is in. A team key, a service key or a connected app has no list
+    and is refused `403 admin_required`, even when it holds `teams:read`. A member reads their own
+    team's roster through `GET /api/teams/{name}/members`.
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
@@ -137,12 +141,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[ApiError | CliTooOldBody | list[TeamSummary]]:
-    """List every team
+    """List the caller's teams
 
-     Any signed-in session (SSH, web, local socket) may call it. Over an API key it needs an admin key
-    (`cove key create --admin`) of a user in `[auth] admins`: a personal key or a team key that is not
-    an admin key is refused `403 admin_required`, even when it holds `teams:read`. A member reads their
-    own team's roster through `GET /api/teams/{name}/members`.
+     Lists the teams the caller is in, each row carrying the caller's own `role` in it (`admin`, `member`
+    or `viewer`); a Cove administrator sees every team, and the `role` is absent on a team they are not
+    in. Any signed-in session (SSH, web, local socket) may call it, and so may a person's own API key,
+    which lists the teams that person is in. A team key, a service key or a connected app has no list
+    and is refused `403 admin_required`, even when it holds `teams:read`. A member reads their own
+    team's roster through `GET /api/teams/{name}/members`.
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
@@ -168,12 +174,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> ApiError | CliTooOldBody | list[TeamSummary] | None:
-    """List every team
+    """List the caller's teams
 
-     Any signed-in session (SSH, web, local socket) may call it. Over an API key it needs an admin key
-    (`cove key create --admin`) of a user in `[auth] admins`: a personal key or a team key that is not
-    an admin key is refused `403 admin_required`, even when it holds `teams:read`. A member reads their
-    own team's roster through `GET /api/teams/{name}/members`.
+     Lists the teams the caller is in, each row carrying the caller's own `role` in it (`admin`, `member`
+    or `viewer`); a Cove administrator sees every team, and the `role` is absent on a team they are not
+    in. Any signed-in session (SSH, web, local socket) may call it, and so may a person's own API key,
+    which lists the teams that person is in. A team key, a service key or a connected app has no list
+    and is refused `403 admin_required`, even when it holds `teams:read`. A member reads their own
+    team's roster through `GET /api/teams/{name}/members`.
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.

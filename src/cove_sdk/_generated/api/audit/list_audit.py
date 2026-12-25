@@ -14,11 +14,15 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    vm: str | Unset = UNSET,
-    user: str | Unset = UNSET,
-    kind: str | Unset = UNSET,
-    key_id: str | Unset = UNSET,
-    source_ip: str | Unset = UNSET,
+    vm: list[str] | Unset = UNSET,
+    user: list[str] | Unset = UNSET,
+    kind: list[str] | Unset = UNSET,
+    kind_group: list[str] | Unset = UNSET,
+    key: list[str] | Unset = UNSET,
+    key_id: list[str] | Unset = UNSET,
+    source_ip: list[str] | Unset = UNSET,
+    who: str | Unset = UNSET,
+    team: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -27,15 +31,51 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    params["vm"] = vm
+    json_vm: list[str] | Unset = UNSET
+    if not isinstance(vm, Unset):
+        json_vm = vm
 
-    params["user"] = user
+    params["vm"] = json_vm
 
-    params["kind"] = kind
+    json_user: list[str] | Unset = UNSET
+    if not isinstance(user, Unset):
+        json_user = user
 
-    params["key_id"] = key_id
+    params["user"] = json_user
 
-    params["source_ip"] = source_ip
+    json_kind: list[str] | Unset = UNSET
+    if not isinstance(kind, Unset):
+        json_kind = kind
+
+    params["kind"] = json_kind
+
+    json_kind_group: list[str] | Unset = UNSET
+    if not isinstance(kind_group, Unset):
+        json_kind_group = kind_group
+
+    params["kind_group"] = json_kind_group
+
+    json_key: list[str] | Unset = UNSET
+    if not isinstance(key, Unset):
+        json_key = key
+
+    params["key"] = json_key
+
+    json_key_id: list[str] | Unset = UNSET
+    if not isinstance(key_id, Unset):
+        json_key_id = key_id
+
+    params["key_id"] = json_key_id
+
+    json_source_ip: list[str] | Unset = UNSET
+    if not isinstance(source_ip, Unset):
+        json_source_ip = source_ip
+
+    params["source_ip"] = json_source_ip
+
+    params["who"] = who
+
+    params["team"] = team
 
     params["since"] = since
 
@@ -119,11 +159,15 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    vm: str | Unset = UNSET,
-    user: str | Unset = UNSET,
-    kind: str | Unset = UNSET,
-    key_id: str | Unset = UNSET,
-    source_ip: str | Unset = UNSET,
+    vm: list[str] | Unset = UNSET,
+    user: list[str] | Unset = UNSET,
+    kind: list[str] | Unset = UNSET,
+    kind_group: list[str] | Unset = UNSET,
+    key: list[str] | Unset = UNSET,
+    key_id: list[str] | Unset = UNSET,
+    source_ip: list[str] | Unset = UNSET,
+    who: str | Unset = UNSET,
+    team: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -131,16 +175,27 @@ def sync_detailed(
 ) -> Response[ApiError | AuditPage | CliTooOldBody | ScopeDeniedBody]:
     """Query the audit log
 
-     Cursor-paginated. Non-admin callers only see their own entries; a `user` filter naming someone else
-    yields an empty page rather than an error — cross-user existence is not disclosed. When another page
-    is available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header.
+     Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
+    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
+    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
+    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
+    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
+    repeated value changes nothing. When another page is available the response also carries a `Link:
+    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
+    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
+    came from, it applies the filters now given from that position on.
 
     Args:
-        vm (str | Unset):
-        user (str | Unset):
-        kind (str | Unset):
-        key_id (str | Unset):
-        source_ip (str | Unset):
+        vm (list[str] | Unset):
+        user (list[str] | Unset):
+        kind (list[str] | Unset):
+        kind_group (list[str] | Unset):
+        key (list[str] | Unset):
+        key_id (list[str] | Unset):
+        source_ip (list[str] | Unset):
+        who (str | Unset):
+        team (str | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -158,8 +213,12 @@ def sync_detailed(
         vm=vm,
         user=user,
         kind=kind,
+        kind_group=kind_group,
+        key=key,
         key_id=key_id,
         source_ip=source_ip,
+        who=who,
+        team=team,
         since=since,
         until=until,
         limit=limit,
@@ -176,11 +235,15 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    vm: str | Unset = UNSET,
-    user: str | Unset = UNSET,
-    kind: str | Unset = UNSET,
-    key_id: str | Unset = UNSET,
-    source_ip: str | Unset = UNSET,
+    vm: list[str] | Unset = UNSET,
+    user: list[str] | Unset = UNSET,
+    kind: list[str] | Unset = UNSET,
+    kind_group: list[str] | Unset = UNSET,
+    key: list[str] | Unset = UNSET,
+    key_id: list[str] | Unset = UNSET,
+    source_ip: list[str] | Unset = UNSET,
+    who: str | Unset = UNSET,
+    team: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -188,16 +251,27 @@ def sync(
 ) -> ApiError | AuditPage | CliTooOldBody | ScopeDeniedBody | None:
     """Query the audit log
 
-     Cursor-paginated. Non-admin callers only see their own entries; a `user` filter naming someone else
-    yields an empty page rather than an error — cross-user existence is not disclosed. When another page
-    is available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header.
+     Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
+    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
+    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
+    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
+    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
+    repeated value changes nothing. When another page is available the response also carries a `Link:
+    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
+    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
+    came from, it applies the filters now given from that position on.
 
     Args:
-        vm (str | Unset):
-        user (str | Unset):
-        kind (str | Unset):
-        key_id (str | Unset):
-        source_ip (str | Unset):
+        vm (list[str] | Unset):
+        user (list[str] | Unset):
+        kind (list[str] | Unset):
+        kind_group (list[str] | Unset):
+        key (list[str] | Unset):
+        key_id (list[str] | Unset):
+        source_ip (list[str] | Unset):
+        who (str | Unset):
+        team (str | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -216,8 +290,12 @@ def sync(
         vm=vm,
         user=user,
         kind=kind,
+        kind_group=kind_group,
+        key=key,
         key_id=key_id,
         source_ip=source_ip,
+        who=who,
+        team=team,
         since=since,
         until=until,
         limit=limit,
@@ -228,11 +306,15 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    vm: str | Unset = UNSET,
-    user: str | Unset = UNSET,
-    kind: str | Unset = UNSET,
-    key_id: str | Unset = UNSET,
-    source_ip: str | Unset = UNSET,
+    vm: list[str] | Unset = UNSET,
+    user: list[str] | Unset = UNSET,
+    kind: list[str] | Unset = UNSET,
+    kind_group: list[str] | Unset = UNSET,
+    key: list[str] | Unset = UNSET,
+    key_id: list[str] | Unset = UNSET,
+    source_ip: list[str] | Unset = UNSET,
+    who: str | Unset = UNSET,
+    team: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -240,16 +322,27 @@ async def asyncio_detailed(
 ) -> Response[ApiError | AuditPage | CliTooOldBody | ScopeDeniedBody]:
     """Query the audit log
 
-     Cursor-paginated. Non-admin callers only see their own entries; a `user` filter naming someone else
-    yields an empty page rather than an error — cross-user existence is not disclosed. When another page
-    is available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header.
+     Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
+    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
+    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
+    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
+    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
+    repeated value changes nothing. When another page is available the response also carries a `Link:
+    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
+    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
+    came from, it applies the filters now given from that position on.
 
     Args:
-        vm (str | Unset):
-        user (str | Unset):
-        kind (str | Unset):
-        key_id (str | Unset):
-        source_ip (str | Unset):
+        vm (list[str] | Unset):
+        user (list[str] | Unset):
+        kind (list[str] | Unset):
+        kind_group (list[str] | Unset):
+        key (list[str] | Unset):
+        key_id (list[str] | Unset):
+        source_ip (list[str] | Unset):
+        who (str | Unset):
+        team (str | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -267,8 +360,12 @@ async def asyncio_detailed(
         vm=vm,
         user=user,
         kind=kind,
+        kind_group=kind_group,
+        key=key,
         key_id=key_id,
         source_ip=source_ip,
+        who=who,
+        team=team,
         since=since,
         until=until,
         limit=limit,
@@ -283,11 +380,15 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    vm: str | Unset = UNSET,
-    user: str | Unset = UNSET,
-    kind: str | Unset = UNSET,
-    key_id: str | Unset = UNSET,
-    source_ip: str | Unset = UNSET,
+    vm: list[str] | Unset = UNSET,
+    user: list[str] | Unset = UNSET,
+    kind: list[str] | Unset = UNSET,
+    kind_group: list[str] | Unset = UNSET,
+    key: list[str] | Unset = UNSET,
+    key_id: list[str] | Unset = UNSET,
+    source_ip: list[str] | Unset = UNSET,
+    who: str | Unset = UNSET,
+    team: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -295,16 +396,27 @@ async def asyncio(
 ) -> ApiError | AuditPage | CliTooOldBody | ScopeDeniedBody | None:
     """Query the audit log
 
-     Cursor-paginated. Non-admin callers only see their own entries; a `user` filter naming someone else
-    yields an empty page rather than an error — cross-user existence is not disclosed. When another page
-    is available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header.
+     Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
+    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
+    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
+    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
+    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
+    repeated value changes nothing. When another page is available the response also carries a `Link:
+    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
+    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
+    came from, it applies the filters now given from that position on.
 
     Args:
-        vm (str | Unset):
-        user (str | Unset):
-        kind (str | Unset):
-        key_id (str | Unset):
-        source_ip (str | Unset):
+        vm (list[str] | Unset):
+        user (list[str] | Unset):
+        kind (list[str] | Unset):
+        kind_group (list[str] | Unset):
+        key (list[str] | Unset):
+        key_id (list[str] | Unset):
+        source_ip (list[str] | Unset):
+        who (str | Unset):
+        team (str | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -324,8 +436,12 @@ async def asyncio(
             vm=vm,
             user=user,
             kind=kind,
+            kind_group=kind_group,
+            key=key,
             key_id=key_id,
             source_ip=source_ip,
+            who=who,
+            team=team,
             since=since,
             until=until,
             limit=limit,

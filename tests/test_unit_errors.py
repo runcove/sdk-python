@@ -12,6 +12,7 @@ import pytest
 
 import cove_sdk._generated.models as generated_models
 from cove_sdk import errors as E
+from cove_sdk._generated.types import Unset
 from cove_sdk._meta import API_VERSION
 
 
@@ -207,6 +208,10 @@ def _sample(tp: object) -> object:
         return "s"
     if tp is bool:
         return True
+    # An optional field (`str | None | Unset`): sample its one real type.
+    arms = [a for a in typing.get_args(tp) if a not in (type(None), Unset)]
+    if len(arms) == 1:
+        return _sample(arms[0])
     raise AssertionError(f"no sample value for field type {tp!r}; extend _sample")
 
 

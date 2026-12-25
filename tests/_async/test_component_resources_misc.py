@@ -14,6 +14,7 @@ from cove_sdk._async.resources.tags import Tags
 from cove_sdk._generated.models import (
     AdmissionStatus,
     AuditEntry,
+    AuditFacets,
     AuditPage,
     CapacityReport,
     Checkpoint,
@@ -336,3 +337,131 @@ async def test_component_audit_list_and_iter() -> None:
         "limit": "1",
     }
     assert isinstance(page, AuditPage) and page.entries[0].id == 3
+
+
+async def test_component_audit_filters_repeat_on_the_wire() -> None:
+    """A list filter goes as the parameter repeated, one value per item (never comma-joined);
+    a single string still goes once; ``kind_group`` and ``key`` reach the wire, through ``iter``
+    on every page as well as ``list``."""
+    entry = {
+        "actor_kind": "user",
+        "at": "2026-10-01T00:00:00Z",
+        "event_kind": "vm.created",
+        "event_payload": {},
+        "id": 1,
+    }
+    api = Api().on(
+        "GET",
+        "/api/audit",
+        (200, {"entries": [entry], "next_cursor": "c1"}),
+        (200, {"entries": [entry], "next_cursor": None}),
+        (200, {"entries": [], "next_cursor": None}),
+    )
+    audit = Audit(_t(api))
+    filters: dict[str, Any] = {
+        "vm": ("a,b", "c"),
+        "user": ["u1", "u2"],
+        "kind": ["vm.created", "vm.deleted"],
+        "kind_group": "access",
+        "key": ["laptop", "ci"],
+        "key_id": ["k1", "k2"],
+        "source_ip": ["1.2.3.4", "5.6.7.8"],
+    }
+    want = [
+        ("vm", "a,b"),
+        ("vm", "c"),
+        ("user", "u1"),
+        ("user", "u2"),
+        ("kind", "vm.created"),
+        ("kind", "vm.deleted"),
+        ("kind_group", "access"),
+        ("key", "laptop"),
+        ("key", "ci"),
+        ("key_id", "k1"),
+        ("key_id", "k2"),
+        ("source_ip", "1.2.3.4"),
+        ("source_ip", "5.6.7.8"),
+    ]
+    assert len([e async for e in audit.iter(**filters)]) == 2
+    pages = [sorted(r.url.params.multi_items()) for r in api.seen]
+    assert pages == [sorted(want), sorted([*want, ("cursor", "c1")])]
+    await audit.list(**filters)
+    assert sorted(api.seen[-1].url.params.multi_items()) == sorted(want)
+
+
+async def test_component_audit_who_and_team_reach_the_wire_only_when_given() -> None:
+    """``who`` and ``team`` go once on ``list`` and on every ``iter`` page, and are absent from
+    the query when not given."""
+    entry = {
+        "actor_kind": "user",
+        "at": "2026-10-01T00:00:00Z",
+        "event_kind": "vm.created",
+        "event_payload": {},
+        "id": 1,
+    }
+    api = Api().on(
+        "GET",
+        "/api/audit",
+        (200, {"entries": [entry], "next_cursor": "c1"}),
+        (200, {"entries": [entry], "next_cursor": None}),
+        (200, {"entries": [], "next_cursor": None}),
+        (200, {"entries": [], "next_cursor": None}),
+        (200, {"entries": [], "next_cursor": None}),
+    )
+    audit = Audit(_t(api))
+    assert len([e async for e in audit.iter(who="others_on_mine", team="platform")]) == 2
+    pages = [sorted(r.url.params.multi_items()) for r in api.seen]
+    given = [("who", "others_on_mine"), ("team", "platform")]
+    assert pages == [sorted(given), sorted([*given, ("cursor", "c1")])]
+    await audit.list(who="anyone", team="platform")
+    assert api.query() == {"who": "anyone", "team": "platform"}
+    await audit.list(vm="v")
+    assert api.query() == {"vm": "v"}
+    assert [e async for e in audit.iter(vm="v")] == []
+    assert api.query() == {"vm": "v"}
+
+
+async def test_component_audit_facets_sends_the_column_and_filters() -> None:
+    """``facets`` asks ``/api/audit/facets`` for one column, with a list filter repeated on the wire,
+    and returns the counted values."""
+    api = Api().on(
+        "GET",
+        "/api/audit/facets",
+        (
+            200,
+            {
+                "column": "vm",
+                "values": [{"value": "a", "count": 3}, {"value": "b", "count": 1}],
+                "matching": 4,
+                "truncated": False,
+            },
+        ),
+    )
+    audit = Audit(_t(api))
+    got = await audit.facets(
+        "vm", q="a", kind=["vm.created", "vm.deleted"], user="u", since="7d"
+    )
+    assert isinstance(got, AuditFacets)
+    assert [(v.value, v.count) for v in got.values] == [("a", 3), ("b", 1)]
+    assert got.matching == 4
+    assert sorted(api.seen[-1].url.params.multi_items()) == sorted(
+        [
+            ("column", "vm"),
+            ("q", "a"),
+            ("kind", "vm.created"),
+            ("kind", "vm.deleted"),
+            ("user", "u"),
+            ("since", "7d"),
+        ]
+    )
+
+
+async def test_component_audit_facets_who_reaches_the_wire_only_when_given() -> None:
+    """``facets`` sends ``who`` once when given, and leaves it out of the query when not."""
+    empty = {"column": "user", "values": [], "matching": 0, "truncated": False}
+    api = Api().on("GET", "/api/audit/facets", (200, empty), (200, empty))
+    audit = Audit(_t(api))
+    await audit.facets("user", who="anyone")
+    assert api.query() == {"column": "user", "who": "anyone"}
+    await audit.facets("user")
+    assert api.query() == {"column": "user"}

@@ -9,6 +9,10 @@ from cove_sdk._sync.resources.meta import Meta
 from cove_sdk._sync.resources.vms import Vms
 from cove_sdk._generated.models import (
     GrantShareOutcome,
+    OwnerAcceptDto,
+    OwnerOfferDetailDto,
+    OwnerOfferDto,
+    QuotaHistory,
     RevokeShareOutcome,
     SharedVmSummary,
     ShareEntry,
@@ -23,6 +27,22 @@ SHARE = {
     "subject_id": "eng",
     "subject_type": "team",
 }
+
+
+OFFER = {
+    "vm": "a b",
+    "team": "platform",
+    "from": "alice",
+    "to": "bob",
+    "offered_by": "alice",
+    "offered_at": "2026-12-15T10:00:00Z",
+    "expires_at": "2026-12-22T10:00:00Z",
+    "notice": "Anything already copied out of the VM is not recalled; rotate what matters.",
+}
+HOLDERS = [
+    {"name": "alice", "kind": "previous_owner", "role": "admin"},
+    {"name": "platform", "kind": "team_share", "role": "user"},
+]
 
 
 def _t(api: Api) -> SyncCoveTransport:
@@ -90,6 +110,125 @@ def test_component_vms_unshare_encodes_each_segment() -> None:
     api = Api().on("DELETE", "/api/vms/v/access/user/a%2Fb", (200, {"revoked": False}))
     out = Vms(_t(api)).unshare("v", "user", "a/b")
     assert out.revoked is False
+
+
+def test_component_vms_offer_owner_puts_the_recipient() -> None:
+    api = Api().on("PUT", "/api/vms/a%20b/owner-offer", (200, OFFER))
+    out = Vms(_t(api)).offer_owner("a b", recipient="bob")
+    assert (api.last.method, api.last.url.raw_path) == (
+        "PUT",
+        b"/api/vms/a%20b/owner-offer",
+    )
+    assert api.last_json() == {"recipient": "bob"}
+    assert isinstance(out, OwnerOfferDto)
+    assert (out.vm, out.team, out.from_, out.to, out.offered_by) == (
+        "a b",
+        "platform",
+        "alice",
+        "bob",
+        "alice",
+    )
+    assert out.expires_at == "2026-12-22T10:00:00Z" and "rotate" in out.notice
+
+
+def test_component_vms_get_owner_offer_decodes_the_detail() -> None:
+    api = Api().on(
+        "GET",
+        "/api/vms/a%20b/owner-offer",
+        (200, {"offer": OFFER, "who_keeps_access": HOLDERS}),
+    )
+    out = Vms(_t(api)).get_owner_offer("a b")
+    assert (api.last.method, api.last.url.raw_path) == (
+        "GET",
+        b"/api/vms/a%20b/owner-offer",
+    )
+    assert api.last.content == b""
+    assert isinstance(out, OwnerOfferDetailDto)
+    assert isinstance(out.offer, OwnerOfferDto) and out.offer.to == "bob"
+    assert [(h.name, h.kind, h.role) for h in out.who_keeps_access] == [
+        ("alice", "previous_owner", "admin"),
+        ("platform", "team_share", "user"),
+    ]
+
+
+def test_component_vms_withdraw_owner_offer_deletes_and_returns_none() -> None:
+    api = Api().on("DELETE", "/api/vms/a%20b/owner-offer", 204)
+    assert Vms(_t(api)).withdraw_owner_offer("a b") is None
+    assert (api.last.method, api.last.url.raw_path) == (
+        "DELETE",
+        b"/api/vms/a%20b/owner-offer",
+    )
+    assert api.last.content == b""
+
+
+def test_component_vms_accept_owner_offer_decodes_the_outcome() -> None:
+    api = Api().on(
+        "POST",
+        "/api/vms/a%20b/owner-offer/accept",
+        (
+            200,
+            {
+                "vm": "a b",
+                "previous_owner": "alice",
+                "new_owner": "bob",
+                "who_keeps_access": HOLDERS,
+                "secrets_redelivery": "delivered",
+            },
+        ),
+    )
+    out = Vms(_t(api)).accept_owner_offer("a b")
+    assert (api.last.method, api.last.url.raw_path) == (
+        "POST",
+        b"/api/vms/a%20b/owner-offer/accept",
+    )
+    assert api.last.content == b""
+    assert isinstance(out, OwnerAcceptDto)
+    assert (out.previous_owner, out.new_owner, out.secrets_redelivery) == (
+        "alice",
+        "bob",
+        "delivered",
+    )
+    assert [h.name for h in out.who_keeps_access] == ["alice", "platform"]
+
+
+def test_component_vms_owner_offer_refuses_a_bad_name_before_sending() -> None:
+    api = Api()
+    vms = Vms(_t(api))
+    for call in (
+        lambda: vms.offer_owner("..", recipient="bob"),
+        lambda: vms.get_owner_offer(""),
+        lambda: vms.withdraw_owner_offer(".."),
+        lambda: vms.accept_owner_offer(""),
+    ):
+        with pytest.raises(CoveError, match="path segment"):
+            call()
+    assert api.seen == []
+
+
+def test_component_meta_quota_history_sends_the_quota_and_window() -> None:
+    day = {
+        "day": "2026-12-18",
+        "ram_mb_peak": 512,
+        "disk_gb_peak": 20,
+        "ram_mb_limit": 8192,
+        "disk_gb_limit": 100,
+    }
+    body = {
+        "scope": "team",
+        "id": "t1",
+        "days": 90,
+        "history_since": "2026-12-01",
+        "daily": [day],
+        "limit_changes": [],
+    }
+    api = Api().on("GET", "/api/quotas/history", (200, body))
+    meta = Meta(_t(api))
+    history = meta.quota_history("team", "t1", days=90)
+    assert isinstance(history, QuotaHistory) and history.daily[0].ram_mb_peak == 512
+    assert dict(api.seen[0].url.params) == {"scope": "team", "id": "t1", "days": "90"}
+    # Without days none is sent, so the server's default window applies.
+    meta.quota_history("user", "alice")
+    assert dict(api.seen[1].url.params) == {"scope": "user", "id": "alice"}
 
 
 def test_component_meta_users_and_openapi() -> None:

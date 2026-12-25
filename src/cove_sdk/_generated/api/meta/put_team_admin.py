@@ -91,9 +91,12 @@ def sync_detailed(
 ) -> Response[ApiError | CliTooOldBody | TeamRoleChangeResponse]:
     """Make a team member the team's admin
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person must already
-    be a member, and must not be disabled. The role ends when they leave the team. The same role again
-    changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also make a member of their own team an admin (from a
+    session, or a personal key with `teams:write`; never a team key, service key or connected app);
+    every other caller gets the same 403. The person must already be a member, and must not be disabled;
+    a viewer is changed by an administrator only. The role ends when they leave the team. The same role
+    again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -129,9 +132,12 @@ def sync(
 ) -> ApiError | CliTooOldBody | TeamRoleChangeResponse | None:
     """Make a team member the team's admin
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person must already
-    be a member, and must not be disabled. The role ends when they leave the team. The same role again
-    changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also make a member of their own team an admin (from a
+    session, or a personal key with `teams:write`; never a team key, service key or connected app);
+    every other caller gets the same 403. The person must already be a member, and must not be disabled;
+    a viewer is changed by an administrator only. The role ends when they leave the team. The same role
+    again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -162,9 +168,12 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CliTooOldBody | TeamRoleChangeResponse]:
     """Make a team member the team's admin
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person must already
-    be a member, and must not be disabled. The role ends when they leave the team. The same role again
-    changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also make a member of their own team an admin (from a
+    session, or a personal key with `teams:write`; never a team key, service key or connected app);
+    every other caller gets the same 403. The person must already be a member, and must not be disabled;
+    a viewer is changed by an administrator only. The role ends when they leave the team. The same role
+    again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -198,9 +207,12 @@ async def asyncio(
 ) -> ApiError | CliTooOldBody | TeamRoleChangeResponse | None:
     """Make a team member the team's admin
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person must already
-    be a member, and must not be disabled. The role ends when they leave the team. The same role again
-    changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also make a member of their own team an admin (from a
+    session, or a personal key with `teams:write`; never a team key, service key or connected app);
+    every other caller gets the same 403. The person must already be a member, and must not be disabled;
+    a viewer is changed by an administrator only. The role ends when they leave the team. The same role
+    again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 

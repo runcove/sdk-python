@@ -91,8 +91,11 @@ def sync_detailed(
 ) -> Response[ApiError | CliTooOldBody | TeamAdminRevokeResponse]:
     """Make a team admin a plain member again
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person stays a
-    member. The same role again changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also do this in their own team, themselves included
+    while another admin remains; every other caller gets the same 403. With the setting on, the team's
+    last admin is never made a plain member (422). The person stays a member, and a stored viewer stays
+    a viewer. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -128,8 +131,11 @@ def sync(
 ) -> ApiError | CliTooOldBody | TeamAdminRevokeResponse | None:
     """Make a team admin a plain member again
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person stays a
-    member. The same role again changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also do this in their own team, themselves included
+    while another admin remains; every other caller gets the same 403. With the setting on, the team's
+    last admin is never made a plain member (422). The person stays a member, and a stored viewer stays
+    a viewer. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -160,8 +166,11 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CliTooOldBody | TeamAdminRevokeResponse]:
     """Make a team admin a plain member again
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person stays a
-    member. The same role again changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also do this in their own team, themselves included
+    while another admin remains; every other caller gets the same 403. With the setting on, the team's
+    last admin is never made a plain member (422). The person stays a member, and a stored viewer stays
+    a viewer. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -195,8 +204,11 @@ async def asyncio(
 ) -> ApiError | CliTooOldBody | TeamAdminRevokeResponse | None:
     """Make a team admin a plain member again
 
-     Admin only (an admin key with `teams:write`, or an administrator's session). The person stays a
-    member. The same role again changes nothing and writes no audit row.
+     Admin only (an admin key with `teams:write`, or an administrator's session). With `[teams]
+    member_rights` on, the team's own admin may also do this in their own team, themselves included
+    while another admin remains; every other caller gets the same 403. With the setting on, the team's
+    last admin is never made a plain member (422). The person stays a member, and a stored viewer stays
+    a viewer. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 

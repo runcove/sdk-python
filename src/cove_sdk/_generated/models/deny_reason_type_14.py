@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
 from ..models.deny_reason_type_14_code import DenyReasonType14Code
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="DenyReasonType14")
 
@@ -20,12 +21,14 @@ class DenyReasonType14:
         limit_mb (int):
         requested_mb (int):
         used_mb (int):
+        team (None | str | Unset): The team the refusal is about. Absent from servers that predate it.
     """
 
     code: DenyReasonType14Code
     limit_mb: int
     requested_mb: int
     used_mb: int
+    team: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,6 +40,12 @@ class DenyReasonType14:
 
         used_mb = self.used_mb
 
+        team: None | str | Unset
+        if isinstance(self.team, Unset):
+            team = UNSET
+        else:
+            team = self.team
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -47,6 +56,8 @@ class DenyReasonType14:
                 "used_mb": used_mb,
             }
         )
+        if team is not UNSET:
+            field_dict["team"] = team
 
         return field_dict
 
@@ -61,11 +72,21 @@ class DenyReasonType14:
 
         used_mb = d.pop("used_mb")
 
+        def _parse_team(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        team = _parse_team(d.pop("team", UNSET))
+
         deny_reason_type_14 = cls(
             code=code,
             limit_mb=limit_mb,
             requested_mb=requested_mb,
             used_mb=used_mb,
+            team=team,
         )
 
         deny_reason_type_14.additional_properties = d

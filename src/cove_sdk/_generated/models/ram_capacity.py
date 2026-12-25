@@ -17,7 +17,8 @@ class RamCapacity:
     """Summary of host RAM overcommit numbers, as reported by `GET /host/capacity`.
 
     Attributes:
-        headroom_mb (int):
+        headroom_mb (int): The `[overcommit] ratio` budget itself: `ratio x (host RAM - reserved)`,
+            not what is left of it. The room left is `headroom_mb - committed_mb`.
         host_total_mb (int):
         mem_available_mb (int): `MemAvailable` on Linux. 0 on a Mac, like the swap and PSI fields:
             a Mac's admission does not read host memory pressure (its guest-RAM
@@ -39,11 +40,12 @@ class RamCapacity:
             wake, forced stop or delete, or being woken; not hibernated, stopped
             or failed) at its current size, or its boot size if larger, plus each
             live reservation no such VM accounts for. A grow's reservation counts on top of its VM until released.
-            Compare it with `headroom_mb`, the `[overcommit] ratio` budget.
+            Held under `headroom_mb`, the `[overcommit] ratio` budget: a create,
+            pool refill, start, wake, clone or grow is refused when this plus the memory
+            it asks for is more than `headroom_mb`.
             It covers this instance only: two cove instances on one host each
-            budget the whole host and neither counts the other's VMs. Reported
-            only: nothing is refused on it yet. Absent from a server that
-            predates it.
+            budget the whole host and neither counts the other's VMs.
+            Absent from a server that predates it.
     """
 
     headroom_mb: int

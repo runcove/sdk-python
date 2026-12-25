@@ -116,8 +116,21 @@ class VmDetail:
             degraded_reason (None | str | Unset):
             deletes_in_secs (int | None | Unset):
             disk_format (DiskFormat | Unset):
+            host (None | str | Unset): The host the VM is recorded on: `local` for the control host's own
+                core, else the worker's name. Only an administrator's read carries it,
+                and that of an account the server's administrator has listed in `[auth]
+                choose_host_users`; absent for every other caller and from older
+                daemons.
             ip_address (None | str | Unset):
             max_life_expires_in_secs (int | None | Unset):
+            membership_only_permissions (list[str] | Unset): The entries of `permissions` the caller holds only because they
+                are a
+                member of the team the VM belongs to: a member may stop, start, pause
+                and resume a teammate's VM (`vm.power`), but a route that changes how
+                the VM runs, such as its auto-pause policy, needs the permission held
+                as the owner, an administrator or through a grant, and refuses these.
+                Empty for everyone else, and absent from a server that predates the
+                field. Plain strings, read as `permissions` is.
             memory_max_mb (int | Unset): Most memory in MiB a resize can give the VM while it runs.
             memory_min_mb (int | Unset): Least memory in MiB a resize can take the VM down to.
             network_policy_needs_restart (bool | Unset): Whether this VM must be restarted before its stored network policy
@@ -125,6 +138,11 @@ class VmDetail:
                 does not say it holds, or the stored policy could not be read. Restart
                 the VM, then set the policy again. Present only for a running or paused
                 VM on a Mac that needs it.
+            network_policy_warnings (list[str] | Unset): What the VM's stored network policy holds that is never in force,
+                one
+                plain sentence each, for a user to read. On a Mac, under an allowlist,
+                a rule naming port 53 or 853 opens nothing: those ports are refused to
+                every address. Present only when there is something to say.
             permissions (list[str] | Unset): What the caller may do to this VM: owner and administrator hold every
                 permission, a share or team grant holds its role's. The web UI shows
                 an action only when this lists its permission (`vm.power` for
@@ -166,11 +184,14 @@ class VmDetail:
     degraded_reason: None | str | Unset = UNSET
     deletes_in_secs: int | None | Unset = UNSET
     disk_format: DiskFormat | Unset = UNSET
+    host: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     max_life_expires_in_secs: int | None | Unset = UNSET
+    membership_only_permissions: list[str] | Unset = UNSET
     memory_max_mb: int | Unset = UNSET
     memory_min_mb: int | Unset = UNSET
     network_policy_needs_restart: bool | Unset = UNSET
+    network_policy_warnings: list[str] | Unset = UNSET
     permissions: list[str] | Unset = UNSET
     tags: VmDetailTags | Unset = UNSET
     ttl_policy: TtlPolicy | Unset = UNSET
@@ -267,6 +288,12 @@ class VmDetail:
         if not isinstance(self.disk_format, Unset):
             disk_format = self.disk_format.value
 
+        host: None | str | Unset
+        if isinstance(self.host, Unset):
+            host = UNSET
+        else:
+            host = self.host
+
         ip_address: None | str | Unset
         if isinstance(self.ip_address, Unset):
             ip_address = UNSET
@@ -279,11 +306,19 @@ class VmDetail:
         else:
             max_life_expires_in_secs = self.max_life_expires_in_secs
 
+        membership_only_permissions: list[str] | Unset = UNSET
+        if not isinstance(self.membership_only_permissions, Unset):
+            membership_only_permissions = self.membership_only_permissions
+
         memory_max_mb = self.memory_max_mb
 
         memory_min_mb = self.memory_min_mb
 
         network_policy_needs_restart = self.network_policy_needs_restart
+
+        network_policy_warnings: list[str] | Unset = UNSET
+        if not isinstance(self.network_policy_warnings, Unset):
+            network_policy_warnings = self.network_policy_warnings
 
         permissions: list[str] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
@@ -344,16 +379,22 @@ class VmDetail:
             field_dict["deletes_in_secs"] = deletes_in_secs
         if disk_format is not UNSET:
             field_dict["disk_format"] = disk_format
+        if host is not UNSET:
+            field_dict["host"] = host
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
         if max_life_expires_in_secs is not UNSET:
             field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
+        if membership_only_permissions is not UNSET:
+            field_dict["membership_only_permissions"] = membership_only_permissions
         if memory_max_mb is not UNSET:
             field_dict["memory_max_mb"] = memory_max_mb
         if memory_min_mb is not UNSET:
             field_dict["memory_min_mb"] = memory_min_mb
         if network_policy_needs_restart is not UNSET:
             field_dict["network_policy_needs_restart"] = network_policy_needs_restart
+        if network_policy_warnings is not UNSET:
+            field_dict["network_policy_warnings"] = network_policy_warnings
         if permissions is not UNSET:
             field_dict["permissions"] = permissions
         if tags is not UNSET:
@@ -507,6 +548,15 @@ class VmDetail:
         else:
             disk_format = DiskFormat(_disk_format)
 
+        def _parse_host(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        host = _parse_host(d.pop("host", UNSET))
+
         def _parse_ip_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -527,11 +577,19 @@ class VmDetail:
             d.pop("max_life_expires_in_secs", UNSET)
         )
 
+        membership_only_permissions = cast(
+            list[str], d.pop("membership_only_permissions", UNSET)
+        )
+
         memory_max_mb = d.pop("memory_max_mb", UNSET)
 
         memory_min_mb = d.pop("memory_min_mb", UNSET)
 
         network_policy_needs_restart = d.pop("network_policy_needs_restart", UNSET)
+
+        network_policy_warnings = cast(
+            list[str], d.pop("network_policy_warnings", UNSET)
+        )
 
         permissions = cast(list[str], d.pop("permissions", UNSET))
 
@@ -578,11 +636,14 @@ class VmDetail:
             degraded_reason=degraded_reason,
             deletes_in_secs=deletes_in_secs,
             disk_format=disk_format,
+            host=host,
             ip_address=ip_address,
             max_life_expires_in_secs=max_life_expires_in_secs,
+            membership_only_permissions=membership_only_permissions,
             memory_max_mb=memory_max_mb,
             memory_min_mb=memory_min_mb,
             network_policy_needs_restart=network_policy_needs_restart,
+            network_policy_warnings=network_policy_warnings,
             permissions=permissions,
             tags=tags,
             ttl_policy=ttl_policy,
