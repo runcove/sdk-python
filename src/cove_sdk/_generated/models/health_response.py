@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.build_info import BuildInfo
     from ..models.traffic_monitor_status import TrafficMonitorStatus
+    from ..models.unknown_port_drop import UnknownPortDrop
 
 
 T = TypeVar("T", bound="HealthResponse")
@@ -47,6 +48,7 @@ class HealthResponse:
             from servers that predate the field.
         server_version (str | Unset):
         traffic_monitor (None | TrafficMonitorStatus | Unset):
+        unknown_port_drop (None | UnknownPortDrop | Unset):
         wake_jump (bool | None | Unset): `true` while this daemon's wake jump is active: Warpgate then sends a
             plain `ssh` to a hibernated VM through the jump, which waits while the
             VM wakes. Absent when the jump is off or not (yet) registered, and from
@@ -66,6 +68,7 @@ class HealthResponse:
     oci_refused: None | str | Unset = UNSET
     server_version: str | Unset = UNSET
     traffic_monitor: None | TrafficMonitorStatus | Unset = UNSET
+    unknown_port_drop: None | UnknownPortDrop | Unset = UNSET
     wake_jump: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -74,6 +77,7 @@ class HealthResponse:
         from ..models.traffic_monitor_status import (
             TrafficMonitorStatus,
         )
+        from ..models.unknown_port_drop import UnknownPortDrop
 
         pool_available = self.pool_available
 
@@ -129,6 +133,14 @@ class HealthResponse:
         else:
             traffic_monitor = self.traffic_monitor
 
+        unknown_port_drop: dict[str, Any] | None | Unset
+        if isinstance(self.unknown_port_drop, Unset):
+            unknown_port_drop = UNSET
+        elif isinstance(self.unknown_port_drop, UnknownPortDrop):
+            unknown_port_drop = self.unknown_port_drop.to_dict()
+        else:
+            unknown_port_drop = self.unknown_port_drop
+
         wake_jump: bool | None | Unset
         if isinstance(self.wake_jump, Unset):
             wake_jump = UNSET
@@ -163,6 +175,8 @@ class HealthResponse:
             field_dict["server_version"] = server_version
         if traffic_monitor is not UNSET:
             field_dict["traffic_monitor"] = traffic_monitor
+        if unknown_port_drop is not UNSET:
+            field_dict["unknown_port_drop"] = unknown_port_drop
         if wake_jump is not UNSET:
             field_dict["wake_jump"] = wake_jump
 
@@ -174,6 +188,7 @@ class HealthResponse:
         from ..models.traffic_monitor_status import (
             TrafficMonitorStatus,
         )
+        from ..models.unknown_port_drop import UnknownPortDrop
 
         d = dict(src_dict)
         pool_available = d.pop("pool_available")
@@ -260,6 +275,23 @@ class HealthResponse:
 
         traffic_monitor = _parse_traffic_monitor(d.pop("traffic_monitor", UNSET))
 
+        def _parse_unknown_port_drop(data: object) -> None | UnknownPortDrop | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                unknown_port_drop_type_1 = UnknownPortDrop.from_dict(data)
+
+                return unknown_port_drop_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UnknownPortDrop | Unset, data)
+
+        unknown_port_drop = _parse_unknown_port_drop(d.pop("unknown_port_drop", UNSET))
+
         def _parse_wake_jump(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -283,6 +315,7 @@ class HealthResponse:
             oci_refused=oci_refused,
             server_version=server_version,
             traffic_monitor=traffic_monitor,
+            unknown_port_drop=unknown_port_drop,
             wake_jump=wake_jump,
         )
 

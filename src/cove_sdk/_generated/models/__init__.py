@@ -310,6 +310,8 @@ from .trust_test_response import TrustTestResponse
 from .try_reserve_body import TryReserveBody
 from .ttl_policy import TtlPolicy
 from .ttl_policy_view import TtlPolicyView
+from .unknown_port_drop import UnknownPortDrop
+from .unknown_port_drop_state import UnknownPortDropState
 from .update_agents_response import UpdateAgentsResponse
 from .update_auto_pause_request import UpdateAutoPauseRequest
 from .update_saved_view_request import UpdateSavedViewRequest
@@ -653,6 +655,8 @@ __all__ = (
     "TryReserveBody",
     "TtlPolicy",
     "TtlPolicyView",
+    "UnknownPortDrop",
+    "UnknownPortDropState",
     "UpdateAgentsResponse",
     "UpdateAutoPauseRequest",
     "UpdateSavedViewRequest",
