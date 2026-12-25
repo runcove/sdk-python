@@ -102,7 +102,7 @@ def sync_detailed(
     """Add a member to a team
 
      Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
-    `viewer`; a viewer sees the team's VMs and nothing more.
+    `viewer`; a viewer sees the team's VMs and its quota, and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -139,7 +139,7 @@ def sync(
     """Add a member to a team
 
      Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
-    `viewer`; a viewer sees the team's VMs and nothing more.
+    `viewer`; a viewer sees the team's VMs and its quota, and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -171,7 +171,7 @@ async def asyncio_detailed(
     """Add a member to a team
 
      Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
-    `viewer`; a viewer sees the team's VMs and nothing more.
+    `viewer`; a viewer sees the team's VMs and its quota, and nothing more.
 
     Served on every listener, including the external API listener.
 
@@ -206,7 +206,7 @@ async def asyncio(
     """Add a member to a team
 
      Admin only. Returns 201 with no body. The person joins as a `member` unless `role` says `admin` or
-    `viewer`; a viewer sees the team's VMs and nothing more.
+    `viewer`; a viewer sees the team's VMs and its quota, and nothing more.
 
     Served on every listener, including the external API listener.
 

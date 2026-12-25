@@ -110,10 +110,10 @@ def sync_detailed(
     be a member, and must not be disabled. With `[teams] member_rights` on, the team's own admin may
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
-    role. A viewer sees the team's VMs and nothing more. A member who becomes a viewer has every VM
-    counted to the team returned to personal and the team's SSH role withdrawn; the answer and the audit
-    row name each VM returned. Becoming a member or admin again does not count them to the team again.
-    The same role again changes nothing and writes no audit row.
+    role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
+    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
+    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
+    team again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -156,10 +156,10 @@ def sync(
     be a member, and must not be disabled. With `[teams] member_rights` on, the team's own admin may
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
-    role. A viewer sees the team's VMs and nothing more. A member who becomes a viewer has every VM
-    counted to the team returned to personal and the team's SSH role withdrawn; the answer and the audit
-    row name each VM returned. Becoming a member or admin again does not count them to the team again.
-    The same role again changes nothing and writes no audit row.
+    role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
+    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
+    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
+    team again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -197,10 +197,10 @@ async def asyncio_detailed(
     be a member, and must not be disabled. With `[teams] member_rights` on, the team's own admin may
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
-    role. A viewer sees the team's VMs and nothing more. A member who becomes a viewer has every VM
-    counted to the team returned to personal and the team's SSH role withdrawn; the answer and the audit
-    row name each VM returned. Becoming a member or admin again does not count them to the team again.
-    The same role again changes nothing and writes no audit row.
+    role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
+    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
+    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
+    team again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -241,10 +241,10 @@ async def asyncio(
     be a member, and must not be disabled. With `[teams] member_rights` on, the team's own admin may
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
-    role. A viewer sees the team's VMs and nothing more. A member who becomes a viewer has every VM
-    counted to the team returned to personal and the team's SSH role withdrawn; the answer and the audit
-    row name each VM returned. Becoming a member or admin again does not count them to the team again.
-    The same role again changes nothing and writes no audit row.
+    role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
+    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
+    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
+    team again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
