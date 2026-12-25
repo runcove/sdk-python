@@ -74,8 +74,8 @@ def _parse_response(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
     | None
 ):
     if response.status_code == 204:
@@ -93,7 +93,27 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = ScopeDeniedBody.from_dict(response.json())
+
+        def _parse_response_403(data: object) -> ApiError | ScopeDeniedBody:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_vm_wake_forbidden_response_type_0 = (
+                    ScopeDeniedBody.from_dict(data)
+                )
+
+                return componentsschemas_vm_wake_forbidden_response_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            componentsschemas_vm_wake_forbidden_response_type_1 = ApiError.from_dict(
+                data
+            )
+
+            return componentsschemas_vm_wake_forbidden_response_type_1
+
+        response_403 = _parse_response_403(response.json())
 
         return response_403
 
@@ -310,8 +330,8 @@ def _build_response(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -346,8 +366,8 @@ def sync_detailed(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
 ]:
     """Wake a VM from a checkpoint
 
@@ -382,7 +402,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody | ScopeDeniedBody]
+        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | ApiError | ScopeDeniedBody | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -422,8 +442,8 @@ def sync(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
     | None
 ):
     """Wake a VM from a checkpoint
@@ -459,7 +479,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody | ScopeDeniedBody
+        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | ApiError | ScopeDeniedBody | CliTooOldBody
     """
 
     return sync_detailed(
@@ -494,8 +514,8 @@ async def asyncio_detailed(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
 ]:
     """Wake a VM from a checkpoint
 
@@ -530,7 +550,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody | ScopeDeniedBody]
+        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | ApiError | ScopeDeniedBody | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -568,8 +588,8 @@ async def asyncio(
     | DenyReasonType7
     | DenyReasonType8
     | DenyReasonType9
-    | CliTooOldBody
     | ScopeDeniedBody
+    | CliTooOldBody
     | None
 ):
     """Wake a VM from a checkpoint
@@ -605,7 +625,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody | ScopeDeniedBody
+        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | ApiError | ScopeDeniedBody | CliTooOldBody
     """
 
     return (

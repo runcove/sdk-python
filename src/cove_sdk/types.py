@@ -326,6 +326,7 @@ VmCreateConflictResponse: _t.TypeAlias = _t.Union[VmNameTakenBody, DenyReason, A
 VmExpiryForbiddenResponse: _t.TypeAlias = _t.Union[ScopeDeniedBody, ApiError]
 VmRenameConflictResponse: _t.TypeAlias = _t.Union[VmNameTakenBody, ApiError]
 VmStopForbiddenResponse: _t.TypeAlias = _t.Union[ScopeDeniedBody, ApiError]
+VmWakeForbiddenResponse: _t.TypeAlias = _t.Union[ScopeDeniedBody, ApiError]
 
 __all__ = [
     "AddMemberRequest",
@@ -593,6 +594,7 @@ __all__ = [
     "VmSummaryTags",
     "VmTelemetryPoint",
     "VmTelemetrySeries",
+    "VmWakeForbiddenResponse",
     "WakeRequest",
     "WebhookCreateInput",
     "WebhookDelivery",
