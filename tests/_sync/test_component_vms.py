@@ -3,6 +3,7 @@
 
 from typing import Any
 
+import httpx
 import pytest
 from mockapi import UUID1, VM, Api
 
@@ -22,6 +23,7 @@ from cove_sdk._generated.models import (
     RaiseOutcome,
     RemovalResponse,
     ResizeResult,
+    SetPortPublicResponse,
     StopVmAnswer,
     VmConsole,
     VmDetail,
@@ -35,6 +37,7 @@ from cove_sdk._generated.models import (
 from cove_sdk.auth import BearerAuth
 from cove_sdk.errors import (
     ConflictError,
+    CoveDecodeError,
     CoveError,
     CoveTimeoutError,
     NotFoundError,
@@ -362,6 +365,38 @@ def test_component_vms_ports_and_invites() -> None:
     assert [i.invite_id for i in invites] == ["inv1"]
     assert vms.revoke_invite("v", "inv1") is None
     assert api.last.url.path == "/api/vms/v/invites/inv1"
+
+
+def test_component_vms_set_port_public_returns_the_warnings() -> None:
+    path = "/api/vms/v/ports/8080/public"
+    api = Api().on("PUT", path, (200, {"warnings": ["still open"]}), (200, {}))
+    vms = _vms(api)
+    answer = vms.set_port_public("v", 8080, False)
+    assert isinstance(answer, SetPortPublicResponse)
+    assert answer.warnings == ["still open"]
+    assert api.last_json() == {"public": False}
+    # A current server with nothing to say is not the same answer as an older server's None.
+    assert vms.set_port_public("v", 8080, False) == SetPortPublicResponse()
+
+
+def test_component_vms_set_port_public_empty_or_unreadable_body() -> None:
+    api = Api().on("PUT", "/api/vms/v/ports/8080/public", 200)
+    assert _vms(api).set_port_public("v", 8080, False) is None
+    for body in ("<html>captive portal</html>", " "):
+
+        def unreadable(request: httpx.Request, body: str = body) -> httpx.Response:
+            return httpx.Response(200, text=body)
+
+        vms = Vms(
+            SyncCoveTransport(
+                "https://h",
+                auth=BearerAuth("cvk_t"),
+                transport=httpx.MockTransport(unreadable),
+            )
+        )
+        with pytest.raises(CoveDecodeError) as ei:
+            vms.set_port_public("v", 8080, False)
+        assert ei.value.body == body
 
 
 def test_component_vms_attention_raise_read_and_clear() -> None:

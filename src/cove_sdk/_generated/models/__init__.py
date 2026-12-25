@@ -264,6 +264,7 @@ from .self_permissions_type_1 import SelfPermissionsType1
 from .self_permissions_type_1_kind import SelfPermissionsType1Kind
 from .session import Session
 from .session_state import SessionState
+from .set_port_public_response import SetPortPublicResponse
 from .set_public_request import SetPublicRequest
 from .set_secret_request import SetSecretRequest
 from .set_tag_request import SetTagRequest
@@ -609,6 +610,7 @@ __all__ = (
     "SelfPermissionsType1Kind",
     "Session",
     "SessionState",
+    "SetPortPublicResponse",
     "SetPublicRequest",
     "SetSecretRequest",
     "SetTagRequest",

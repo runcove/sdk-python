@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -10,6 +10,7 @@ from ...models.api_error import ApiError
 from ...models.cli_too_old_body import CliTooOldBody
 from ...models.port_not_primary_body import PortNotPrimaryBody
 from ...models.scope_denied_body import ScopeDeniedBody
+from ...models.set_port_public_response import SetPortPublicResponse
 from ...models.set_public_request import SetPublicRequest
 from ...types import Response
 
@@ -40,9 +41,17 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | None:
+) -> (
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+    | None
+):
     if response.status_code == 200:
-        response_200 = cast(Any, None)
+        response_200 = SetPortPublicResponse.from_dict(response.json())
+
         return response_200
 
     if response.status_code == 400:
@@ -88,7 +97,13 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody]:
+) -> Response[
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,7 +118,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SetPublicRequest,
-) -> Response[Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody]:
+) -> Response[
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+]:
     """Toggle public (unauthenticated) access on the primary port
 
      Sets or clears unauthenticated public access on a port. At most one port per VM may be public at a
@@ -141,7 +162,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody]
+        Response[ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | SetPortPublicResponse]
     """
 
     kwargs = _get_kwargs(
@@ -163,7 +184,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SetPublicRequest,
-) -> Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | None:
+) -> (
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+    | None
+):
     """Toggle public (unauthenticated) access on the primary port
 
      Sets or clears unauthenticated public access on a port. At most one port per VM may be public at a
@@ -201,7 +229,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody
+        ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | SetPortPublicResponse
     """
 
     return sync_detailed(
@@ -218,7 +246,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SetPublicRequest,
-) -> Response[Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody]:
+) -> Response[
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+]:
     """Toggle public (unauthenticated) access on the primary port
 
      Sets or clears unauthenticated public access on a port. At most one port per VM may be public at a
@@ -256,7 +290,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody]
+        Response[ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | SetPortPublicResponse]
     """
 
     kwargs = _get_kwargs(
@@ -276,7 +310,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SetPublicRequest,
-) -> Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | None:
+) -> (
+    ApiError
+    | CliTooOldBody
+    | PortNotPrimaryBody
+    | ScopeDeniedBody
+    | SetPortPublicResponse
+    | None
+):
     """Toggle public (unauthenticated) access on the primary port
 
      Sets or clears unauthenticated public access on a port. At most one port per VM may be public at a
@@ -314,7 +355,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody
+        ApiError | CliTooOldBody | PortNotPrimaryBody | ScopeDeniedBody | SetPortPublicResponse
     """
 
     return (

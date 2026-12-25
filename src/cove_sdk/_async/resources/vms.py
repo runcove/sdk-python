@@ -89,6 +89,7 @@ from ..._generated.models import (
     ResizeRequest,
     ResizeResult,
     RevokeShareOutcome,
+    SetPortPublicResponse,
     SetPublicRequest,
     SharedVmSummary,
     ShareEntry,
@@ -481,15 +482,28 @@ class Vms:
         public: bool,
         *,
         timeout: CallTimeout = CLIENT_DEFAULT,
-    ) -> None:
-        """Turn unauthenticated access to ``port`` on or off. Scope ``ports:write``."""
+    ) -> SetPortPublicResponse | None:
+        """Turn unauthenticated access to ``port`` on or off. Scope ``ports:write``.
+
+        The change is made once this returns. ``warnings`` in the answer says what else to
+        know, such as a port made private that may still be open at the gateway. ``None``
+        does not mean "no warnings": it comes from an older server, which answers without a
+        body and cannot say whether the gateway has followed.
+        """
         req = build_body(SetPublicRequest, None, {"public": public})
-        await self._t.call(
-            set_vm_port_public,
-            path={"name": name, "port": port},
-            body=req,
-            timeout=timeout,
-        )
+        try:
+            out = await self._t.call(
+                set_vm_port_public,
+                path={"name": name, "port": port},
+                body=req,
+                timeout=timeout,
+            )
+        except CoveDecodeError as exc:
+            # Only an older server's empty 200; any other unreadable body still raises.
+            if exc.status == 200 and exc.body == "":
+                return None
+            raise
+        return cast(SetPortPublicResponse | None, out)
 
     @operation("listVmPorts")
     async def list_ports(
