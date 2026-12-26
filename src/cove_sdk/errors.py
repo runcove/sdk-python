@@ -55,7 +55,8 @@ class CoveConfigError(CoveError, ValueError):
 
 
 class CoveConnectionError(CoveError):
-    """The server could not be reached, or answered with a redirect (Cove never redirects)."""
+    """The server could not be reached, a stream broke or was cut off, or the server answered with a
+    redirect (Cove never redirects)."""
 
 
 class CoveTimeoutError(CoveConnectionError):

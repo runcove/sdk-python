@@ -11,7 +11,7 @@ from cove_sdk._async._streams import EventStream, ExecStream
 from cove_sdk._async._transport import AsyncCoveTransport
 from cove_sdk._async.resources.vms import EXEC_STDIN_MIN_API_VERSION, Vms
 from cove_sdk.auth import BearerAuth
-from cove_sdk.errors import CoveError
+from cove_sdk.errors import CoveConnectionError, CoveError
 from cove_sdk.streams import ExecExit, ExecResult, ExecStdout
 
 SSE = {**HEADERS, "content-type": "text/event-stream"}
@@ -220,6 +220,41 @@ async def test_component_stream_console_omits_lines_when_not_given() -> None:
     async with vms.stream_console("v") as stream:
         assert [line async for line in stream] == []
     assert seen[0].url.query == b""
+
+
+async def test_component_stream_console_cut_off_raises_after_the_lines() -> None:
+    body = (
+        b"event: console\ndata: booting\n\nevent: console\ndata: login:\n\n"
+        b"event: error\ndata: worker connection lost\n\n"
+    )
+    # Even with reconnect=True: only a clean end reconnects.
+    for reconnect in (False, True):
+        seen, vms = _vms(body)
+        lines: list[object] = []
+        async with vms.stream_console("v", reconnect=reconnect) as stream:
+            with pytest.raises(CoveConnectionError, match="worker connection lost"):
+                async for line in stream:
+                    lines.append(line)
+        assert lines == ["booting", "login:"]
+        assert len(seen) == 1
+
+
+async def test_component_stream_console_cut_off_before_any_line_raises() -> None:
+    _, vms = _vms(b"event: error\ndata: worker connection lost\n\n")
+    async with vms.stream_console("v") as stream:
+        with pytest.raises(CoveConnectionError, match="worker connection lost"):
+            async for line in stream:
+                raise AssertionError(f"unexpected line: {line!r}")
+
+
+async def test_component_stream_console_clean_end_and_unknown_events_do_not_raise() -> (
+    None
+):
+    _, vms = _vms(
+        b"event: console\ndata: a\n\nevent: notice\ndata: x\n\nevent: console\ndata: b\n\n"
+    )
+    async with vms.stream_console("v") as stream:
+        assert [line async for line in stream] == ["a", "b"]
 
 
 def test_component_exec_methods_declare_their_operations() -> None:

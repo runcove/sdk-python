@@ -867,8 +867,11 @@ class Vms:
         """Tail the VM's serial console, one raw line per item. Scope ``vms:exec``.
 
         ``lines`` historical lines come first (the server's default is 20), then the live tail,
-        which never ends on its own: leave the ``with`` block to stop. No reconnect by default --
-        a console tail is not an event log, and a reconnect replays the backlog.
+        which goes on until the server ends it: leave the ``with`` block to stop. When the server
+        reports that following the console was cut off, the lines sent before that are yielded and
+        then :class:`~cove_sdk.CoveConnectionError` is raised with the reason; a clean end just
+        ends the iteration. No reconnect by default -- a console tail is not an event log, and a
+        reconnect replays the backlog. With ``reconnect=True`` only a clean end reconnects.
         """
         return EventStream(
             self._t,

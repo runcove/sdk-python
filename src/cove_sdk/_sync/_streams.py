@@ -9,7 +9,8 @@ generator would be closed only when the garbage collector got to it.
 
 The request is sent on entering the block, so a non-2xx (raised by the transport's response hook
 as its :class:`~cove_sdk.errors.CoveAPIError`) surfaces there. A transport failure mid-stream
-raises :class:`~cove_sdk.errors.CoveConnectionError` (``CoveTimeoutError`` for an idle timeout).
+raises :class:`~cove_sdk.errors.CoveConnectionError` (``CoveTimeoutError`` for an idle timeout),
+and so does a console stream that the server reports was cut off.
 Cancellation is never caught.
 """
 
@@ -124,7 +125,11 @@ def _exec_event(sse: ServerSentEvent, json_chunks: bool) -> ExecEvent | None:
 
 
 def decode_console(sse: ServerSentEvent) -> str | None:
-    """The console stream's one event type, ``console``: a raw console line."""
+    """A ``console`` frame is one raw console line. An ``error`` frame is the server saying that
+    following the console was cut off, and why: it raises, as a broken connection does. Unknown
+    kinds are skipped."""
+    if sse.event == "error":
+        raise CoveConnectionError(f"console stream was cut off: {sse.data}")
     return sse.data if sse.event == "console" else None
 
 

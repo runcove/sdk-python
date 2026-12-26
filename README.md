@@ -212,8 +212,11 @@ with client.vms.exec("my-vm", command=["ls", "-la"]) as stream:
   A 500 during a `setup_tag` run means the command may have run (the exec failed after the secrets
   were sent): do not run it again blindly.
 - `vms.stream_console(name)` yields raw console lines: `lines=` historical ones first (the
-  server sends 20 when `lines` is not given), then the live tail, which never ends on its own,
-  so leave the block to stop. It does not reconnect unless you pass `reconnect=True`.
+  server sends 20 when `lines` is not given), then the live tail, which goes on until the server
+  ends it, so leave the block to stop. If the server reports that following the console was cut
+  off, you get every line sent before that and then a `CoveConnectionError` with the reason; a
+  clean end raises nothing. It does not reconnect unless you pass `reconnect=True`, and then only
+  after a clean end.
 - A single SSE line or event over 16 MiB closes the stream with a `CoveError`.
 
 ### Event streams and their gap
