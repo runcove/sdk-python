@@ -311,6 +311,7 @@ from .trust_test_response import TrustTestResponse
 from .try_reserve_body import TryReserveBody
 from .ttl_policy import TtlPolicy
 from .ttl_policy_view import TtlPolicyView
+from .unconfirmed_vm_address import UnconfirmedVmAddress
 from .unknown_port_drop import UnknownPortDrop
 from .unknown_port_drop_state import UnknownPortDropState
 from .update_agents_response import UpdateAgentsResponse
@@ -320,6 +321,7 @@ from .update_ttl_policy_request import UpdateTtlPolicyRequest
 from .user_quota import UserQuota
 from .user_status import UserStatus
 from .vm_access_holder_dto import VmAccessHolderDto
+from .vm_address_check import VmAddressCheck
 from .vm_console import VmConsole
 from .vm_count_result import VmCountResult
 from .vm_desktop import VmDesktop
@@ -657,6 +659,7 @@ __all__ = (
     "TryReserveBody",
     "TtlPolicy",
     "TtlPolicyView",
+    "UnconfirmedVmAddress",
     "UnknownPortDrop",
     "UnknownPortDropState",
     "UpdateAgentsResponse",
@@ -666,6 +669,7 @@ __all__ = (
     "UserQuota",
     "UserStatus",
     "VmAccessHolderDto",
+    "VmAddressCheck",
     "VmConsole",
     "VmCountResult",
     "VmDesktop",

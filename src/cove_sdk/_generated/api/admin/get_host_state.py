@@ -107,6 +107,13 @@ def sync_detailed(
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
     `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
     `null` on any other host.
+    - `vm_addresses` — on a server with worker hosts, checked for this answer: `unconfirmed` names each
+    worker VM whose address this server cannot confirm, with its `host` and, in `other_vm_id`, the VM at
+    the same address (`other_vm_name` is its name when this server has it on record; `other_vm_id` is
+    `null` when the host reports another address than the one on record). The SSH host key of such a VM
+    is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
+    `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
+    for a key without `admin:vms:read`, because the field names VMs.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -168,6 +175,13 @@ def sync(
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
     `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
     `null` on any other host.
+    - `vm_addresses` — on a server with worker hosts, checked for this answer: `unconfirmed` names each
+    worker VM whose address this server cannot confirm, with its `host` and, in `other_vm_id`, the VM at
+    the same address (`other_vm_name` is its name when this server has it on record; `other_vm_id` is
+    `null` when the host reports another address than the one on record). The SSH host key of such a VM
+    is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
+    `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
+    for a key without `admin:vms:read`, because the field names VMs.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -225,6 +239,13 @@ async def asyncio_detailed(
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
     `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
     `null` on any other host.
+    - `vm_addresses` — on a server with worker hosts, checked for this answer: `unconfirmed` names each
+    worker VM whose address this server cannot confirm, with its `host` and, in `other_vm_id`, the VM at
+    the same address (`other_vm_name` is its name when this server has it on record; `other_vm_id` is
+    `null` when the host reports another address than the one on record). The SSH host key of such a VM
+    is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
+    `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
+    for a key without `admin:vms:read`, because the field names VMs.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -284,6 +305,13 @@ async def asyncio(
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
     `sign_in_address` is `not_checked` while a peer's `source` or `[network] fleet_vm_block` is not set.
     `null` on any other host.
+    - `vm_addresses` — on a server with worker hosts, checked for this answer: `unconfirmed` names each
+    worker VM whose address this server cannot confirm, with its `host` and, in `other_vm_id`, the VM at
+    the same address (`other_vm_name` is its name when this server has it on record; `other_vm_id` is
+    `null` when the host reports another address than the one on record). The SSH host key of such a VM
+    is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
+    `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
+    for a key without `admin:vms:read`, because the field names VMs.
 
     Counters that say `this process` reset when the daemon restarts.
 

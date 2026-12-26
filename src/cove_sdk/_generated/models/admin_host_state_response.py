@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from ..models.request_refusal_entry import RequestRefusalEntry
     from ..models.snapshot_image_usage import SnapshotImageUsage
     from ..models.snapshot_reap_summary import SnapshotReapSummary
+    from ..models.vm_address_check import VmAddressCheck
 
 
 T = TypeVar("T", bound="AdminHostStateResponse")
@@ -69,6 +70,7 @@ class AdminHostStateResponse:
               included. Not `required` in the schema: a daemon that predates it
               omits it.
           snapshot_last_reap (None | SnapshotReapSummary | Unset):
+          vm_addresses (None | Unset | VmAddressCheck):
     """
 
     audit_emit_failed_total: int
@@ -83,11 +85,13 @@ class AdminHostStateResponse:
     peer_guard: None | PeerGuardEntry | Unset = UNSET
     request_refusals: list[RequestRefusalEntry] | Unset = UNSET
     snapshot_last_reap: None | SnapshotReapSummary | Unset = UNSET
+    vm_addresses: None | Unset | VmAddressCheck = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.peer_guard_entry import PeerGuardEntry
         from ..models.snapshot_reap_summary import SnapshotReapSummary
+        from ..models.vm_address_check import VmAddressCheck
 
         audit_emit_failed_total = self.audit_emit_failed_total
 
@@ -140,6 +144,14 @@ class AdminHostStateResponse:
         else:
             snapshot_last_reap = self.snapshot_last_reap
 
+        vm_addresses: dict[str, Any] | None | Unset
+        if isinstance(self.vm_addresses, Unset):
+            vm_addresses = UNSET
+        elif isinstance(self.vm_addresses, VmAddressCheck):
+            vm_addresses = self.vm_addresses.to_dict()
+        else:
+            vm_addresses = self.vm_addresses
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -166,6 +178,8 @@ class AdminHostStateResponse:
             field_dict["request_refusals"] = request_refusals
         if snapshot_last_reap is not UNSET:
             field_dict["snapshot_last_reap"] = snapshot_last_reap
+        if vm_addresses is not UNSET:
+            field_dict["vm_addresses"] = vm_addresses
 
         return field_dict
 
@@ -176,6 +190,7 @@ class AdminHostStateResponse:
         from ..models.request_refusal_entry import RequestRefusalEntry
         from ..models.snapshot_image_usage import SnapshotImageUsage
         from ..models.snapshot_reap_summary import SnapshotReapSummary
+        from ..models.vm_address_check import VmAddressCheck
 
         d = dict(src_dict)
         audit_emit_failed_total = d.pop("audit_emit_failed_total")
@@ -268,6 +283,23 @@ class AdminHostStateResponse:
             d.pop("snapshot_last_reap", UNSET)
         )
 
+        def _parse_vm_addresses(data: object) -> None | Unset | VmAddressCheck:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                vm_addresses_type_1 = VmAddressCheck.from_dict(data)
+
+                return vm_addresses_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VmAddressCheck, data)
+
+        vm_addresses = _parse_vm_addresses(d.pop("vm_addresses", UNSET))
+
         admin_host_state_response = cls(
             audit_emit_failed_total=audit_emit_failed_total,
             broadcast_lag=broadcast_lag,
@@ -281,6 +313,7 @@ class AdminHostStateResponse:
             peer_guard=peer_guard,
             request_refusals=request_refusals,
             snapshot_last_reap=snapshot_last_reap,
+            vm_addresses=vm_addresses,
         )
 
         admin_host_state_response.additional_properties = d
