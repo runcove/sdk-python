@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.audit_words import AuditWords
+
 
 T = TypeVar("T", bound="AuditEntry")
 
@@ -47,6 +51,7 @@ class AuditEntry:
             cannot read: the two look alike.
         vm_id (None | str | Unset):
         vm_name (None | str | Unset):
+        words (AuditWords | None | Unset):
     """
 
     actor_kind: str
@@ -65,9 +70,12 @@ class AuditEntry:
     team: None | str | Unset = UNSET
     vm_id: None | str | Unset = UNSET
     vm_name: None | str | Unset = UNSET
+    words: AuditWords | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.audit_words import AuditWords
+
         actor_kind = self.actor_kind
 
         at = self.at.isoformat()
@@ -144,6 +152,14 @@ class AuditEntry:
         else:
             vm_name = self.vm_name
 
+        words: dict[str, Any] | None | Unset
+        if isinstance(self.words, Unset):
+            words = UNSET
+        elif isinstance(self.words, AuditWords):
+            words = self.words.to_dict()
+        else:
+            words = self.words
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -177,11 +193,15 @@ class AuditEntry:
             field_dict["vm_id"] = vm_id
         if vm_name is not UNSET:
             field_dict["vm_name"] = vm_name
+        if words is not UNSET:
+            field_dict["words"] = words
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.audit_words import AuditWords
+
         d = dict(src_dict)
         actor_kind = d.pop("actor_kind")
 
@@ -292,6 +312,23 @@ class AuditEntry:
 
         vm_name = _parse_vm_name(d.pop("vm_name", UNSET))
 
+        def _parse_words(data: object) -> AuditWords | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                words_type_1 = AuditWords.from_dict(data)
+
+                return words_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AuditWords | None | Unset, data)
+
+        words = _parse_words(d.pop("words", UNSET))
+
         audit_entry = cls(
             actor_kind=actor_kind,
             at=at,
@@ -309,6 +346,7 @@ class AuditEntry:
             team=team,
             vm_id=vm_id,
             vm_name=vm_name,
+            words=words,
         )
 
         audit_entry.additional_properties = d

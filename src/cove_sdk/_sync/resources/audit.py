@@ -42,8 +42,8 @@ class Audit:
         """One page of audit entries matching every filter given. Scope ``audit:read``.
 
         Each filter but ``who``, ``team``, ``since``, ``until``, ``limit`` and ``cursor`` takes one
-        value or a list, matching any of them. ``who`` (``me``, ``others_on_mine`` or ``anyone``)
-        picks whose records are read; ``team`` keeps only rows of that team's VMs.
+        value or a list, matching any of them. ``who`` (``me``, ``others_on_mine``, ``anyone`` or
+        ``self``) picks whose records are read; ``team`` keeps only rows of that team's VMs.
         """
         page = self._t.call(
             list_audit,
@@ -87,7 +87,8 @@ class Audit:
         ``column`` is one of ``vm``, ``user``, ``kind``, ``key`` or ``time``; ``q`` narrows
         the values by text. The filters are those of :meth:`list`, and the column's own
         filter is left out of its counts.
-        ``who`` (``me``, ``others_on_mine`` or ``anyone``) picks whose records are counted.
+        ``who`` (``me``, ``others_on_mine``, ``anyone`` or ``self``) picks whose records are
+        counted.
         """
         facets = self._t.call(
             list_audit_facets,

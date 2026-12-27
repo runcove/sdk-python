@@ -42,6 +42,7 @@ from .audit_facet_column import AuditFacetColumn
 from .audit_facet_value import AuditFacetValue
 from .audit_facets import AuditFacets
 from .audit_page import AuditPage
+from .audit_words import AuditWords
 from .auto_pause_policy_type_0 import AutoPausePolicyType0
 from .auto_pause_policy_type_0_type import AutoPausePolicyType0Type
 from .auto_pause_policy_type_1 import AutoPausePolicyType1
@@ -390,6 +391,7 @@ __all__ = (
     "AuditFacetValue",
     "AuditFacets",
     "AuditPage",
+    "AuditWords",
     "AutoPausePolicyType0",
     "AutoPausePolicyType0Type",
     "AutoPausePolicyType1",

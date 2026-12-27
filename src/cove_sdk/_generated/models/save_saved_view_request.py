@@ -18,7 +18,9 @@ class SaveSavedViewRequest:
             NFC, no control or format characters. Unique per scope ignoring case:
             a name the caller already has replaces that view's filters.
         query (str): The page's filters as a query string (`application/x-www-form-urlencoded`):
-            at most 2048 bytes and 64 pairs, no control character.
+            at most 2048 bytes and 64 pairs, no control character. Kept in one order
+            and without what is no filter of the page (its position and size, an
+            unknown name or `who`), so the answer's `query` may differ from this.
         scope (str): What the view filters. Only `activity` for now.
     """
 

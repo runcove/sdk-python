@@ -184,7 +184,8 @@ def sync_detailed(
     repeated value changes nothing. When another page is available the response also carries a `Link:
     </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
     it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on.
+    came from, it applies the filters now given from that position on. Each entry's `words` say it for
+    people: those texts may change at any time, so programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -260,7 +261,8 @@ def sync(
     repeated value changes nothing. When another page is available the response also carries a `Link:
     </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
     it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on.
+    came from, it applies the filters now given from that position on. Each entry's `words` say it for
+    people: those texts may change at any time, so programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -331,7 +333,8 @@ async def asyncio_detailed(
     repeated value changes nothing. When another page is available the response also carries a `Link:
     </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
     it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on.
+    came from, it applies the filters now given from that position on. Each entry's `words` say it for
+    people: those texts may change at any time, so programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -405,7 +408,8 @@ async def asyncio(
     repeated value changes nothing. When another page is available the response also carries a `Link:
     </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
     it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on.
+    came from, it applies the filters now given from that position on. Each entry's `words` say it for
+    people: those texts may change at any time, so programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
