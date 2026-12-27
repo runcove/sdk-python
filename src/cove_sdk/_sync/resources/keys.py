@@ -85,8 +85,9 @@ class Keys:
         - **Admin key** (``admin_key=True``): the only kind that may hold ``admin`` or
           ``admin:*``, and it must hold at least one. It needs ``expires_in_secs`` within
           ``[auth] admin_max_key_lifetime_days`` (default 30, never above the general cap). Only
-          an administrator (``[auth] admins``) mints one, and only from a signed-in session (a
-          ticket, SSH or the web UI): any API key, an admin key included, gets 403. Never with
+          an administrator (``[auth] admins``) mints one, and only with a recent browser
+          sign-in (``cove key create --admin`` on their own computer): any API key, an admin
+          key included, the SSH shell and the web UI get 403. Never with
           ``team`` or ``service``.
         - **Team key** (``team="<name>"``): administrators only (403 otherwise). It needs
           ``expires_in_secs`` within the general cap and cannot hold ``keys:manage``,

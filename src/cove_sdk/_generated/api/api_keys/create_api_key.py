@@ -131,7 +131,10 @@ def sync_detailed(
     (`cove key create --admin`), and such a key must expire within `[auth] admin_max_key_lifetime_days`
     (default 30). Only an admin key is ever an administrator at `/api/admin/*`. A team key is never an
     admin key. An admin key is minted (and rotated) only from a signed-in session: an API key caller,
-    admin key or not, gets 403. An admin key can still mint ordinary keys.
+    admin key or not, gets 403. On a server that session must also show a browser sign-in inside
+    `[daemon] sudo_window_secs` (15 minutes by default), as `cove` on a person's own computer does; the
+    SSH shell and the web UI cannot, and get 403 `ticket_required`. An admin key can still mint ordinary
+    keys.
 
     **Service keys:** `service` (with exactly one of `team` or `member`) mints a **service key**,
     `svc:<service>`: admin only, expiry required, never `keys:manage`, `access:write`, `vms:nested-
@@ -202,7 +205,10 @@ def sync(
     (`cove key create --admin`), and such a key must expire within `[auth] admin_max_key_lifetime_days`
     (default 30). Only an admin key is ever an administrator at `/api/admin/*`. A team key is never an
     admin key. An admin key is minted (and rotated) only from a signed-in session: an API key caller,
-    admin key or not, gets 403. An admin key can still mint ordinary keys.
+    admin key or not, gets 403. On a server that session must also show a browser sign-in inside
+    `[daemon] sudo_window_secs` (15 minutes by default), as `cove` on a person's own computer does; the
+    SSH shell and the web UI cannot, and get 403 `ticket_required`. An admin key can still mint ordinary
+    keys.
 
     **Service keys:** `service` (with exactly one of `team` or `member`) mints a **service key**,
     `svc:<service>`: admin only, expiry required, never `keys:manage`, `access:write`, `vms:nested-
@@ -268,7 +274,10 @@ async def asyncio_detailed(
     (`cove key create --admin`), and such a key must expire within `[auth] admin_max_key_lifetime_days`
     (default 30). Only an admin key is ever an administrator at `/api/admin/*`. A team key is never an
     admin key. An admin key is minted (and rotated) only from a signed-in session: an API key caller,
-    admin key or not, gets 403. An admin key can still mint ordinary keys.
+    admin key or not, gets 403. On a server that session must also show a browser sign-in inside
+    `[daemon] sudo_window_secs` (15 minutes by default), as `cove` on a person's own computer does; the
+    SSH shell and the web UI cannot, and get 403 `ticket_required`. An admin key can still mint ordinary
+    keys.
 
     **Service keys:** `service` (with exactly one of `team` or `member`) mints a **service key**,
     `svc:<service>`: admin only, expiry required, never `keys:manage`, `access:write`, `vms:nested-
@@ -337,7 +346,10 @@ async def asyncio(
     (`cove key create --admin`), and such a key must expire within `[auth] admin_max_key_lifetime_days`
     (default 30). Only an admin key is ever an administrator at `/api/admin/*`. A team key is never an
     admin key. An admin key is minted (and rotated) only from a signed-in session: an API key caller,
-    admin key or not, gets 403. An admin key can still mint ordinary keys.
+    admin key or not, gets 403. On a server that session must also show a browser sign-in inside
+    `[daemon] sudo_window_secs` (15 minutes by default), as `cove` on a person's own computer does; the
+    SSH shell and the web UI cannot, and get 403 `ticket_required`. An admin key can still mint ordinary
+    keys.
 
     **Service keys:** `service` (with exactly one of `team` or `member`) mints a **service key**,
     `svc:<service>`: admin only, expiry required, never `keys:manage`, `access:write`, `vms:nested-
