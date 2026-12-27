@@ -22,10 +22,14 @@ class StopVmAnswer:
             once it is stopped (at once, or after the wait its policy sets).
         message (None | str | Unset): A sentence saying so, for a person to read. Present only when
             `schedules_deletion` is true.
+        stop_timeout_secs (int | None | Unset): How many seconds the VM gets to finish shutting down before its power
+            is cut. The stop itself can take up to 42 seconds longer. Absent from
+            older servers, and when the VM's host does not say.
     """
 
     schedules_deletion: bool
     message: None | str | Unset = UNSET
+    stop_timeout_secs: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,6 +41,12 @@ class StopVmAnswer:
         else:
             message = self.message
 
+        stop_timeout_secs: int | None | Unset
+        if isinstance(self.stop_timeout_secs, Unset):
+            stop_timeout_secs = UNSET
+        else:
+            stop_timeout_secs = self.stop_timeout_secs
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -46,6 +56,8 @@ class StopVmAnswer:
         )
         if message is not UNSET:
             field_dict["message"] = message
+        if stop_timeout_secs is not UNSET:
+            field_dict["stop_timeout_secs"] = stop_timeout_secs
 
         return field_dict
 
@@ -63,9 +75,19 @@ class StopVmAnswer:
 
         message = _parse_message(d.pop("message", UNSET))
 
+        def _parse_stop_timeout_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        stop_timeout_secs = _parse_stop_timeout_secs(d.pop("stop_timeout_secs", UNSET))
+
         stop_vm_answer = cls(
             schedules_deletion=schedules_deletion,
             message=message,
+            stop_timeout_secs=stop_timeout_secs,
         )
 
         stop_vm_answer.additional_properties = d

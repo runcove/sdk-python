@@ -86,6 +86,9 @@ class VmSummary:
             `0` when unshared or on legacy daemons; the owned-VM
             list row renders a "shared" badge when `> 0`. `#[serde(default)]` so
             older daemons deserialize cleanly.
+        stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
+            (its power was cut before it had finished shutting down). Absent when
+            there is nothing to say and from older servers.
         tags (VmSummaryTags | Unset): Tags on this VM. Absent on legacy daemons → empty map.
         team (None | str | Unset): The name of the team a VM of `?include=team` is attributed to, when the
             caller is a live member of it (`reach` is `team`, or `yours` for the
@@ -109,6 +112,7 @@ class VmSummary:
     owner: None | str | Unset = UNSET
     reach: None | Unset | VmReach = UNSET
     share_count: int | Unset = UNSET
+    stopped_because: None | str | Unset = UNSET
     tags: VmSummaryTags | Unset = UNSET
     team: None | str | Unset = UNSET
     team_id: None | str | Unset = UNSET
@@ -183,6 +187,12 @@ class VmSummary:
 
         share_count = self.share_count
 
+        stopped_because: None | str | Unset
+        if isinstance(self.stopped_because, Unset):
+            stopped_because = UNSET
+        else:
+            stopped_because = self.stopped_because
+
         tags: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags.to_dict()
@@ -232,6 +242,8 @@ class VmSummary:
             field_dict["reach"] = reach
         if share_count is not UNSET:
             field_dict["share_count"] = share_count
+        if stopped_because is not UNSET:
+            field_dict["stopped_because"] = stopped_because
         if tags is not UNSET:
             field_dict["tags"] = tags
         if team is not UNSET:
@@ -347,6 +359,15 @@ class VmSummary:
 
         share_count = d.pop("share_count", UNSET)
 
+        def _parse_stopped_because(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        stopped_because = _parse_stopped_because(d.pop("stopped_because", UNSET))
+
         _tags = d.pop("tags", UNSET)
         tags: VmSummaryTags | Unset
         if isinstance(_tags, Unset):
@@ -388,6 +409,7 @@ class VmSummary:
             owner=owner,
             reach=reach,
             share_count=share_count,
+            stopped_because=stopped_because,
             tags=tags,
             team=team,
             team_id=team_id,

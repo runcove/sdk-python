@@ -251,6 +251,10 @@ class Vms:
         ``message``. A server that predates the answer replies with an empty 202, read as
         ``schedules_deletion=False``. 403 when the VM is ephemeral and the caller may not
         delete it.
+
+        ``stop_timeout_secs`` is the time the guest gets to shut down. When it runs out, Cove
+        cuts the VM's power, and the stopped VM's detail (``get``) says so in
+        ``stopped_because``.
         """
         try:
             answer = self._t.call(stop_vm, path={"name": name}, timeout=timeout)

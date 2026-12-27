@@ -75,6 +75,9 @@ class SharedVmSummary:
             degraded (bool | Unset):
             degraded_reason (None | str | Unset):
             ip_address (None | str | Unset):
+            stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
+                (its power was cut before it had finished shutting down). Absent when
+                there is nothing to say and from older servers.
     """
 
     image: str
@@ -84,6 +87,7 @@ class SharedVmSummary:
     degraded: bool | Unset = UNSET
     degraded_reason: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
+    stopped_because: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -109,6 +113,12 @@ class SharedVmSummary:
         else:
             ip_address = self.ip_address
 
+        stopped_because: None | str | Unset
+        if isinstance(self.stopped_because, Unset):
+            stopped_because = UNSET
+        else:
+            stopped_because = self.stopped_because
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -125,6 +135,8 @@ class SharedVmSummary:
             field_dict["degraded_reason"] = degraded_reason
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
+        if stopped_because is not UNSET:
+            field_dict["stopped_because"] = stopped_because
 
         return field_dict
 
@@ -159,6 +171,15 @@ class SharedVmSummary:
 
         ip_address = _parse_ip_address(d.pop("ip_address", UNSET))
 
+        def _parse_stopped_because(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        stopped_because = _parse_stopped_because(d.pop("stopped_because", UNSET))
+
         shared_vm_summary = cls(
             image=image,
             name=name,
@@ -167,6 +188,7 @@ class SharedVmSummary:
             degraded=degraded,
             degraded_reason=degraded_reason,
             ip_address=ip_address,
+            stopped_because=stopped_because,
         )
 
         shared_vm_summary.additional_properties = d

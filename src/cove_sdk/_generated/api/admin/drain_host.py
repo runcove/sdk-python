@@ -132,10 +132,10 @@ def sync_detailed(
     the same body.
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
-    otherwise the host's configured drain budget, default 45 seconds); each individual stop has its own
-    shorter timeout. When the deadline passes with stops still running, the response still comes back
-    with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in the
-    background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
+    own shorter timeout. When the deadline passes with stops still running, the response still comes
+    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
+    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -195,10 +195,10 @@ def sync(
     the same body.
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
-    otherwise the host's configured drain budget, default 45 seconds); each individual stop has its own
-    shorter timeout. When the deadline passes with stops still running, the response still comes back
-    with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in the
-    background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
+    own shorter timeout. When the deadline passes with stops still running, the response still comes
+    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
+    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -253,10 +253,10 @@ async def asyncio_detailed(
     the same body.
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
-    otherwise the host's configured drain budget, default 45 seconds); each individual stop has its own
-    shorter timeout. When the deadline passes with stops still running, the response still comes back
-    with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in the
-    background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
+    own shorter timeout. When the deadline passes with stops still running, the response still comes
+    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
+    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -314,10 +314,10 @@ async def asyncio(
     the same body.
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
-    otherwise the host's configured drain budget, default 45 seconds); each individual stop has its own
-    shorter timeout. When the deadline passes with stops still running, the response still comes back
-    with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in the
-    background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
+    own shorter timeout. When the deadline passes with stops still running, the response still comes
+    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
+    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists

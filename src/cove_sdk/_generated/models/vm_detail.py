@@ -153,6 +153,9 @@ class VmDetail:
                 Plain strings, not a closed set: an owner holds every permission, so
                 a permission a newer server adds reaches every owner's client. Skip a
                 name you do not know rather than fail to read the VM.
+            stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
+                (its power was cut before it had finished shutting down). Absent when
+                there is nothing to say and from older servers.
             tags (VmDetailTags | Unset):
             ttl_policy (TtlPolicy | Unset): Per-VM TTL policy bundle. Both knobs default to "off" (`Never` / `None`);
                 pool defaults and CLI flags merge into this on create.
@@ -193,6 +196,7 @@ class VmDetail:
     network_policy_needs_restart: bool | Unset = UNSET
     network_policy_warnings: list[str] | Unset = UNSET
     permissions: list[str] | Unset = UNSET
+    stopped_because: None | str | Unset = UNSET
     tags: VmDetailTags | Unset = UNSET
     ttl_policy: TtlPolicy | Unset = UNSET
     vcpus_max: int | Unset = UNSET
@@ -324,6 +328,12 @@ class VmDetail:
         if not isinstance(self.permissions, Unset):
             permissions = self.permissions
 
+        stopped_because: None | str | Unset
+        if isinstance(self.stopped_because, Unset):
+            stopped_because = UNSET
+        else:
+            stopped_because = self.stopped_because
+
         tags: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags.to_dict()
@@ -397,6 +407,8 @@ class VmDetail:
             field_dict["network_policy_warnings"] = network_policy_warnings
         if permissions is not UNSET:
             field_dict["permissions"] = permissions
+        if stopped_because is not UNSET:
+            field_dict["stopped_because"] = stopped_because
         if tags is not UNSET:
             field_dict["tags"] = tags
         if ttl_policy is not UNSET:
@@ -593,6 +605,15 @@ class VmDetail:
 
         permissions = cast(list[str], d.pop("permissions", UNSET))
 
+        def _parse_stopped_because(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        stopped_because = _parse_stopped_because(d.pop("stopped_because", UNSET))
+
         _tags = d.pop("tags", UNSET)
         tags: VmDetailTags | Unset
         if isinstance(_tags, Unset):
@@ -645,6 +666,7 @@ class VmDetail:
             network_policy_needs_restart=network_policy_needs_restart,
             network_policy_warnings=network_policy_warnings,
             permissions=permissions,
+            stopped_because=stopped_because,
             tags=tags,
             ttl_policy=ttl_policy,
             vcpus_max=vcpus_max,
