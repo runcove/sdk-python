@@ -108,6 +108,10 @@ def sync_detailed(
     is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
     with no `detail`, and the VM stays hibernated.
 
+    An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
+    for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
+    such a user.
+
     A **409** issued seconds after `POST /api/vms` means the create is still claiming a pool VM: wait on
     `GET /api/vms/{name}/events` (or poll `GET /api/vms/{name}` until it leaves `creating`) and retry.
 
@@ -159,6 +163,10 @@ def sync(
     is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
     with no `detail`, and the VM stays hibernated.
 
+    An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
+    for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
+    such a user.
+
     A **409** issued seconds after `POST /api/vms` means the create is still claiming a pool VM: wait on
     `GET /api/vms/{name}/events` (or poll `GET /api/vms/{name}` until it leaves `creating`) and retry.
 
@@ -204,6 +212,10 @@ async def asyncio_detailed(
     start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
     is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
     with no `detail`, and the VM stays hibernated.
+
+    An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
+    for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
+    such a user.
 
     A **409** issued seconds after `POST /api/vms` means the create is still claiming a pool VM: wait on
     `GET /api/vms/{name}/events` (or poll `GET /api/vms/{name}` until it leaves `creating`) and retry.
@@ -253,6 +265,10 @@ async def asyncio(
     start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
     is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
     with no `detail`, and the VM stays hibernated.
+
+    An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
+    for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
+    such a user.
 
     A **409** issued seconds after `POST /api/vms` means the create is still claiming a pool VM: wait on
     `GET /api/vms/{name}/events` (or poll `GET /api/vms/{name}` until it leaves `creating`) and retry.
