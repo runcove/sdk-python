@@ -77,6 +77,9 @@ class AdminVmSummary:
                 (an older server, or a control host that holds no VMs of its own and
                 has no name for its worker).
             last_activity_at (None | str | Unset):
+            max_life_expires_in_secs (int | None | Unset): Seconds until the `max_lifetime_secs` cap expires; `None` if
+                disabled.
+                The same as in the VM's own detail.
             owner (None | str | Unset):
             ttl_policy (TtlPolicy | Unset): Per-VM TTL policy bundle. Both knobs default to "off" (`Never` / `None`);
                 pool defaults and CLI flags merge into this on create.
@@ -91,6 +94,7 @@ class AdminVmSummary:
     degraded: bool | Unset = UNSET
     host: None | str | Unset = UNSET
     last_activity_at: None | str | Unset = UNSET
+    max_life_expires_in_secs: int | None | Unset = UNSET
     owner: None | str | Unset = UNSET
     ttl_policy: TtlPolicy | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -122,6 +126,12 @@ class AdminVmSummary:
         else:
             last_activity_at = self.last_activity_at
 
+        max_life_expires_in_secs: int | None | Unset
+        if isinstance(self.max_life_expires_in_secs, Unset):
+            max_life_expires_in_secs = UNSET
+        else:
+            max_life_expires_in_secs = self.max_life_expires_in_secs
+
         owner: None | str | Unset
         if isinstance(self.owner, Unset):
             owner = UNSET
@@ -150,6 +160,8 @@ class AdminVmSummary:
             field_dict["host"] = host
         if last_activity_at is not UNSET:
             field_dict["last_activity_at"] = last_activity_at
+        if max_life_expires_in_secs is not UNSET:
+            field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
         if owner is not UNSET:
             field_dict["owner"] = owner
         if ttl_policy is not UNSET:
@@ -194,6 +206,17 @@ class AdminVmSummary:
 
         last_activity_at = _parse_last_activity_at(d.pop("last_activity_at", UNSET))
 
+        def _parse_max_life_expires_in_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_life_expires_in_secs = _parse_max_life_expires_in_secs(
+            d.pop("max_life_expires_in_secs", UNSET)
+        )
+
         def _parse_owner(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -220,6 +243,7 @@ class AdminVmSummary:
             degraded=degraded,
             host=host,
             last_activity_at=last_activity_at,
+            max_life_expires_in_secs=max_life_expires_in_secs,
             owner=owner,
             ttl_policy=ttl_policy,
         )

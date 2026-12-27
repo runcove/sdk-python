@@ -138,8 +138,9 @@ def sync_detailed(
      Mints a fresh HMAC secret and starts the configured dual-signing grace window (`[webhooks]
     secret_rotation_grace_seconds`, default 24h): during grace, deliveries are signed with BOTH the old
     and new secret (space-separated `v1,<hex>` entries in the `Cove-Signature` header) so a receiver
-    mid-rollout can accept either. The new secret is returned exactly once, in this response — capture
-    it now; it cannot be retrieved again afterwards.
+    mid-rollout can accept either; `old_secret_until` says when that ends, and is the same as
+    `rotated_at` where there is no grace. The new secret is returned exactly once, in this response —
+    capture it now; it cannot be retrieved again afterwards.
 
     Args:
         id (UUID):
@@ -180,8 +181,9 @@ def sync(
      Mints a fresh HMAC secret and starts the configured dual-signing grace window (`[webhooks]
     secret_rotation_grace_seconds`, default 24h): during grace, deliveries are signed with BOTH the old
     and new secret (space-separated `v1,<hex>` entries in the `Cove-Signature` header) so a receiver
-    mid-rollout can accept either. The new secret is returned exactly once, in this response — capture
-    it now; it cannot be retrieved again afterwards.
+    mid-rollout can accept either; `old_secret_until` says when that ends, and is the same as
+    `rotated_at` where there is no grace. The new secret is returned exactly once, in this response —
+    capture it now; it cannot be retrieved again afterwards.
 
     Args:
         id (UUID):
@@ -216,8 +218,9 @@ async def asyncio_detailed(
      Mints a fresh HMAC secret and starts the configured dual-signing grace window (`[webhooks]
     secret_rotation_grace_seconds`, default 24h): during grace, deliveries are signed with BOTH the old
     and new secret (space-separated `v1,<hex>` entries in the `Cove-Signature` header) so a receiver
-    mid-rollout can accept either. The new secret is returned exactly once, in this response — capture
-    it now; it cannot be retrieved again afterwards.
+    mid-rollout can accept either; `old_secret_until` says when that ends, and is the same as
+    `rotated_at` where there is no grace. The new secret is returned exactly once, in this response —
+    capture it now; it cannot be retrieved again afterwards.
 
     Args:
         id (UUID):
@@ -256,8 +259,9 @@ async def asyncio(
      Mints a fresh HMAC secret and starts the configured dual-signing grace window (`[webhooks]
     secret_rotation_grace_seconds`, default 24h): during grace, deliveries are signed with BOTH the old
     and new secret (space-separated `v1,<hex>` entries in the `Cove-Signature` header) so a receiver
-    mid-rollout can accept either. The new secret is returned exactly once, in this response — capture
-    it now; it cannot be retrieved again afterwards.
+    mid-rollout can accept either; `old_secret_until` says when that ends, and is the same as
+    `rotated_at` where there is no grace. The new secret is returned exactly once, in this response —
+    capture it now; it cannot be retrieved again afterwards.
 
     Args:
         id (UUID):
