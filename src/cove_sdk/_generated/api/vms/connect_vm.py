@@ -29,7 +29,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo | None:
     if response.status_code == 200:
         response_200 = ConnectionInfo.from_dict(response.json())
 
@@ -41,7 +41,27 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = ScopeDeniedBody.from_dict(response.json())
+
+        def _parse_response_403(data: object) -> ApiError | ScopeDeniedBody:
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_vm_connect_forbidden_response_type_0 = (
+                    ScopeDeniedBody.from_dict(data)
+                )
+
+                return componentsschemas_vm_connect_forbidden_response_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            if not isinstance(data, dict):
+                raise TypeError()
+            componentsschemas_vm_connect_forbidden_response_type_1 = ApiError.from_dict(
+                data
+            )
+
+            return componentsschemas_vm_connect_forbidden_response_type_1
+
+        response_403 = _parse_response_403(response.json())
 
         return response_403
 
@@ -73,7 +93,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +106,7 @@ def sync_detailed(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo]:
     """Mint an SSH connection ticket
 
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
@@ -101,12 +121,13 @@ def sync_detailed(
     only their unspent tickets, so a live session stays open. A connect is refused once access is
     revoked.
 
-    A paused VM is resumed and a `hibernated` one is woken before the ticket is minted, with the same
-    permission the connect needs. A wake restores the VM from its latest checkpoint and can take from
-    seconds to a few minutes; the call answers once the VM is running. Concurrent connects to one VM
-    start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
-    is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
-    with no `detail`, and the VM stays hibernated.
+    A paused VM is resumed before the ticket is minted, for everybody who may connect. A `hibernated`
+    one is woken only for a caller who may start and stop it; anyone else gets 403 `vm_access_denied`
+    with a message that says whom to ask, and the VM stays hibernated. A wake restores the VM from its
+    latest checkpoint and can take from seconds to a few minutes; the call answers once the VM is
+    running. Concurrent connects to one VM start one wake, and a wake the caller stops waiting for still
+    finishes. A hibernated VM whose owner is disabled (offboarded) is woken only for an administrator;
+    anyone else gets 403 `user_disabled` with no `detail`, and the VM stays hibernated.
 
     An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
     for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
@@ -123,7 +144,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody]
+        Response[ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo]
     """
 
     kwargs = _get_kwargs(
@@ -141,7 +162,7 @@ def sync(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo | None:
     """Mint an SSH connection ticket
 
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
@@ -156,12 +177,13 @@ def sync(
     only their unspent tickets, so a live session stays open. A connect is refused once access is
     revoked.
 
-    A paused VM is resumed and a `hibernated` one is woken before the ticket is minted, with the same
-    permission the connect needs. A wake restores the VM from its latest checkpoint and can take from
-    seconds to a few minutes; the call answers once the VM is running. Concurrent connects to one VM
-    start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
-    is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
-    with no `detail`, and the VM stays hibernated.
+    A paused VM is resumed before the ticket is minted, for everybody who may connect. A `hibernated`
+    one is woken only for a caller who may start and stop it; anyone else gets 403 `vm_access_denied`
+    with a message that says whom to ask, and the VM stays hibernated. A wake restores the VM from its
+    latest checkpoint and can take from seconds to a few minutes; the call answers once the VM is
+    running. Concurrent connects to one VM start one wake, and a wake the caller stops waiting for still
+    finishes. A hibernated VM whose owner is disabled (offboarded) is woken only for an administrator;
+    anyone else gets 403 `user_disabled` with no `detail`, and the VM stays hibernated.
 
     An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
     for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
@@ -178,7 +200,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody
+        ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo
     """
 
     return sync_detailed(
@@ -191,7 +213,7 @@ async def asyncio_detailed(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody]:
+) -> Response[ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo]:
     """Mint an SSH connection ticket
 
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
@@ -206,12 +228,13 @@ async def asyncio_detailed(
     only their unspent tickets, so a live session stays open. A connect is refused once access is
     revoked.
 
-    A paused VM is resumed and a `hibernated` one is woken before the ticket is minted, with the same
-    permission the connect needs. A wake restores the VM from its latest checkpoint and can take from
-    seconds to a few minutes; the call answers once the VM is running. Concurrent connects to one VM
-    start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
-    is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
-    with no `detail`, and the VM stays hibernated.
+    A paused VM is resumed before the ticket is minted, for everybody who may connect. A `hibernated`
+    one is woken only for a caller who may start and stop it; anyone else gets 403 `vm_access_denied`
+    with a message that says whom to ask, and the VM stays hibernated. A wake restores the VM from its
+    latest checkpoint and can take from seconds to a few minutes; the call answers once the VM is
+    running. Concurrent connects to one VM start one wake, and a wake the caller stops waiting for still
+    finishes. A hibernated VM whose owner is disabled (offboarded) is woken only for an administrator;
+    anyone else gets 403 `user_disabled` with no `detail`, and the VM stays hibernated.
 
     An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
     for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
@@ -228,7 +251,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody]
+        Response[ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo]
     """
 
     kwargs = _get_kwargs(
@@ -244,7 +267,7 @@ async def asyncio(
     name: str,
     *,
     client: AuthenticatedClient | Client,
-) -> ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody | None:
+) -> ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo | None:
     """Mint an SSH connection ticket
 
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
@@ -259,12 +282,13 @@ async def asyncio(
     only their unspent tickets, so a live session stays open. A connect is refused once access is
     revoked.
 
-    A paused VM is resumed and a `hibernated` one is woken before the ticket is minted, with the same
-    permission the connect needs. A wake restores the VM from its latest checkpoint and can take from
-    seconds to a few minutes; the call answers once the VM is running. Concurrent connects to one VM
-    start one wake, and a wake the caller stops waiting for still finishes. A hibernated VM whose owner
-    is disabled (offboarded) is woken only for an administrator; anyone else gets 403 `user_disabled`
-    with no `detail`, and the VM stays hibernated.
+    A paused VM is resumed before the ticket is minted, for everybody who may connect. A `hibernated`
+    one is woken only for a caller who may start and stop it; anyone else gets 403 `vm_access_denied`
+    with a message that says whom to ask, and the VM stays hibernated. A wake restores the VM from its
+    latest checkpoint and can take from seconds to a few minutes; the call answers once the VM is
+    running. Concurrent connects to one VM start one wake, and a wake the caller stops waiting for still
+    finishes. A hibernated VM whose owner is disabled (offboarded) is woken only for an administrator;
+    anyone else gets 403 `user_disabled` with no `detail`, and the VM stays hibernated.
 
     An account with no user in the SSH gateway gets 403 `user_not_provisioned`: no ticket can be minted
     for it, and `POST /api/vms/{name}/exec` works without one. A team key or a service key never has
@@ -281,7 +305,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ApiError | CliTooOldBody | ConnectionInfo | ScopeDeniedBody
+        ApiError | ApiError | ScopeDeniedBody | CliTooOldBody | ConnectionInfo
     """
 
     return (

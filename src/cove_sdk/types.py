@@ -328,6 +328,7 @@ SensitiveOpUnauthorizedResponse: _t.TypeAlias = _t.Union[ApiError, SudoRequiredB
 VmBadRequestResponse: _t.TypeAlias = _t.Union[ApiError, InvalidVmNameBody]
 VmCloneConflictResponse: _t.TypeAlias = _t.Union[VmNameTakenBody, ApiError, DenyReason]
 VmConflictResponse: _t.TypeAlias = _t.Union[ApiError, DenyReason]
+VmConnectForbiddenResponse: _t.TypeAlias = _t.Union[ScopeDeniedBody, ApiError]
 VmCreateConflictResponse: _t.TypeAlias = _t.Union[VmNameTakenBody, DenyReason, ApiError]
 VmExpiryForbiddenResponse: _t.TypeAlias = _t.Union[ScopeDeniedBody, ApiError]
 VmRenameConflictResponse: _t.TypeAlias = _t.Union[VmNameTakenBody, ApiError]
@@ -584,6 +585,7 @@ __all__ = [
     "VmBadRequestResponse",
     "VmCloneConflictResponse",
     "VmConflictResponse",
+    "VmConnectForbiddenResponse",
     "VmConsole",
     "VmCountResult",
     "VmCreateConflictResponse",
