@@ -15,11 +15,14 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     budget_secs: int | Unset = UNSET,
+    max_budget_secs: int | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["budget_secs"] = budget_secs
+
+    params["max_budget_secs"] = max_budget_secs
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -106,6 +109,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     budget_secs: int | Unset = UNSET,
+    max_budget_secs: int | Unset = UNSET,
 ) -> Response[AdminDrainResponse | ApiError | SudoRequiredBody | CliTooOldBody]:
     """Stop every VM on the host
 
@@ -133,9 +137,14 @@ def sync_detailed(
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
     otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
-    own shorter timeout. When the deadline passes with stops still running, the response still comes
-    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
-    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    own shorter timeout. The host stops 16 VMs at a time: with `max_budget_secs` the deadline is long
+    enough for all of them, up to that many seconds. When the deadline passes with stops still running,
+    the response still comes back with `timed_out` counting them — those VMs are **absent from
+    `targets`** and keep stopping in the background. So a 200 does not by itself mean the fleet is down:
+    check `timed_out == 0`.
+
+    A VM that somebody is already stopping is not stopped again, only waited for. It counts in
+    `attempted` and has its row in `targets`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -145,6 +154,7 @@ def sync_detailed(
 
     Args:
         budget_secs (int | Unset):
+        max_budget_secs (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,6 +166,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         budget_secs=budget_secs,
+        max_budget_secs=max_budget_secs,
     )
 
     response = client.get_httpx_client().request(
@@ -169,6 +180,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     budget_secs: int | Unset = UNSET,
+    max_budget_secs: int | Unset = UNSET,
 ) -> AdminDrainResponse | ApiError | SudoRequiredBody | CliTooOldBody | None:
     """Stop every VM on the host
 
@@ -196,9 +208,14 @@ def sync(
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
     otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
-    own shorter timeout. When the deadline passes with stops still running, the response still comes
-    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
-    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    own shorter timeout. The host stops 16 VMs at a time: with `max_budget_secs` the deadline is long
+    enough for all of them, up to that many seconds. When the deadline passes with stops still running,
+    the response still comes back with `timed_out` counting them — those VMs are **absent from
+    `targets`** and keep stopping in the background. So a 200 does not by itself mean the fleet is down:
+    check `timed_out == 0`.
+
+    A VM that somebody is already stopping is not stopped again, only waited for. It counts in
+    `attempted` and has its row in `targets`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -208,6 +225,7 @@ def sync(
 
     Args:
         budget_secs (int | Unset):
+        max_budget_secs (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -220,6 +238,7 @@ def sync(
     return sync_detailed(
         client=client,
         budget_secs=budget_secs,
+        max_budget_secs=max_budget_secs,
     ).parsed
 
 
@@ -227,6 +246,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     budget_secs: int | Unset = UNSET,
+    max_budget_secs: int | Unset = UNSET,
 ) -> Response[AdminDrainResponse | ApiError | SudoRequiredBody | CliTooOldBody]:
     """Stop every VM on the host
 
@@ -254,9 +274,14 @@ async def asyncio_detailed(
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
     otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
-    own shorter timeout. When the deadline passes with stops still running, the response still comes
-    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
-    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    own shorter timeout. The host stops 16 VMs at a time: with `max_budget_secs` the deadline is long
+    enough for all of them, up to that many seconds. When the deadline passes with stops still running,
+    the response still comes back with `timed_out` counting them — those VMs are **absent from
+    `targets`** and keep stopping in the background. So a 200 does not by itself mean the fleet is down:
+    check `timed_out == 0`.
+
+    A VM that somebody is already stopping is not stopped again, only waited for. It counts in
+    `attempted` and has its row in `targets`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -266,6 +291,7 @@ async def asyncio_detailed(
 
     Args:
         budget_secs (int | Unset):
+        max_budget_secs (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -277,6 +303,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         budget_secs=budget_secs,
+        max_budget_secs=max_budget_secs,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -288,6 +315,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     budget_secs: int | Unset = UNSET,
+    max_budget_secs: int | Unset = UNSET,
 ) -> AdminDrainResponse | ApiError | SudoRequiredBody | CliTooOldBody | None:
     """Stop every VM on the host
 
@@ -315,9 +343,14 @@ async def asyncio(
 
     It always answers, and never hangs. The whole fan-out runs under one deadline (`budget_secs`,
     otherwise the host's configured drain budget, by default 72 seconds); each individual stop has its
-    own shorter timeout. When the deadline passes with stops still running, the response still comes
-    back with `timed_out` counting them — those VMs are **absent from `targets`** and keep stopping in
-    the background. So a 200 does not by itself mean the fleet is down: check `timed_out == 0`.
+    own shorter timeout. The host stops 16 VMs at a time: with `max_budget_secs` the deadline is long
+    enough for all of them, up to that many seconds. When the deadline passes with stops still running,
+    the response still comes back with `timed_out` counting them — those VMs are **absent from
+    `targets`** and keep stopping in the background. So a 200 does not by itself mean the fleet is down:
+    check `timed_out == 0`.
+
+    A VM that somebody is already stopping is not stopped again, only waited for. It counts in
+    `attempted` and has its row in `targets`.
 
     `attempted_vms` lists every VM the drain set out to stop, timed-out ones included, each with the
     state it was in (`running` or `paused`); feed it to `restoreVms` after a reboot. `hibernated` lists
@@ -327,6 +360,7 @@ async def asyncio(
 
     Args:
         budget_secs (int | Unset):
+        max_budget_secs (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -340,5 +374,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             budget_secs=budget_secs,
+            max_budget_secs=max_budget_secs,
         )
     ).parsed

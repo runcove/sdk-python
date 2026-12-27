@@ -122,9 +122,14 @@ class Admin:
         self,
         *,
         budget_secs: int | None = None,
+        max_budget_secs: int | None = None,
         timeout: CallTimeout = CLIENT_DEFAULT,
     ) -> AdminDrainResponse:
         """Stop every running and paused VM on the host, every tenant's, within ``budget_secs``.
+
+        With ``max_budget_secs`` the deadline grows with the number of VMs, up to that many
+        seconds; the answer's ``budget_secs`` is the deadline the drain had. A VM somebody is
+        already stopping is only waited for.
 
         Disks survive; there is no dry run. Scope ``admin:fleet:write``.
 
@@ -132,7 +137,10 @@ class Admin:
         included, with 401 ``sudo_required``: in practice a drain runs on the host's Unix socket.
         """
         out = await self._t.call(
-            drain_host, budget_secs=opt(budget_secs), timeout=timeout
+            drain_host,
+            budget_secs=opt(budget_secs),
+            max_budget_secs=opt(max_budget_secs),
+            timeout=timeout,
         )
         return cast(AdminDrainResponse, out)
 

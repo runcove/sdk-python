@@ -169,8 +169,11 @@ async def test_component_admin_fleet_and_host_round_trips() -> None:
     assert isinstance(re, AdminRetimeoutResponse) and re.target_secs == 900
     assert re.by_current_value.to_dict() == {"600": 3, "1800": 1}
 
-    drained = await admin.drain_host(budget_secs=30)
-    assert (api.last.method, api.query()) == ("POST", {"budget_secs": "30"})
+    drained = await admin.drain_host(budget_secs=30, max_budget_secs=900)
+    assert (api.last.method, api.query()) == (
+        "POST",
+        {"budget_secs": "30", "max_budget_secs": "900"},
+    )
     assert isinstance(drained, AdminDrainResponse) and drained.succeeded == 3
     await admin.drain_host()
     assert api.query() == {}
