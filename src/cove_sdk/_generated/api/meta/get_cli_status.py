@@ -72,8 +72,8 @@ def sync_detailed(
     "install the CLI" nudge.
 
     Carries **no** `x-required-scope`: the only data returned is about the caller's own session, so it
-    is own-data. `scope_table::lookup` maps every GET under `/api/me` to no specific scope, and the
-    cross-check test holds the two statements together.
+    is own-data. `scope_table::lookup` maps a GET under `/api/me` to no specific scope, and the cross-
+    check test holds the two statements together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -103,8 +103,8 @@ def sync(
     "install the CLI" nudge.
 
     Carries **no** `x-required-scope`: the only data returned is about the caller's own session, so it
-    is own-data. `scope_table::lookup` maps every GET under `/api/me` to no specific scope, and the
-    cross-check test holds the two statements together.
+    is own-data. `scope_table::lookup` maps a GET under `/api/me` to no specific scope, and the cross-
+    check test holds the two statements together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,8 +130,8 @@ async def asyncio_detailed(
     "install the CLI" nudge.
 
     Carries **no** `x-required-scope`: the only data returned is about the caller's own session, so it
-    is own-data. `scope_table::lookup` maps every GET under `/api/me` to no specific scope, and the
-    cross-check test holds the two statements together.
+    is own-data. `scope_table::lookup` maps a GET under `/api/me` to no specific scope, and the cross-
+    check test holds the two statements together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,8 +159,8 @@ async def asyncio(
     "install the CLI" nudge.
 
     Carries **no** `x-required-scope`: the only data returned is about the caller's own session, so it
-    is own-data. `scope_table::lookup` maps every GET under `/api/me` to no specific scope, and the
-    cross-check test holds the two statements together.
+    is own-data. `scope_table::lookup` maps a GET under `/api/me` to no specific scope, and the cross-
+    check test holds the two statements together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

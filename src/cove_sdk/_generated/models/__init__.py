@@ -349,6 +349,9 @@ from .webhook_scope import WebhookScope
 from .webhook_subscription import WebhookSubscription
 from .webhook_update_input import WebhookUpdateInput
 from .whoami_response import WhoamiResponse
+from .your_cove import YourCove
+from .your_cove_light import YourCoveLight
+from .your_cove_state import YourCoveState
 
 __all__ = (
     "AddMemberRequest",
@@ -698,4 +701,7 @@ __all__ = (
     "WebhookSubscription",
     "WebhookUpdateInput",
     "WhoamiResponse",
+    "YourCove",
+    "YourCoveLight",
+    "YourCoveState",
 )

@@ -10,6 +10,9 @@ named here.
 NOT_YET_WRAPPED: frozenset[str] = frozenset(
     {
         "listMyConnectedApps",
+        # Whether what a person needs of Cove works: made for the Status page. A method in both clients is a pull
+        # request of its own.
+        "getMyStatus",
         # The shell and CLI `team admin add|rm` shipped without these two: each needs a method in both clients,
         # generated types and tests, which is a pull request of its own.
         "deleteTeamAdmin",

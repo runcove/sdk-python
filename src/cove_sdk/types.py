@@ -267,6 +267,9 @@ from ._generated.models import (
     WebhookSubscription,
     WebhookUpdateInput,
     WhoamiResponse,
+    YourCove,
+    YourCoveLight,
+    YourCoveState,
 )
 
 AdminBulkScope: _t.TypeAlias = _t.Union[
@@ -617,4 +620,7 @@ __all__ = [
     "WebhookSubscription",
     "WebhookUpdateInput",
     "WhoamiResponse",
+    "YourCove",
+    "YourCoveLight",
+    "YourCoveState",
 ]
