@@ -114,6 +114,10 @@ def sync_detailed(
     is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
     `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
     for a key without `admin:vms:read`, because the field names VMs.
+    - `fleet_vm_ranges` — with `[network] fleet_vm_block` set, one entry for each host whose VM range is
+    missing in the setting of a host, that has no such setting itself, or that has not said its range:
+    the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
+    apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -182,6 +186,10 @@ def sync(
     is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
     `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
     for a key without `admin:vms:read`, because the field names VMs.
+    - `fleet_vm_ranges` — with `[network] fleet_vm_block` set, one entry for each host whose VM range is
+    missing in the setting of a host, that has no such setting itself, or that has not said its range:
+    the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
+    apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -246,6 +254,10 @@ async def asyncio_detailed(
     is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
     `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
     for a key without `admin:vms:read`, because the field names VMs.
+    - `fleet_vm_ranges` — with `[network] fleet_vm_block` set, one entry for each host whose VM range is
+    missing in the setting of a host, that has no such setting itself, or that has not said its range:
+    the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
+    apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -312,6 +324,10 @@ async def asyncio(
     is not stored after a start, and one at the address of another VM also gets no new Warpgate target.
     `hosts_not_checked` names the hosts that did not answer in time. `null` without a worker host, and
     for a key without `admin:vms:read`, because the field names VMs.
+    - `fleet_vm_ranges` — with `[network] fleet_vm_block` set, one entry for each host whose VM range is
+    missing in the setting of a host, that has no such setting itself, or that has not said its range:
+    the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
+    apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
 
     Counters that say `this process` reset when the daemon restarts.
 

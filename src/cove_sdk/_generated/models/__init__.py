@@ -129,6 +129,7 @@ from .exec_request_dto_env_type_0 import ExecRequestDtoEnvType0
 from .exec_with_secrets_request import ExecWithSecretsRequest
 from .expires_in import ExpiresIn
 from .file_uploaded import FileUploaded
+from .fleet_vm_range_entry import FleetVmRangeEntry
 from .get_openapi_document_response_200 import GetOpenapiDocumentResponse200
 from .grant_share_outcome import GrantShareOutcome
 from .grant_share_request import GrantShareRequest
@@ -482,6 +483,7 @@ __all__ = (
     "ExecWithSecretsRequest",
     "ExpiresIn",
     "FileUploaded",
+    "FleetVmRangeEntry",
     "GetOpenapiDocumentResponse200",
     "GrantShareOutcome",
     "GrantShareRequest",

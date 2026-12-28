@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.broadcast_lag_entry import BroadcastLagEntry
+    from ..models.fleet_vm_range_entry import FleetVmRangeEntry
     from ..models.peer_guard_entry import PeerGuardEntry
     from ..models.request_refusal_entry import RequestRefusalEntry
     from ..models.snapshot_image_usage import SnapshotImageUsage
@@ -56,6 +57,10 @@ class AdminHostStateResponse:
               at startup (`agent_hot_patch` then says so). The admin Guest Agents
               page and the Overview's Out of date count compare each VM's reported
               version against it.
+          fleet_vm_ranges (list[FleetVmRangeEntry] | Unset): What is wrong with the VM ranges of the hosts and their
+              `[network] fleet_vm_block`. Empty when all is well, and where the setting
+              is absent. Not `required` in the schema: a daemon that predates it omits
+              it.
           key_presentations_ignored_total (int | Unset): Presentations to `POST /api/api-keys/revoke` this process
               answered
               that revoked nothing (not a key, no matching key, already revoked).
@@ -81,6 +86,7 @@ class AdminHostStateResponse:
     ttl_pending_count: int
     agent_hot_patch: bool | Unset = UNSET
     embedded_agent_version: None | str | Unset = UNSET
+    fleet_vm_ranges: list[FleetVmRangeEntry] | Unset = UNSET
     key_presentations_ignored_total: int | Unset = UNSET
     peer_guard: None | PeerGuardEntry | Unset = UNSET
     request_refusals: list[RequestRefusalEntry] | Unset = UNSET
@@ -118,6 +124,13 @@ class AdminHostStateResponse:
             embedded_agent_version = UNSET
         else:
             embedded_agent_version = self.embedded_agent_version
+
+        fleet_vm_ranges: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.fleet_vm_ranges, Unset):
+            fleet_vm_ranges = []
+            for fleet_vm_ranges_item_data in self.fleet_vm_ranges:
+                fleet_vm_ranges_item = fleet_vm_ranges_item_data.to_dict()
+                fleet_vm_ranges.append(fleet_vm_ranges_item)
 
         key_presentations_ignored_total = self.key_presentations_ignored_total
 
@@ -168,6 +181,8 @@ class AdminHostStateResponse:
             field_dict["agent_hot_patch"] = agent_hot_patch
         if embedded_agent_version is not UNSET:
             field_dict["embedded_agent_version"] = embedded_agent_version
+        if fleet_vm_ranges is not UNSET:
+            field_dict["fleet_vm_ranges"] = fleet_vm_ranges
         if key_presentations_ignored_total is not UNSET:
             field_dict["key_presentations_ignored_total"] = (
                 key_presentations_ignored_total
@@ -186,6 +201,7 @@ class AdminHostStateResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.broadcast_lag_entry import BroadcastLagEntry
+        from ..models.fleet_vm_range_entry import FleetVmRangeEntry
         from ..models.peer_guard_entry import PeerGuardEntry
         from ..models.request_refusal_entry import RequestRefusalEntry
         from ..models.snapshot_image_usage import SnapshotImageUsage
@@ -229,6 +245,17 @@ class AdminHostStateResponse:
         embedded_agent_version = _parse_embedded_agent_version(
             d.pop("embedded_agent_version", UNSET)
         )
+
+        _fleet_vm_ranges = d.pop("fleet_vm_ranges", UNSET)
+        fleet_vm_ranges: list[FleetVmRangeEntry] | Unset = UNSET
+        if _fleet_vm_ranges is not UNSET:
+            fleet_vm_ranges = []
+            for fleet_vm_ranges_item_data in _fleet_vm_ranges:
+                fleet_vm_ranges_item = FleetVmRangeEntry.from_dict(
+                    fleet_vm_ranges_item_data
+                )
+
+                fleet_vm_ranges.append(fleet_vm_ranges_item)
 
         key_presentations_ignored_total = d.pop(
             "key_presentations_ignored_total", UNSET
@@ -309,6 +336,7 @@ class AdminHostStateResponse:
             ttl_pending_count=ttl_pending_count,
             agent_hot_patch=agent_hot_patch,
             embedded_agent_version=embedded_agent_version,
+            fleet_vm_ranges=fleet_vm_ranges,
             key_presentations_ignored_total=key_presentations_ignored_total,
             peer_guard=peer_guard,
             request_refusals=request_refusals,
