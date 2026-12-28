@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.local_status import LocalStatus
     from ..models.pool_status import PoolStatus
+    from ..models.system_status_features import SystemStatusFeatures
     from ..models.user_status import UserStatus
 
 
@@ -31,6 +32,9 @@ class SystemStatus:
         running (int):
         stopped (int):
         tap_devices (int):
+        features (SystemStatusFeatures | Unset): Each feature an administrator turns on or off, by the name of its line
+            under `[features]` in cove.toml, and whether it is on. Absent when the
+            server has none, and from older servers.
         local (LocalStatus | None | Unset):
         users (list[UserStatus] | Unset):
     """
@@ -43,6 +47,7 @@ class SystemStatus:
     running: int
     stopped: int
     tap_devices: int
+    features: SystemStatusFeatures | Unset = UNSET
     local: LocalStatus | None | Unset = UNSET
     users: list[UserStatus] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -68,6 +73,10 @@ class SystemStatus:
         stopped = self.stopped
 
         tap_devices = self.tap_devices
+
+        features: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.features, Unset):
+            features = self.features.to_dict()
 
         local: dict[str, Any] | None | Unset
         if isinstance(self.local, Unset):
@@ -98,6 +107,8 @@ class SystemStatus:
                 "tap_devices": tap_devices,
             }
         )
+        if features is not UNSET:
+            field_dict["features"] = features
         if local is not UNSET:
             field_dict["local"] = local
         if users is not UNSET:
@@ -109,6 +120,9 @@ class SystemStatus:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_status import LocalStatus
         from ..models.pool_status import PoolStatus
+        from ..models.system_status_features import (
+            SystemStatusFeatures,
+        )
         from ..models.user_status import UserStatus
 
         d = dict(src_dict)
@@ -132,6 +146,13 @@ class SystemStatus:
         stopped = d.pop("stopped")
 
         tap_devices = d.pop("tap_devices")
+
+        _features = d.pop("features", UNSET)
+        features: SystemStatusFeatures | Unset
+        if isinstance(_features, Unset):
+            features = UNSET
+        else:
+            features = SystemStatusFeatures.from_dict(_features)
 
         def _parse_local(data: object) -> LocalStatus | None | Unset:
             if data is None:
@@ -168,6 +189,7 @@ class SystemStatus:
             running=running,
             stopped=stopped,
             tap_devices=tap_devices,
+            features=features,
             local=local,
             users=users,
         )

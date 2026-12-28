@@ -283,6 +283,7 @@ from .ssh_key import SshKey
 from .stop_vm_answer import StopVmAnswer
 from .sudo_required_body import SudoRequiredBody
 from .system_status import SystemStatus
+from .system_status_features import SystemStatusFeatures
 from .tag_entry import TagEntry
 from .tag_filter import TagFilter
 from .tag_summary import TagSummary
@@ -635,6 +636,7 @@ __all__ = (
     "StopVmAnswer",
     "SudoRequiredBody",
     "SystemStatus",
+    "SystemStatusFeatures",
     "TagEntry",
     "TagFilter",
     "TagSummary",
