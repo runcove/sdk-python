@@ -87,6 +87,9 @@ def sync_detailed(
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
 
+    `team_admins` names the team's own admins, as the team's roster does for the same caller. It is
+    empty for a team without one, and absent when the names could not be read.
+
     Served on every listener, including the external API listener.
 
     Raises:
@@ -122,6 +125,9 @@ def sync(
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
 
+    `team_admins` names the team's own admins, as the team's roster does for the same caller. It is
+    empty for a team without one, and absent when the names could not be read.
+
     Served on every listener, including the external API listener.
 
     Raises:
@@ -152,6 +158,9 @@ async def asyncio_detailed(
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
+
+    `team_admins` names the team's own admins, as the team's roster does for the same caller. It is
+    empty for a team without one, and absent when the names could not be read.
 
     Served on every listener, including the external API listener.
 
@@ -185,6 +194,9 @@ async def asyncio(
 
     `created_by` is sent only to an administrator (a session, or an admin key, of a user in `[auth]
     admins`); for anyone else it is absent, since it would name who the administrators are.
+
+    `team_admins` names the team's own admins, as the team's roster does for the same caller. It is
+    empty for a team without one, and absent when the names could not be read.
 
     Served on every listener, including the external API listener.
 

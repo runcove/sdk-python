@@ -23,8 +23,11 @@ class ProxyUrlInfo:
 
         Attributes:
             ports (list[ProxyPortInfo]):
-            ssh_url (str): The VM's SSH address through the bastion. Empty when the server has
-                no bastion (a Mac cove built without the embedded Warpgate).
+            ssh_url (str): The VM's SSH address through the bastion, `ssh://<user>@<host>:<port>/<vm>`.
+                `<user>` is the person who asks, percent-encoded. For the key of a team, a
+                service or an administrator it is the VM's owner if the key's lists name
+                them, else `user`. Empty when the server has no bastion (a Mac cove built
+                without the embedded Warpgate).
             vm_name (str):
             desktop_url (None | str | Unset): The address of the VM's desktop (`https://<vm>-desktop.<base>/`), present
                 only while the VM has a desktop address. Sign-in only: it is never

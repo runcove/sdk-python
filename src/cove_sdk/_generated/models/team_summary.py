@@ -48,6 +48,11 @@ class TeamSummary:
             role (None | str | Unset): The caller's role in the team, `"admin"`, `"member"` or `"viewer"`. Absent on a row
                 a Cove admin sees without being in the team, and from servers that
                 predate it (`ProfileSummary::team_admin_of` is the older answer).
+            team_admins (list[str] | None | Unset): The usernames of the team's own admins, by name; empty when the team has
+                none. The same names, for the same people, as the `admin` rows of
+                `GET /api/teams/{name}/members`. Absent when they could not be read just
+                now, on the answer to a create, and from servers that predate the field:
+                absent means "not known", never "none".
     """
 
     created_at: datetime.datetime
@@ -58,6 +63,7 @@ class TeamSummary:
     member_rights: bool | None | Unset = UNSET
     quota: None | TeamQuota | Unset = UNSET
     role: None | str | Unset = UNSET
+    team_admins: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -97,6 +103,15 @@ class TeamSummary:
         else:
             role = self.role
 
+        team_admins: list[str] | None | Unset
+        if isinstance(self.team_admins, Unset):
+            team_admins = UNSET
+        elif isinstance(self.team_admins, list):
+            team_admins = self.team_admins
+
+        else:
+            team_admins = self.team_admins
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -115,6 +130,8 @@ class TeamSummary:
             field_dict["quota"] = quota
         if role is not UNSET:
             field_dict["role"] = role
+        if team_admins is not UNSET:
+            field_dict["team_admins"] = team_admins
 
         return field_dict
 
@@ -175,6 +192,23 @@ class TeamSummary:
 
         role = _parse_role(d.pop("role", UNSET))
 
+        def _parse_team_admins(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                team_admins_type_0 = cast(list[str], data)
+
+                return team_admins_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        team_admins = _parse_team_admins(d.pop("team_admins", UNSET))
+
         team_summary = cls(
             created_at=created_at,
             id=id,
@@ -184,6 +218,7 @@ class TeamSummary:
             member_rights=member_rights,
             quota=quota,
             role=role,
+            team_admins=team_admins,
         )
 
         team_summary.additional_properties = d
