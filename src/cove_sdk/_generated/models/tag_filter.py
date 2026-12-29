@@ -14,8 +14,10 @@ T = TypeVar("T", bound="TagFilter")
 
 @_attrs_define
 class TagFilter:
-    """Optional tag filter: a subscription matches only events where the VM carries
-    `tag_key` (and optionally `tag_key = tag_val`).
+    """Optional tag filter: the webhook is sent only the events of VMs that carry
+    the tag when the event happens; an event that belongs to no VM is not sent.
+    Tags given when a VM is created count for its `vm.created`. A test and a
+    replay you ask for are sent whatever the filter says.
 
         Attributes:
             key (str):
