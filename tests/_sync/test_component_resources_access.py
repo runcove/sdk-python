@@ -35,6 +35,7 @@ from cove_sdk._generated.models import (
     VmCountResult,
     WebhookDelivery,
     WebhookDeliveryPage,
+    WebhookEventKinds,
     WebhookSubscription,
     WhoamiResponse,
 )
@@ -266,6 +267,23 @@ def test_component_webhooks_subscription_round_trips() -> None:
     assert api.last.url.path == f"{base}/enable"
     with pytest.raises(CoveError, match="path segment"):
         hooks.get("..")
+
+
+def test_component_webhooks_groups_of_events() -> None:
+    event = {"name": "vm.created", "says": "a VM is created"}
+    group = {"name": "lifecycle", "title": "Life", "count": 1, "events": [event]}
+    api = (
+        Api()
+        .on("GET", "/api/webhooks/event-kinds", (200, {"groups": [group]}))
+        .on("POST", "/api/webhooks", (201, {**HOOK, "event_groups": ["lifecycle"]}))
+    )
+    hooks = Webhooks(_t(api))
+    kinds = hooks.event_kinds()
+    assert isinstance(kinds, WebhookEventKinds)
+    assert kinds.groups[0].events[0].name == "vm.created"
+    made = hooks.create(event_groups=["lifecycle"], scope="server", url="https://hook")
+    assert api.last_json()["event_groups"] == ["lifecycle"]
+    assert made.event_groups == ["lifecycle"]
 
 
 def test_component_webhooks_deliveries() -> None:

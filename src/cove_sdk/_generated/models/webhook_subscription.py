@@ -33,6 +33,7 @@ class WebhookSubscription:
             events (list[str]): Sorted event-kind strings the subscription matches (exact-match
                 dispatch, e.g. `"vm.stopped"`). The kinds never sent to a webhook (`keys.*` and
                 `warpgate.statement_pin` and `warpgate.session_statement`) are rejected at creation.
+                Every event it gets now: those of its `event_groups` are written out.
             id (UUID): UUID v7, internal row identity.
             owner_username (str):
             scope (WebhookScope): Wire shape of [`Subscription`]`.scope`, as hand-built by
@@ -44,6 +45,8 @@ class WebhookSubscription:
             description (None | str | Unset):
             disabled_at (datetime.datetime | None | Unset):
             disabled_reason (None | str | Unset):
+            event_groups (list[str] | Unset): The groups of events it holds, by name. An event added to one of them by
+                a later version of Cove is sent as well.
             last_failure_at (datetime.datetime | None | Unset):
             last_success_at (datetime.datetime | None | Unset):
             secret (None | str | Unset): The `whsec_<64 hex>` HMAC signing secret. `null` on every response
@@ -68,6 +71,7 @@ class WebhookSubscription:
     description: None | str | Unset = UNSET
     disabled_at: datetime.datetime | None | Unset = UNSET
     disabled_reason: None | str | Unset = UNSET
+    event_groups: list[str] | Unset = UNSET
     last_failure_at: datetime.datetime | None | Unset = UNSET
     last_success_at: datetime.datetime | None | Unset = UNSET
     secret: None | str | Unset = UNSET
@@ -116,6 +120,10 @@ class WebhookSubscription:
             disabled_reason = UNSET
         else:
             disabled_reason = self.disabled_reason
+
+        event_groups: list[str] | Unset = UNSET
+        if not isinstance(self.event_groups, Unset):
+            event_groups = self.event_groups
 
         last_failure_at: None | str | Unset
         if isinstance(self.last_failure_at, Unset):
@@ -168,6 +176,8 @@ class WebhookSubscription:
             field_dict["disabled_at"] = disabled_at
         if disabled_reason is not UNSET:
             field_dict["disabled_reason"] = disabled_reason
+        if event_groups is not UNSET:
+            field_dict["event_groups"] = event_groups
         if last_failure_at is not UNSET:
             field_dict["last_failure_at"] = last_failure_at
         if last_success_at is not UNSET:
@@ -243,6 +253,8 @@ class WebhookSubscription:
 
         disabled_reason = _parse_disabled_reason(d.pop("disabled_reason", UNSET))
 
+        event_groups = cast(list[str], d.pop("event_groups", UNSET))
+
         def _parse_last_failure_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -315,6 +327,7 @@ class WebhookSubscription:
             description=description,
             disabled_at=disabled_at,
             disabled_reason=disabled_reason,
+            event_groups=event_groups,
             last_failure_at=last_failure_at,
             last_success_at=last_success_at,
             secret=secret,

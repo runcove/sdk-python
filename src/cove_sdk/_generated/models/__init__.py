@@ -350,6 +350,9 @@ from .wake_request import WakeRequest
 from .webhook_create_input import WebhookCreateInput
 from .webhook_delivery import WebhookDelivery
 from .webhook_delivery_page import WebhookDeliveryPage
+from .webhook_event_group import WebhookEventGroup
+from .webhook_event_kind import WebhookEventKind
+from .webhook_event_kinds import WebhookEventKinds
 from .webhook_scope import WebhookScope
 from .webhook_subscription import WebhookSubscription
 from .webhook_update_input import WebhookUpdateInput
@@ -707,6 +710,9 @@ __all__ = (
     "WebhookCreateInput",
     "WebhookDelivery",
     "WebhookDeliveryPage",
+    "WebhookEventGroup",
+    "WebhookEventKind",
+    "WebhookEventKinds",
     "WebhookScope",
     "WebhookSubscription",
     "WebhookUpdateInput",

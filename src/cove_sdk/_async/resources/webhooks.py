@@ -19,6 +19,7 @@ from ..._generated.api.webhooks import (
     get_webhook,
     get_webhook_delivery,
     list_webhook_deliveries,
+    list_webhook_event_kinds,
     list_webhooks,
     replay_webhook_delivery,
     rotate_webhook_secret,
@@ -32,6 +33,7 @@ from ..._generated.models import (
     WebhookCreateInput,
     WebhookDelivery,
     WebhookDeliveryPage,
+    WebhookEventKinds,
     WebhookSubscription,
     WebhookUpdateInput,
 )
@@ -70,7 +72,9 @@ class Webhooks:
         timeout: CallTimeout = CLIENT_DEFAULT,
         **fields: Any,
     ) -> WebhookSubscription:
-        """Subscribe ``url`` to ``events`` in ``scope`` (``WebhookCreateInput``'s fields). Scope ``admin``.
+        """Subscribe ``url`` to ``events`` and whole ``event_groups`` in ``scope``. Scope ``admin``.
+
+        The fields are ``WebhookCreateInput``'s; :meth:`event_kinds` lists events and groups.
 
         The response's ``secret`` is the signing secret, shown this once: capture it then. The
         returned model's repr prints that secret, so do not log the return value.
@@ -78,6 +82,14 @@ class Webhooks:
         req = build_body(WebhookCreateInput, body, fields)
         sub = await self._t.call(create_webhook, body=req, timeout=timeout)
         return cast(WebhookSubscription, sub)
+
+    @operation("listWebhookEventKinds")
+    async def event_kinds(
+        self, *, timeout: CallTimeout = CLIENT_DEFAULT
+    ) -> WebhookEventKinds:
+        """The groups a webhook can hold, each with its events in words. Scope ``admin``."""
+        kinds = await self._t.call(list_webhook_event_kinds, timeout=timeout)
+        return cast(WebhookEventKinds, kinds)
 
     @operation("getWebhook")
     async def get(
@@ -96,7 +108,10 @@ class Webhooks:
         timeout: CallTimeout = CLIENT_DEFAULT,
         **fields: Any,
     ) -> WebhookSubscription:
-        """Change a subscription (``WebhookUpdateInput``'s fields; only those given). Scope ``admin``."""
+        """Change a subscription (``WebhookUpdateInput``'s fields; only those given). Scope ``admin``.
+
+        ``events`` without ``event_groups`` means exactly these events: the groups it held end.
+        """
         req = build_body(WebhookUpdateInput, body, fields)
         sub = await self._t.call(
             update_webhook, path={"id": str(id)}, body=req, timeout=timeout

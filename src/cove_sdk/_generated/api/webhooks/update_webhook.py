@@ -130,9 +130,10 @@ def sync_detailed(
 ) -> Response[ApiError | SudoRequiredBody | CliTooOldBody | WebhookSubscription]:
     """Update a webhook subscription (partial)
 
-     Omitted fields are left unchanged. For `tag_filter`, `allowed_subnets` and `description`, an
-    explicit JSON `null` is indistinguishable from omission — there is no wire-level way to clear these
-    fields.
+     Omitted fields are left unchanged, with one exception: `events` without `event_groups` means exactly
+    these events, and the groups the webhook held end. For `tag_filter`, `allowed_subnets` and
+    `description`, an explicit JSON `null` is indistinguishable from omission — there is no wire-level
+    way to clear these fields.
 
     Args:
         id (UUID):
@@ -178,9 +179,10 @@ def sync(
 ) -> ApiError | SudoRequiredBody | CliTooOldBody | WebhookSubscription | None:
     """Update a webhook subscription (partial)
 
-     Omitted fields are left unchanged. For `tag_filter`, `allowed_subnets` and `description`, an
-    explicit JSON `null` is indistinguishable from omission — there is no wire-level way to clear these
-    fields.
+     Omitted fields are left unchanged, with one exception: `events` without `event_groups` means exactly
+    these events, and the groups the webhook held end. For `tag_filter`, `allowed_subnets` and
+    `description`, an explicit JSON `null` is indistinguishable from omission — there is no wire-level
+    way to clear these fields.
 
     Args:
         id (UUID):
@@ -221,9 +223,10 @@ async def asyncio_detailed(
 ) -> Response[ApiError | SudoRequiredBody | CliTooOldBody | WebhookSubscription]:
     """Update a webhook subscription (partial)
 
-     Omitted fields are left unchanged. For `tag_filter`, `allowed_subnets` and `description`, an
-    explicit JSON `null` is indistinguishable from omission — there is no wire-level way to clear these
-    fields.
+     Omitted fields are left unchanged, with one exception: `events` without `event_groups` means exactly
+    these events, and the groups the webhook held end. For `tag_filter`, `allowed_subnets` and
+    `description`, an explicit JSON `null` is indistinguishable from omission — there is no wire-level
+    way to clear these fields.
 
     Args:
         id (UUID):
@@ -267,9 +270,10 @@ async def asyncio(
 ) -> ApiError | SudoRequiredBody | CliTooOldBody | WebhookSubscription | None:
     """Update a webhook subscription (partial)
 
-     Omitted fields are left unchanged. For `tag_filter`, `allowed_subnets` and `description`, an
-    explicit JSON `null` is indistinguishable from omission — there is no wire-level way to clear these
-    fields.
+     Omitted fields are left unchanged, with one exception: `events` without `event_groups` means exactly
+    these events, and the groups the webhook held end. For `tag_filter`, `allowed_subnets` and
+    `description`, an explicit JSON `null` is indistinguishable from omission — there is no wire-level
+    way to clear these fields.
 
     Args:
         id (UUID):

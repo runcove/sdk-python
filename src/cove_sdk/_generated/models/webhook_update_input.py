@@ -34,13 +34,17 @@ class WebhookUpdateInput:
         Attributes:
             allowed_subnets (None | str | Unset): CSV of CIDR overrides for SSRF guard.
             description (None | str | Unset):
-            events (list[str] | None | Unset):
+            event_groups (list[str] | None | Unset): The groups it holds from now on. Without `events` beside it, the events
+                chosen one by one stay.
+            events (list[str] | None | Unset): Without `event_groups` beside it: exactly these events, and the groups
+                the webhook held end.
             tag_filter (None | TagFilter | Unset):
             url (None | str | Unset):
     """
 
     allowed_subnets: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
+    event_groups: list[str] | None | Unset = UNSET
     events: list[str] | None | Unset = UNSET
     tag_filter: None | TagFilter | Unset = UNSET
     url: None | str | Unset = UNSET
@@ -60,6 +64,15 @@ class WebhookUpdateInput:
             description = UNSET
         else:
             description = self.description
+
+        event_groups: list[str] | None | Unset
+        if isinstance(self.event_groups, Unset):
+            event_groups = UNSET
+        elif isinstance(self.event_groups, list):
+            event_groups = self.event_groups
+
+        else:
+            event_groups = self.event_groups
 
         events: list[str] | None | Unset
         if isinstance(self.events, Unset):
@@ -91,6 +104,8 @@ class WebhookUpdateInput:
             field_dict["allowed_subnets"] = allowed_subnets
         if description is not UNSET:
             field_dict["description"] = description
+        if event_groups is not UNSET:
+            field_dict["event_groups"] = event_groups
         if events is not UNSET:
             field_dict["events"] = events
         if tag_filter is not UNSET:
@@ -123,6 +138,23 @@ class WebhookUpdateInput:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_event_groups(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                event_groups_type_0 = cast(list[str], data)
+
+                return event_groups_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        event_groups = _parse_event_groups(d.pop("event_groups", UNSET))
 
         def _parse_events(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -170,6 +202,7 @@ class WebhookUpdateInput:
         webhook_update_input = cls(
             allowed_subnets=allowed_subnets,
             description=description,
+            event_groups=event_groups,
             events=events,
             tag_filter=tag_filter,
             url=url,

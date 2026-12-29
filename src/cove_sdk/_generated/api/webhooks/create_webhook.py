@@ -128,9 +128,10 @@ def sync_detailed(
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
     kind (e.g. `vm.stopped`); the kinds never sent to a webhook (`keys.*`, `warpgate.statement_pin` and
-    `warpgate.session_statement`) are rejected with 422. A server-wide subscription (`scope=server`)
-    receives every user's events, so it is admin-only; anyone else subscribes per VM (`scope=vm`) to a
-    VM they own.
+    `warpgate.session_statement`) are rejected with 422. `event_groups` names whole groups of events,
+    such as `lifecycle`; `GET /api/webhooks/event-kinds` lists them. At least one of the two must name
+    something. A server-wide subscription (`scope=server`) receives every user's events, so it is admin-
+    only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
     Args:
         body (WebhookCreateInput): Input for creating a new webhook subscription (`POST
@@ -166,9 +167,10 @@ def sync(
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
     kind (e.g. `vm.stopped`); the kinds never sent to a webhook (`keys.*`, `warpgate.statement_pin` and
-    `warpgate.session_statement`) are rejected with 422. A server-wide subscription (`scope=server`)
-    receives every user's events, so it is admin-only; anyone else subscribes per VM (`scope=vm`) to a
-    VM they own.
+    `warpgate.session_statement`) are rejected with 422. `event_groups` names whole groups of events,
+    such as `lifecycle`; `GET /api/webhooks/event-kinds` lists them. At least one of the two must name
+    something. A server-wide subscription (`scope=server`) receives every user's events, so it is admin-
+    only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
     Args:
         body (WebhookCreateInput): Input for creating a new webhook subscription (`POST
@@ -199,9 +201,10 @@ async def asyncio_detailed(
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
     kind (e.g. `vm.stopped`); the kinds never sent to a webhook (`keys.*`, `warpgate.statement_pin` and
-    `warpgate.session_statement`) are rejected with 422. A server-wide subscription (`scope=server`)
-    receives every user's events, so it is admin-only; anyone else subscribes per VM (`scope=vm`) to a
-    VM they own.
+    `warpgate.session_statement`) are rejected with 422. `event_groups` names whole groups of events,
+    such as `lifecycle`; `GET /api/webhooks/event-kinds` lists them. At least one of the two must name
+    something. A server-wide subscription (`scope=server`) receives every user's events, so it is admin-
+    only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
     Args:
         body (WebhookCreateInput): Input for creating a new webhook subscription (`POST
@@ -235,9 +238,10 @@ async def asyncio(
     is no way to retrieve it again afterwards; losing it means rotating (`POST
     /api/webhooks/{id}/rotate`) to mint a new one. `events` entries must exact-match a dispatched event
     kind (e.g. `vm.stopped`); the kinds never sent to a webhook (`keys.*`, `warpgate.statement_pin` and
-    `warpgate.session_statement`) are rejected with 422. A server-wide subscription (`scope=server`)
-    receives every user's events, so it is admin-only; anyone else subscribes per VM (`scope=vm`) to a
-    VM they own.
+    `warpgate.session_statement`) are rejected with 422. `event_groups` names whole groups of events,
+    such as `lifecycle`; `GET /api/webhooks/event-kinds` lists them. At least one of the two must name
+    something. A server-wide subscription (`scope=server`) receives every user's events, so it is admin-
+    only; anyone else subscribes per VM (`scope=vm`) to a VM they own.
 
     Args:
         body (WebhookCreateInput): Input for creating a new webhook subscription (`POST

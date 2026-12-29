@@ -22,30 +22,33 @@ class WebhookCreateInput:
     """Input for creating a new webhook subscription (`POST /api/webhooks`).
 
     Attributes:
-        events (list[str]): Event kind strings to subscribe to. `"server"` scope is scanned for
-            exact-match strings (e.g. `"vm.stopped"`); the kinds never sent to a webhook
-            (`keys.*`, `warpgate.statement_pin` and `warpgate.session_statement`) are rejected.
         scope (str): `"server"` or `"vm"`.
         url (str):
         allowed_subnets (None | str | Unset): CSV of CIDR overrides for SSRF guard.
         description (None | str | Unset):
+        event_groups (list[str] | Unset): Whole groups of events, by the names `GET /api/webhooks/event-kinds`
+            lists, such as `lifecycle` or `everything`. An event added to a group by
+            a later version of Cove is sent as well.
+        events (list[str] | Unset): Event kind strings to subscribe to. `"server"` scope is scanned for
+            exact-match strings (e.g. `"vm.stopped"`); the kinds never sent to a webhook
+            (`keys.*`, `warpgate.statement_pin` and `warpgate.session_statement`) are rejected.
+            May be left out when `event_groups` names a group.
         tag_filter (None | TagFilter | Unset):
         vm_id (None | Unset | UUID): Required when `scope == "vm"`; caller must own the VM.
     """
 
-    events: list[str]
     scope: str
     url: str
     allowed_subnets: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
+    event_groups: list[str] | Unset = UNSET
+    events: list[str] | Unset = UNSET
     tag_filter: None | TagFilter | Unset = UNSET
     vm_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.tag_filter import TagFilter
-
-        events = self.events
 
         scope = self.scope
 
@@ -62,6 +65,14 @@ class WebhookCreateInput:
             description = UNSET
         else:
             description = self.description
+
+        event_groups: list[str] | Unset = UNSET
+        if not isinstance(self.event_groups, Unset):
+            event_groups = self.event_groups
+
+        events: list[str] | Unset = UNSET
+        if not isinstance(self.events, Unset):
+            events = self.events
 
         tag_filter: dict[str, Any] | None | Unset
         if isinstance(self.tag_filter, Unset):
@@ -83,7 +94,6 @@ class WebhookCreateInput:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "events": events,
                 "scope": scope,
                 "url": url,
             }
@@ -92,6 +102,10 @@ class WebhookCreateInput:
             field_dict["allowed_subnets"] = allowed_subnets
         if description is not UNSET:
             field_dict["description"] = description
+        if event_groups is not UNSET:
+            field_dict["event_groups"] = event_groups
+        if events is not UNSET:
+            field_dict["events"] = events
         if tag_filter is not UNSET:
             field_dict["tag_filter"] = tag_filter
         if vm_id is not UNSET:
@@ -104,8 +118,6 @@ class WebhookCreateInput:
         from ..models.tag_filter import TagFilter
 
         d = dict(src_dict)
-        events = cast(list[str], d.pop("events"))
-
         scope = d.pop("scope")
 
         url = d.pop("url")
@@ -127,6 +139,10 @@ class WebhookCreateInput:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
+
+        event_groups = cast(list[str], d.pop("event_groups", UNSET))
+
+        events = cast(list[str], d.pop("events", UNSET))
 
         def _parse_tag_filter(data: object) -> None | TagFilter | Unset:
             if data is None:
@@ -163,11 +179,12 @@ class WebhookCreateInput:
         vm_id = _parse_vm_id(d.pop("vm_id", UNSET))
 
         webhook_create_input = cls(
-            events=events,
             scope=scope,
             url=url,
             allowed_subnets=allowed_subnets,
             description=description,
+            event_groups=event_groups,
+            events=events,
             tag_filter=tag_filter,
             vm_id=vm_id,
         )
