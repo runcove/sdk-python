@@ -232,10 +232,11 @@ def sync_detailed(
     """Query the audit log
 
      Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
-    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
-    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
-    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
-    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    sees every entry for it since they became its owner, a person it is shared with or a team member
+    sees every person's lifecycle, session, rename and detail entries plus their own, and so does the
+    owner for the time before; once the VM is deleted its last owner still sees what they saw as its
+    owner. Admins see everything. A `user` filter naming someone else yields an empty page rather than
+    an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
     repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
     goes when it shows you a value named there, and one without such a value stays. When another page is
@@ -332,10 +333,11 @@ def sync(
     """Query the audit log
 
      Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
-    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
-    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
-    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
-    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    sees every entry for it since they became its owner, a person it is shared with or a team member
+    sees every person's lifecycle, session, rename and detail entries plus their own, and so does the
+    owner for the time before; once the VM is deleted its last owner still sees what they saw as its
+    owner. Admins see everything. A `user` filter naming someone else yields an empty page rather than
+    an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
     repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
     goes when it shows you a value named there, and one without such a value stays. When another page is
@@ -427,10 +429,11 @@ async def asyncio_detailed(
     """Query the audit log
 
      Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
-    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
-    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
-    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
-    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    sees every entry for it since they became its owner, a person it is shared with or a team member
+    sees every person's lifecycle, session, rename and detail entries plus their own, and so does the
+    owner for the time before; once the VM is deleted its last owner still sees what they saw as its
+    owner. Admins see everything. A `user` filter naming someone else yields an empty page rather than
+    an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
     repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
     goes when it shows you a value named there, and one without such a value stays. When another page is
@@ -525,10 +528,11 @@ async def asyncio(
     """Query the audit log
 
      Cursor-paginated. Without `vm`, non-admin callers see their own entries. With `vm`, the VM's owner
-    sees every entry for it, a person it is shared with or a team member sees every person's lifecycle,
-    session, rename and detail entries plus their own, and once the VM is deleted its last owner still
-    sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
-    rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
+    sees every entry for it since they became its owner, a person it is shared with or a team member
+    sees every person's lifecycle, session, rename and detail entries plus their own, and so does the
+    owner for the time before; once the VM is deleted its last owner still sees what they saw as its
+    owner. Admins see everything. A `user` filter naming someone else yields an empty page rather than
+    an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
     repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
     goes when it shows you a value named there, and one without such a value stays. When another page is
