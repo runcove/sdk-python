@@ -52,6 +52,11 @@ class AdminHostStateResponse:
           agent_hot_patch (bool | Unset): Whether this daemon can hot-patch guests with the embedded agent:
               false when the build embeds none or the daemon could not extract it
               at startup.
+          connection_table_notices (list[str] | Unset): What an administrator should know about this host's table of
+              connections,
+              in whole sentences: the last sweep of the VMs' closed ones failed, or the
+              table is too small for the VMs that are up. Empty while all is well. Not
+              `required` in the schema: a daemon that predates it omits it.
           embedded_agent_version (None | str | Unset): Version of the guest agent this build embeds, or `None` when it
               embeds none. It stays set when the daemon could not extract the agent
               at startup (`agent_hot_patch` then says so). The admin Guest Agents
@@ -85,6 +90,7 @@ class AdminHostStateResponse:
     snapshot_images: list[SnapshotImageUsage]
     ttl_pending_count: int
     agent_hot_patch: bool | Unset = UNSET
+    connection_table_notices: list[str] | Unset = UNSET
     embedded_agent_version: None | str | Unset = UNSET
     fleet_vm_ranges: list[FleetVmRangeEntry] | Unset = UNSET
     key_presentations_ignored_total: int | Unset = UNSET
@@ -118,6 +124,10 @@ class AdminHostStateResponse:
         ttl_pending_count = self.ttl_pending_count
 
         agent_hot_patch = self.agent_hot_patch
+
+        connection_table_notices: list[str] | Unset = UNSET
+        if not isinstance(self.connection_table_notices, Unset):
+            connection_table_notices = self.connection_table_notices
 
         embedded_agent_version: None | str | Unset
         if isinstance(self.embedded_agent_version, Unset):
@@ -179,6 +189,8 @@ class AdminHostStateResponse:
         )
         if agent_hot_patch is not UNSET:
             field_dict["agent_hot_patch"] = agent_hot_patch
+        if connection_table_notices is not UNSET:
+            field_dict["connection_table_notices"] = connection_table_notices
         if embedded_agent_version is not UNSET:
             field_dict["embedded_agent_version"] = embedded_agent_version
         if fleet_vm_ranges is not UNSET:
@@ -234,6 +246,10 @@ class AdminHostStateResponse:
         ttl_pending_count = d.pop("ttl_pending_count")
 
         agent_hot_patch = d.pop("agent_hot_patch", UNSET)
+
+        connection_table_notices = cast(
+            list[str], d.pop("connection_table_notices", UNSET)
+        )
 
         def _parse_embedded_agent_version(data: object) -> None | str | Unset:
             if data is None:
@@ -335,6 +351,7 @@ class AdminHostStateResponse:
             snapshot_images=snapshot_images,
             ttl_pending_count=ttl_pending_count,
             agent_hot_patch=agent_hot_patch,
+            connection_table_notices=connection_table_notices,
             embedded_agent_version=embedded_agent_version,
             fleet_vm_ranges=fleet_vm_ranges,
             key_presentations_ignored_total=key_presentations_ignored_total,

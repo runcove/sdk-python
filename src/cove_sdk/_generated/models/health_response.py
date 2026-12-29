@@ -28,6 +28,10 @@ class HealthResponse:
         vms_running (int):
         api_version (int | Unset):
         build_info (BuildInfo | None | Unset):
+        connection_limit_off (None | str | Unset): Set, saying so, while this daemon's limit of open connections per VM
+            (`[network] max_connections_per_vm`) is not in force; the daemon's log
+            says why. Its VMs run all the same, and `status` stays `ok`. Absent
+            otherwise, and from servers that predate the field.
         egress_enforcing (bool | None | Unset): `true` while this daemon's config asks for egress enforcement
             (`[network.egress] enforce`), which is in progress and for a test host
             only. Absent when it does not, and from servers that predate the field.
@@ -61,6 +65,7 @@ class HealthResponse:
     vms_running: int
     api_version: int | Unset = UNSET
     build_info: BuildInfo | None | Unset = UNSET
+    connection_limit_off: None | str | Unset = UNSET
     egress_enforcing: bool | None | Unset = UNSET
     egress_unenforced: None | str | Unset = UNSET
     instance: None | str | Unset = UNSET
@@ -96,6 +101,12 @@ class HealthResponse:
             build_info = self.build_info.to_dict()
         else:
             build_info = self.build_info
+
+        connection_limit_off: None | str | Unset
+        if isinstance(self.connection_limit_off, Unset):
+            connection_limit_off = UNSET
+        else:
+            connection_limit_off = self.connection_limit_off
 
         egress_enforcing: bool | None | Unset
         if isinstance(self.egress_enforcing, Unset):
@@ -161,6 +172,8 @@ class HealthResponse:
             field_dict["api_version"] = api_version
         if build_info is not UNSET:
             field_dict["build_info"] = build_info
+        if connection_limit_off is not UNSET:
+            field_dict["connection_limit_off"] = connection_limit_off
         if egress_enforcing is not UNSET:
             field_dict["egress_enforcing"] = egress_enforcing
         if egress_unenforced is not UNSET:
@@ -217,6 +230,17 @@ class HealthResponse:
             return cast(BuildInfo | None | Unset, data)
 
         build_info = _parse_build_info(d.pop("build_info", UNSET))
+
+        def _parse_connection_limit_off(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        connection_limit_off = _parse_connection_limit_off(
+            d.pop("connection_limit_off", UNSET)
+        )
 
         def _parse_egress_enforcing(data: object) -> bool | None | Unset:
             if data is None:
@@ -308,6 +332,7 @@ class HealthResponse:
             vms_running=vms_running,
             api_version=api_version,
             build_info=build_info,
+            connection_limit_off=connection_limit_off,
             egress_enforcing=egress_enforcing,
             egress_unenforced=egress_unenforced,
             instance=instance,

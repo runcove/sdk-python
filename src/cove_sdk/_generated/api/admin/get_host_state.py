@@ -102,6 +102,9 @@ def sync_detailed(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `connection_table_notices` — sentences about this host's table of connections that an
+    administrator should read: the last sweep of the VMs' closed ones failed, or the table is too small
+    for the VMs that are up. Empty while all is well, and on a Mac.
     - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
     link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
@@ -174,6 +177,9 @@ def sync(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `connection_table_notices` — sentences about this host's table of connections that an
+    administrator should read: the last sweep of the VMs' closed ones failed, or the table is too small
+    for the VMs that are up. Empty while all is well, and on a Mac.
     - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
     link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
@@ -242,6 +248,9 @@ async def asyncio_detailed(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `connection_table_notices` — sentences about this host's table of connections that an
+    administrator should read: the last sweep of the VMs' closed ones failed, or the table is too small
+    for the VMs that are up. Empty while all is well, and on a Mac.
     - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
     link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.
@@ -312,6 +321,9 @@ async def asyncio(
     `oauth_token`, `oauth`, `api`) and reason: `address_denied` (403, the group's address lists),
     `rate_limited_address` or `rate_limited_credential` (429, a spent budget). The numbers to tune
     `[api.limits]` by.
+    - `connection_table_notices` — sentences about this host's table of connections that an
+    administrator should read: the last sweep of the VMs' closed ones failed, or the table is too small
+    for the VMs that are up. Empty while all is well, and on a Mac.
     - `peer_guard` — on a host linked to another, the state of the nftables table that keeps VMs off the
     link: `in_force`, `not_fully_read` (nftables took it, but its listing could not be read, or not in
     full) or `not_in_force`, with the `host`, `since` when, and the reason in `detail`.

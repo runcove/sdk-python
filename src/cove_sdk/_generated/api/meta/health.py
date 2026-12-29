@@ -80,6 +80,12 @@ def sync_detailed(
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
 
+    `connection_limit_off` is set, saying so, while this daemon's limit of open connections per VM
+    (`[network] max_connections_per_vm`) is not in force, because it could not write its table; the
+    daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
+    `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
+    predate it.
+
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
     the ports that keep it off, `reason` says why) or `not_applicable`. `status` stays `ok`. It is
@@ -148,6 +154,12 @@ def sync(
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
 
+    `connection_limit_off` is set, saying so, while this daemon's limit of open connections per VM
+    (`[network] max_connections_per_vm`) is not in force, because it could not write its table; the
+    daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
+    `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
+    predate it.
+
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
     the ports that keep it off, `reason` says why) or `not_applicable`. `status` stays `ok`. It is
@@ -211,6 +223,12 @@ async def asyncio_detailed(
     its registry client, and says why. `status` stays `ok`: its VMs and golden images still work, so
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
+
+    `connection_limit_off` is set, saying so, while this daemon's limit of open connections per VM
+    (`[network] max_connections_per_vm`) is not in force, because it could not write its table; the
+    daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
+    `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
+    predate it.
 
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
@@ -277,6 +295,12 @@ async def asyncio(
     its registry client, and says why. `status` stays `ok`: its VMs and golden images still work, so
     deploy checks that care about OCI images should fail on the field. It is absent when the client is
     built, and from servers that predate it.
+
+    `connection_limit_off` is set, saying so, while this daemon's limit of open connections per VM
+    (`[network] max_connections_per_vm`) is not in force, because it could not write its table; the
+    daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
+    `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
+    predate it.
 
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names

@@ -141,11 +141,13 @@ class VmDetail:
                 does not say it holds, or the stored policy could not be read. Restart
                 the VM, then set the policy again. Present only for a running or paused
                 VM on a Mac that needs it.
-            network_policy_warnings (list[str] | Unset): What the VM's stored network policy holds that is never in force,
-                one
-                plain sentence each, for a user to read. On a Mac, under an allowlist,
-                a rule naming port 53 or 853 opens nothing: those ports are refused to
-                every address. Present only when there is something to say.
+            network_policy_warnings (list[str] | Unset): What the VM's user should know about its network, one plain
+                sentence
+                each. On a Mac, what the stored network policy holds that is never in
+                force: under an allowlist, a rule naming port 53 or 853 opens nothing,
+                because those ports are refused to every address. On Linux, that the VM
+                has as many connections open as a VM may have, or opens new ones faster
+                than it may. Present only when there is something to say.
             permissions (list[str] | Unset): What the caller may do to this VM: owner and administrator hold every
                 permission, a share or team grant holds its role's. The web UI shows
                 an action only when this lists its permission (`vm.power` for
