@@ -14,7 +14,7 @@ T = TypeVar("T", bound="AttentionMessage")
 @_attrs_define
 class AttentionMessage:
     """A signal with its text and who raised it: what the web app's card shows.
-    Read only through [`CoveService::read_attention`], never on the key
+    Read only through `CoveService::read_attention`, never on the key
     listener.
 
         Attributes:
