@@ -99,10 +99,10 @@ def sync_detailed(
      Returns every secret injected into this VM, ordered by name: its `name`, how the VM receives it
     (`exposure`: `file`, `fifo` or `env`, with `target_unit` for `env`) and how long it lasts
     (`lifetime`: `persistent`, `setup_only` with its `setup_tag` if it has one, or `ttl` with
-    `ttl_seconds`). Never the values, nor anything derived from them: values are never exposed over
-    HTTP. An optional field that does not apply is omitted. Merges nothing: this is the VM's own store
-    only, not the effective merged set it would receive at boot (the scope-merge precedence decides
-    that).
+    `ttl_seconds` and `expires_at`, when it ends). Never the values, nor anything derived from them:
+    values are never exposed over HTTP. An optional field that does not apply is omitted. Merges
+    nothing: this is the VM's own store only, not the effective merged set it would receive at boot (the
+    scope-merge precedence decides that).
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns the same **404** as an existent-but-inaccessible one
@@ -140,10 +140,10 @@ def sync(
      Returns every secret injected into this VM, ordered by name: its `name`, how the VM receives it
     (`exposure`: `file`, `fifo` or `env`, with `target_unit` for `env`) and how long it lasts
     (`lifetime`: `persistent`, `setup_only` with its `setup_tag` if it has one, or `ttl` with
-    `ttl_seconds`). Never the values, nor anything derived from them: values are never exposed over
-    HTTP. An optional field that does not apply is omitted. Merges nothing: this is the VM's own store
-    only, not the effective merged set it would receive at boot (the scope-merge precedence decides
-    that).
+    `ttl_seconds` and `expires_at`, when it ends). Never the values, nor anything derived from them:
+    values are never exposed over HTTP. An optional field that does not apply is omitted. Merges
+    nothing: this is the VM's own store only, not the effective merged set it would receive at boot (the
+    scope-merge precedence decides that).
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns the same **404** as an existent-but-inaccessible one
@@ -176,10 +176,10 @@ async def asyncio_detailed(
      Returns every secret injected into this VM, ordered by name: its `name`, how the VM receives it
     (`exposure`: `file`, `fifo` or `env`, with `target_unit` for `env`) and how long it lasts
     (`lifetime`: `persistent`, `setup_only` with its `setup_tag` if it has one, or `ttl` with
-    `ttl_seconds`). Never the values, nor anything derived from them: values are never exposed over
-    HTTP. An optional field that does not apply is omitted. Merges nothing: this is the VM's own store
-    only, not the effective merged set it would receive at boot (the scope-merge precedence decides
-    that).
+    `ttl_seconds` and `expires_at`, when it ends). Never the values, nor anything derived from them:
+    values are never exposed over HTTP. An optional field that does not apply is omitted. Merges
+    nothing: this is the VM's own store only, not the effective merged set it would receive at boot (the
+    scope-merge precedence decides that).
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns the same **404** as an existent-but-inaccessible one
@@ -215,10 +215,10 @@ async def asyncio(
      Returns every secret injected into this VM, ordered by name: its `name`, how the VM receives it
     (`exposure`: `file`, `fifo` or `env`, with `target_unit` for `env`) and how long it lasts
     (`lifetime`: `persistent`, `setup_only` with its `setup_tag` if it has one, or `ttl` with
-    `ttl_seconds`). Never the values, nor anything derived from them: values are never exposed over
-    HTTP. An optional field that does not apply is omitted. Merges nothing: this is the VM's own store
-    only, not the effective merged set it would receive at boot (the scope-merge precedence decides
-    that).
+    `ttl_seconds` and `expires_at`, when it ends). Never the values, nor anything derived from them:
+    values are never exposed over HTTP. An optional field that does not apply is omitted. Merges
+    nothing: this is the VM's own store only, not the effective merged set it would receive at boot (the
+    scope-merge precedence decides that).
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns the same **404** as an existent-but-inaccessible one

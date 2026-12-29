@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -21,6 +22,8 @@ class SecretEntryDto:
 
         Attributes:
             name (str):
+            expires_at (datetime.datetime | None | Unset): When a `ttl` secret ends: `ttl_seconds` after it was last set or
+                rotated. Omitted otherwise.
             exposure (str | Unset): How the VM receives it: `file`, `fifo` or `env` (an environment
                 variable of `target_unit`). Every current server sends it.
             lifetime (str | Unset): How long it lasts: `persistent`, `setup_only` (removed after setup,
@@ -32,6 +35,7 @@ class SecretEntryDto:
     """
 
     name: str
+    expires_at: datetime.datetime | None | Unset = UNSET
     exposure: str | Unset = UNSET
     lifetime: str | Unset = UNSET
     setup_tag: None | str | Unset = UNSET
@@ -41,6 +45,14 @@ class SecretEntryDto:
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
+
+        expires_at: None | str | Unset
+        if isinstance(self.expires_at, Unset):
+            expires_at = UNSET
+        elif isinstance(self.expires_at, datetime.datetime):
+            expires_at = self.expires_at.isoformat()
+        else:
+            expires_at = self.expires_at
 
         exposure = self.exposure
 
@@ -71,6 +83,8 @@ class SecretEntryDto:
                 "name": name,
             }
         )
+        if expires_at is not UNSET:
+            field_dict["expires_at"] = expires_at
         if exposure is not UNSET:
             field_dict["exposure"] = exposure
         if lifetime is not UNSET:
@@ -88,6 +102,23 @@ class SecretEntryDto:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
+
+        def _parse_expires_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return expires_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        expires_at = _parse_expires_at(d.pop("expires_at", UNSET))
 
         exposure = d.pop("exposure", UNSET)
 
@@ -122,6 +153,7 @@ class SecretEntryDto:
 
         secret_entry_dto = cls(
             name=name,
+            expires_at=expires_at,
             exposure=exposure,
             lifetime=lifetime,
             setup_tag=setup_tag,
