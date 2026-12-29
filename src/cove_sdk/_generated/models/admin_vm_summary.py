@@ -78,7 +78,8 @@ class AdminVmSummary:
                 has no name for its worker).
             last_activity_at (None | str | Unset):
             max_life_expires_in_secs (int | None | Unset): Seconds until the `max_lifetime_secs` cap expires; `None` if
-                disabled.
+                disabled,
+                while the VM is hibernated or failed, and when its server doesn't answer.
                 The same as in the VM's own detail.
             owner (None | str | Unset):
             ttl_policy (TtlPolicy | Unset): Per-VM TTL policy bundle. Both knobs default to "off" (`Never` / `None`);

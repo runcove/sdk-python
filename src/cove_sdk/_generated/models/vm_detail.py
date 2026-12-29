@@ -122,7 +122,10 @@ class VmDetail:
                 choose_host_users`; absent for every other caller and from older
                 daemons.
             ip_address (None | str | Unset):
-            max_life_expires_in_secs (int | None | Unset):
+            max_life_expires_in_secs (int | None | Unset): Seconds until the `max_lifetime_secs` cap expires; `None` if
+                disabled, and
+                while the VM is hibernated or failed: Cove doesn't delete it then. If the
+                cap has passed, it is deleted soon after it wakes or is recovered.
             membership_only_permissions (list[str] | Unset): The entries of `permissions` the caller holds only because they
                 are a
                 member of the team the VM belongs to: a member may stop, start, pause

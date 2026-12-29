@@ -86,7 +86,7 @@ def sync_detailed(
 
      The configured expiry policy plus the live computed countdowns: `deletes_in_secs` (delete-after-stop
     grace, `None` unless stopped) and `max_life_expires_in_secs` (maximum-lifetime cap from creation,
-    `None` if disabled).
+    `None` if disabled and while the VM is hibernated or failed).
 
     Named `getVmExpiry` rather than `getTtlState` — see `setVmExpiry`'s description for why `TTL` is
     retired from the public surface. `GET /api/vms/{name}/ttl-state` has been removed, not aliased — it
@@ -123,7 +123,7 @@ def sync(
 
      The configured expiry policy plus the live computed countdowns: `deletes_in_secs` (delete-after-stop
     grace, `None` unless stopped) and `max_life_expires_in_secs` (maximum-lifetime cap from creation,
-    `None` if disabled).
+    `None` if disabled and while the VM is hibernated or failed).
 
     Named `getVmExpiry` rather than `getTtlState` — see `setVmExpiry`'s description for why `TTL` is
     retired from the public surface. `GET /api/vms/{name}/ttl-state` has been removed, not aliased — it
@@ -155,7 +155,7 @@ async def asyncio_detailed(
 
      The configured expiry policy plus the live computed countdowns: `deletes_in_secs` (delete-after-stop
     grace, `None` unless stopped) and `max_life_expires_in_secs` (maximum-lifetime cap from creation,
-    `None` if disabled).
+    `None` if disabled and while the VM is hibernated or failed).
 
     Named `getVmExpiry` rather than `getTtlState` — see `setVmExpiry`'s description for why `TTL` is
     retired from the public surface. `GET /api/vms/{name}/ttl-state` has been removed, not aliased — it
@@ -190,7 +190,7 @@ async def asyncio(
 
      The configured expiry policy plus the live computed countdowns: `deletes_in_secs` (delete-after-stop
     grace, `None` unless stopped) and `max_life_expires_in_secs` (maximum-lifetime cap from creation,
-    `None` if disabled).
+    `None` if disabled and while the VM is hibernated or failed).
 
     Named `getVmExpiry` rather than `getTtlState` — see `setVmExpiry`'s description for why `TTL` is
     retired from the public surface. `GET /api/vms/{name}/ttl-state` has been removed, not aliased — it

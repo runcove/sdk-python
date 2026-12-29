@@ -84,7 +84,9 @@ def sync_detailed(
     free), then switched to in one step once no create of its image is under way. Existing VMs keep
     running and keep booting the kernel of the box they were made from; only VMs made afterwards use the
     new box. The answer is `local.image_update` as `GET /api/system/status` then reports it: poll that
-    for the progress (`stage`, `message`, `transfer`) and the outcome.
+    for the progress (`stage`, `message`, `transfer`) and the outcome. While no box is installed
+    (`first_download`), it starts or joins the first download, which the daemon otherwise starts by
+    itself.
 
     Not served on the external bearer-key listener: a Mac has none, so it carries no `x-required-scope`.
 
@@ -118,7 +120,9 @@ def sync(
     free), then switched to in one step once no create of its image is under way. Existing VMs keep
     running and keep booting the kernel of the box they were made from; only VMs made afterwards use the
     new box. The answer is `local.image_update` as `GET /api/system/status` then reports it: poll that
-    for the progress (`stage`, `message`, `transfer`) and the outcome.
+    for the progress (`stage`, `message`, `transfer`) and the outcome. While no box is installed
+    (`first_download`), it starts or joins the first download, which the daemon otherwise starts by
+    itself.
 
     Not served on the external bearer-key listener: a Mac has none, so it carries no `x-required-scope`.
 
@@ -148,7 +152,9 @@ async def asyncio_detailed(
     free), then switched to in one step once no create of its image is under way. Existing VMs keep
     running and keep booting the kernel of the box they were made from; only VMs made afterwards use the
     new box. The answer is `local.image_update` as `GET /api/system/status` then reports it: poll that
-    for the progress (`stage`, `message`, `transfer`) and the outcome.
+    for the progress (`stage`, `message`, `transfer`) and the outcome. While no box is installed
+    (`first_download`), it starts or joins the first download, which the daemon otherwise starts by
+    itself.
 
     Not served on the external bearer-key listener: a Mac has none, so it carries no `x-required-scope`.
 
@@ -180,7 +186,9 @@ async def asyncio(
     free), then switched to in one step once no create of its image is under way. Existing VMs keep
     running and keep booting the kernel of the box they were made from; only VMs made afterwards use the
     new box. The answer is `local.image_update` as `GET /api/system/status` then reports it: poll that
-    for the progress (`stage`, `message`, `transfer`) and the outcome.
+    for the progress (`stage`, `message`, `transfer`) and the outcome. While no box is installed
+    (`first_download`), it starts or joins the first download, which the daemon otherwise starts by
+    itself.
 
     Not served on the external bearer-key listener: a Mac has none, so it carries no `x-required-scope`.
 

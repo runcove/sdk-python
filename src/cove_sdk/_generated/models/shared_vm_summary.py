@@ -74,7 +74,16 @@ class SharedVmSummary:
                 exist nowhere after it runs and nothing has to be read in two spellings.
             degraded (bool | Unset):
             degraded_reason (None | str | Unset):
+            deletes_in_secs (int | None | Unset): Seconds until Cove deletes the VM because it is stopped, as the same
+                field of `GET /api/vms/{name}/expiry` says; `null` when it is not
+                stopped or is not deleted after a stop, when its server doesn't answer,
+                and from older daemons. May go briefly negative before the deletion.
             ip_address (None | str | Unset):
+            max_life_expires_in_secs (int | None | Unset): Seconds until the VM's maximum lifetime ends and Cove deletes it;
+                `null` when it has none, when its server doesn't answer, and from older
+                daemons. Also `null` while the VM is hibernated or failed: Cove doesn't
+                delete it then. If its lifetime has ended, it is deleted soon after it
+                wakes or is recovered.
             stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
                 (its power was cut before it had finished shutting down). Absent when
                 there is nothing to say and from older servers.
@@ -86,7 +95,9 @@ class SharedVmSummary:
     state: VmState
     degraded: bool | Unset = UNSET
     degraded_reason: None | str | Unset = UNSET
+    deletes_in_secs: int | None | Unset = UNSET
     ip_address: None | str | Unset = UNSET
+    max_life_expires_in_secs: int | None | Unset = UNSET
     stopped_because: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -107,11 +118,23 @@ class SharedVmSummary:
         else:
             degraded_reason = self.degraded_reason
 
+        deletes_in_secs: int | None | Unset
+        if isinstance(self.deletes_in_secs, Unset):
+            deletes_in_secs = UNSET
+        else:
+            deletes_in_secs = self.deletes_in_secs
+
         ip_address: None | str | Unset
         if isinstance(self.ip_address, Unset):
             ip_address = UNSET
         else:
             ip_address = self.ip_address
+
+        max_life_expires_in_secs: int | None | Unset
+        if isinstance(self.max_life_expires_in_secs, Unset):
+            max_life_expires_in_secs = UNSET
+        else:
+            max_life_expires_in_secs = self.max_life_expires_in_secs
 
         stopped_because: None | str | Unset
         if isinstance(self.stopped_because, Unset):
@@ -133,8 +156,12 @@ class SharedVmSummary:
             field_dict["degraded"] = degraded
         if degraded_reason is not UNSET:
             field_dict["degraded_reason"] = degraded_reason
+        if deletes_in_secs is not UNSET:
+            field_dict["deletes_in_secs"] = deletes_in_secs
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
+        if max_life_expires_in_secs is not UNSET:
+            field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
         if stopped_because is not UNSET:
             field_dict["stopped_because"] = stopped_because
 
@@ -162,6 +189,15 @@ class SharedVmSummary:
 
         degraded_reason = _parse_degraded_reason(d.pop("degraded_reason", UNSET))
 
+        def _parse_deletes_in_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        deletes_in_secs = _parse_deletes_in_secs(d.pop("deletes_in_secs", UNSET))
+
         def _parse_ip_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -170,6 +206,17 @@ class SharedVmSummary:
             return cast(None | str | Unset, data)
 
         ip_address = _parse_ip_address(d.pop("ip_address", UNSET))
+
+        def _parse_max_life_expires_in_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_life_expires_in_secs = _parse_max_life_expires_in_secs(
+            d.pop("max_life_expires_in_secs", UNSET)
+        )
 
         def _parse_stopped_because(data: object) -> None | str | Unset:
             if data is None:
@@ -187,7 +234,9 @@ class SharedVmSummary:
             state=state,
             degraded=degraded,
             degraded_reason=degraded_reason,
+            deletes_in_secs=deletes_in_secs,
             ip_address=ip_address,
+            max_life_expires_in_secs=max_life_expires_in_secs,
             stopped_because=stopped_because,
         )
 

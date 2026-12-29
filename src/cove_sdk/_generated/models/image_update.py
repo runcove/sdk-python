@@ -33,6 +33,10 @@ class ImageUpdate:
                 none).
             error (None | str | Unset): Why the last update failed, until another starts. The installed box
                 is unchanged by a failure.
+            first_download (bool | Unset): No box is installed yet: `state` (`updating` or `failed`) and the
+                fields with it are the first download's, which the daemon starts by
+                itself. Sent only when true; an older daemon sends no `image_update`
+                at all until a box is installed.
             installed_version (None | str | Unset): The installed box's version (from its file name); absent for a box
                 unpacked before cove recorded it.
             message (None | str | Unset):
@@ -47,6 +51,7 @@ class ImageUpdate:
     state: ImageUpdateState
     available_version: None | str | Unset = UNSET
     error: None | str | Unset = UNSET
+    first_download: bool | Unset = UNSET
     installed_version: None | str | Unset = UNSET
     message: None | str | Unset = UNSET
     stage: None | str | Unset = UNSET
@@ -71,6 +76,8 @@ class ImageUpdate:
             error = UNSET
         else:
             error = self.error
+
+        first_download = self.first_download
 
         installed_version: None | str | Unset
         if isinstance(self.installed_version, Unset):
@@ -110,6 +117,8 @@ class ImageUpdate:
             field_dict["available_version"] = available_version
         if error is not UNSET:
             field_dict["error"] = error
+        if first_download is not UNSET:
+            field_dict["first_download"] = first_download
         if installed_version is not UNSET:
             field_dict["installed_version"] = installed_version
         if message is not UNSET:
@@ -147,6 +156,8 @@ class ImageUpdate:
             return cast(None | str | Unset, data)
 
         error = _parse_error(d.pop("error", UNSET))
+
+        first_download = d.pop("first_download", UNSET)
 
         def _parse_installed_version(data: object) -> None | str | Unset:
             if data is None:
@@ -197,6 +208,7 @@ class ImageUpdate:
             state=state,
             available_version=available_version,
             error=error,
+            first_download=first_download,
             installed_version=installed_version,
             message=message,
             stage=stage,

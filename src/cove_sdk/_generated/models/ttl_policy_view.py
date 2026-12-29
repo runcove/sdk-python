@@ -26,7 +26,9 @@ class TtlPolicyView:
         deletes_in_secs (int | None | Unset): Seconds until the delete-after-stop grace expires; `None` if not
             stopped or the knob is `Never`. May go briefly negative under clock skew.
         max_life_expires_in_secs (int | None | Unset): Seconds until the `max_lifetime_secs` cap expires; `None` if
-            disabled.
+            disabled, and
+            while the VM is hibernated or failed: Cove doesn't delete it then. If the
+            cap has passed, it is deleted soon after it wakes or is recovered.
     """
 
     policy: TtlPolicy

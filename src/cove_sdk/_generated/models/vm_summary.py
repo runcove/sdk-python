@@ -68,9 +68,18 @@ class VmSummary:
             always absent for now.
         degraded (bool | Unset):
         degraded_reason (None | str | Unset):
+        deletes_in_secs (int | None | Unset): Seconds until Cove deletes the VM because it is stopped, as the same
+            field of `GET /api/vms/{name}/expiry` says; `null` when it is not
+            stopped or is not deleted after a stop, when its server doesn't answer,
+            and from older daemons. May go briefly negative before the deletion.
         expires_at (None | str | Unset): RFC 3339 time the VM expires. Reserved as `origin` is; always absent
             for now.
         ip_address (None | str | Unset):
+        max_life_expires_in_secs (int | None | Unset): Seconds until the VM's maximum lifetime ends and Cove deletes it;
+            `null` when it has none, when its server doesn't answer, and from older
+            daemons. Also `null` while the VM is hibernated or failed: Cove doesn't
+            delete it then. If its lifetime has ended, it is deleted soon after it
+            wakes or is recovered.
         network_policy_needs_restart (bool | Unset): The VM's stored network policy needs a restart to take effect, as
             the same field in the VM's detail says. Sent only when
             true; absent from a Linux daemon and from older daemons, which read
@@ -105,8 +114,10 @@ class VmSummary:
     created_by: None | str | Unset = UNSET
     degraded: bool | Unset = UNSET
     degraded_reason: None | str | Unset = UNSET
+    deletes_in_secs: int | None | Unset = UNSET
     expires_at: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
+    max_life_expires_in_secs: int | None | Unset = UNSET
     network_policy_needs_restart: bool | Unset = UNSET
     origin: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
@@ -151,6 +162,12 @@ class VmSummary:
         else:
             degraded_reason = self.degraded_reason
 
+        deletes_in_secs: int | None | Unset
+        if isinstance(self.deletes_in_secs, Unset):
+            deletes_in_secs = UNSET
+        else:
+            deletes_in_secs = self.deletes_in_secs
+
         expires_at: None | str | Unset
         if isinstance(self.expires_at, Unset):
             expires_at = UNSET
@@ -162,6 +179,12 @@ class VmSummary:
             ip_address = UNSET
         else:
             ip_address = self.ip_address
+
+        max_life_expires_in_secs: int | None | Unset
+        if isinstance(self.max_life_expires_in_secs, Unset):
+            max_life_expires_in_secs = UNSET
+        else:
+            max_life_expires_in_secs = self.max_life_expires_in_secs
 
         network_policy_needs_restart = self.network_policy_needs_restart
 
@@ -228,10 +251,14 @@ class VmSummary:
             field_dict["degraded"] = degraded
         if degraded_reason is not UNSET:
             field_dict["degraded_reason"] = degraded_reason
+        if deletes_in_secs is not UNSET:
+            field_dict["deletes_in_secs"] = deletes_in_secs
         if expires_at is not UNSET:
             field_dict["expires_at"] = expires_at
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
+        if max_life_expires_in_secs is not UNSET:
+            field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
         if network_policy_needs_restart is not UNSET:
             field_dict["network_policy_needs_restart"] = network_policy_needs_restart
         if origin is not UNSET:
@@ -302,6 +329,15 @@ class VmSummary:
 
         degraded_reason = _parse_degraded_reason(d.pop("degraded_reason", UNSET))
 
+        def _parse_deletes_in_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        deletes_in_secs = _parse_deletes_in_secs(d.pop("deletes_in_secs", UNSET))
+
         def _parse_expires_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -319,6 +355,17 @@ class VmSummary:
             return cast(None | str | Unset, data)
 
         ip_address = _parse_ip_address(d.pop("ip_address", UNSET))
+
+        def _parse_max_life_expires_in_secs(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_life_expires_in_secs = _parse_max_life_expires_in_secs(
+            d.pop("max_life_expires_in_secs", UNSET)
+        )
 
         network_policy_needs_restart = d.pop("network_policy_needs_restart", UNSET)
 
@@ -402,8 +449,10 @@ class VmSummary:
             created_by=created_by,
             degraded=degraded,
             degraded_reason=degraded_reason,
+            deletes_in_secs=deletes_in_secs,
             expires_at=expires_at,
             ip_address=ip_address,
+            max_life_expires_in_secs=max_life_expires_in_secs,
             network_policy_needs_restart=network_policy_needs_restart,
             origin=origin,
             owner=owner,
