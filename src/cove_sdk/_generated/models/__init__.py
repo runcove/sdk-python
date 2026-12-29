@@ -63,8 +63,10 @@ from .connected_app_access import ConnectedAppAccess
 from .connected_app_summary import ConnectedAppSummary
 from .connection_info import ConnectionInfo
 from .cpu_capacity import CpuCapacity
+from .create_choice import CreateChoice
 from .create_invite_request import CreateInviteRequest
 from .create_key_request import CreateKeyRequest
+from .create_options import CreateOptions
 from .create_team_request import CreateTeamRequest
 from .create_vm_request import CreateVmRequest
 from .create_vm_request_initial_tags import CreateVmRequestInitialTags
@@ -224,6 +226,7 @@ from .purge_user_request import PurgeUserRequest
 from .purged_rows import PurgedRows
 from .put_primary_port_body import PutPrimaryPortBody
 from .put_team_member_request import PutTeamMemberRequest
+from .quota_choice import QuotaChoice
 from .quota_history import QuotaHistory
 from .quota_history_day import QuotaHistoryDay
 from .quota_history_scope import QuotaHistoryScope
@@ -417,8 +420,10 @@ __all__ = (
     "ConnectedAppSummary",
     "ConnectionInfo",
     "CpuCapacity",
+    "CreateChoice",
     "CreateInviteRequest",
     "CreateKeyRequest",
+    "CreateOptions",
     "CreateTeamRequest",
     "CreateVmRequest",
     "CreateVmRequestInitialTags",
@@ -578,6 +583,7 @@ __all__ = (
     "PurgedRows",
     "PutPrimaryPortBody",
     "PutTeamMemberRequest",
+    "QuotaChoice",
     "QuotaHistory",
     "QuotaHistoryDay",
     "QuotaHistoryScope",

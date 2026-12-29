@@ -7,6 +7,7 @@ from cove_sdk._async._transport import AsyncCoveTransport
 from cove_sdk._async.resources.meta import Meta
 from cove_sdk._async.resources.vms import Vms
 from cove_sdk._generated.models import (
+    CreateOptions,
     GrantShareOutcome,
     OwnerAcceptDto,
     OwnerOfferDetailDto,
@@ -204,6 +205,25 @@ async def test_component_vms_owner_offer_refuses_a_bad_name_before_sending() -> 
         with pytest.raises(CoveError, match="path segment"):
             await call()
     assert api.seen == []
+
+
+async def test_component_meta_create_options_ask_for_the_size_given() -> None:
+    card = {"team": "", "title": "Your own quota", "left": "VMs 2 left", "full": False, "flag": ""}
+    body = {
+        "quotas": [{**card, "refused": "No room."}],
+        "waits": "Choose a quota first.",
+        "expiry": [],
+        "auto_pause": [],
+        "registry_images": True,
+        "nested_virt": False,
+    }
+    api = Api().on("GET", "/api/me/create-options", (200, body))
+    meta = Meta(_t(api))
+    options = await meta.create_options(image="debian", memory_mb=2048)
+    assert isinstance(options, CreateOptions) and options.quotas[0].refused == "No room."
+    assert dict(api.seen[0].url.params) == {"image": "debian", "memory_mb": "2048"}
+    await meta.create_options()
+    assert dict(api.seen[1].url.params) == {}
 
 
 async def test_component_meta_quota_history_sends_the_quota_and_window() -> None:

@@ -10,6 +10,7 @@ from typing import Any, cast
 from ..._args import opt
 from ..._generated.api.meta import (
     get_cli_status,
+    get_create_options,
     get_me,
     get_openapi_document,
     get_quota_history,
@@ -24,6 +25,7 @@ from ..._generated.api.meta import (
 from ..._generated.models import (
     BuildInfo,
     CliStatusResponse,
+    CreateOptions,
     GetOpenapiDocumentResponse200,
     HealthResponse,
     ProfileSummary,
@@ -73,6 +75,33 @@ class Meta:
         """
         result = self._t.call(get_me, timeout=timeout)
         return cast(ProfileSummary, result)
+
+    @operation("getCreateOptions")
+    def create_options(
+        self,
+        *,
+        image: str | None = None,
+        cpus: int | None = None,
+        memory_mb: int | None = None,
+        timeout: CallTimeout = CLIENT_DEFAULT,
+    ) -> CreateOptions:
+        """What the caller, a person, may choose for a new VM of this size.
+
+        ``quotas`` are the ones they can charge, their own first, each with what is left and, where
+        the create would be refused, why (``refused``). It only reads, and the create decides again.
+        What is left out counts as at the create. No scope beyond a valid credential; a team's
+        admins are named only to a key with ``teams:read``. A team key and a service key have
+        nothing to choose and get ``validation_failed``; an agent's sign-in and a CI sign-in get
+        ``resource_not_found``. Served from API version 18; an older server answers 404.
+        """
+        result = self._t.call(
+            get_create_options,
+            image=opt(image),
+            cpus=opt(cpus),
+            memory_mb=opt(memory_mb),
+            timeout=timeout,
+        )
+        return cast(CreateOptions, result)
 
     @operation("getQuotaHistory")
     def quota_history(
