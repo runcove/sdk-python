@@ -21,6 +21,13 @@ def _get_kwargs(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     team: str | Unset = UNSET,
     since: str | Unset = UNSET,
@@ -72,6 +79,48 @@ def _get_kwargs(
         json_source_ip = source_ip
 
     params["source_ip"] = json_source_ip
+
+    json_not_vm: list[str] | Unset = UNSET
+    if not isinstance(not_vm, Unset):
+        json_not_vm = not_vm
+
+    params["not_vm"] = json_not_vm
+
+    json_not_user: list[str] | Unset = UNSET
+    if not isinstance(not_user, Unset):
+        json_not_user = not_user
+
+    params["not_user"] = json_not_user
+
+    json_not_kind: list[str] | Unset = UNSET
+    if not isinstance(not_kind, Unset):
+        json_not_kind = not_kind
+
+    params["not_kind"] = json_not_kind
+
+    json_not_kind_group: list[str] | Unset = UNSET
+    if not isinstance(not_kind_group, Unset):
+        json_not_kind_group = not_kind_group
+
+    params["not_kind_group"] = json_not_kind_group
+
+    json_not_key: list[str] | Unset = UNSET
+    if not isinstance(not_key, Unset):
+        json_not_key = not_key
+
+    params["not_key"] = json_not_key
+
+    json_not_key_id: list[str] | Unset = UNSET
+    if not isinstance(not_key_id, Unset):
+        json_not_key_id = not_key_id
+
+    params["not_key_id"] = json_not_key_id
+
+    json_not_source_ip: list[str] | Unset = UNSET
+    if not isinstance(not_source_ip, Unset):
+        json_not_source_ip = not_source_ip
+
+    params["not_source_ip"] = json_not_source_ip
 
     params["who"] = who
 
@@ -166,6 +215,13 @@ def sync_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     team: str | Unset = UNSET,
     since: str | Unset = UNSET,
@@ -181,11 +237,13 @@ def sync_detailed(
     sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
     rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
-    repeated value changes nothing. When another page is available the response also carries a `Link:
-    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
-    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on. Each entry's `words` say it for
-    people: those texts may change at any time, so programs use the other fields.
+    repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
+    goes when it shows you a value named there, and one without such a value stays. When another page is
+    available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header that
+    repeats every filter of the request, so following it keeps them. A cursor is a position (`at`,
+    `id`): used with different filters than the page it came from, it applies the filters now given from
+    that position on. Each entry's `words` say it for people: those texts may change at any time, so
+    programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -195,6 +253,13 @@ def sync_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         team (str | Unset):
         since (str | Unset):
@@ -218,6 +283,13 @@ def sync_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         team=team,
         since=since,
@@ -243,6 +315,13 @@ def sync(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     team: str | Unset = UNSET,
     since: str | Unset = UNSET,
@@ -258,11 +337,13 @@ def sync(
     sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
     rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
-    repeated value changes nothing. When another page is available the response also carries a `Link:
-    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
-    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on. Each entry's `words` say it for
-    people: those texts may change at any time, so programs use the other fields.
+    repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
+    goes when it shows you a value named there, and one without such a value stays. When another page is
+    available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header that
+    repeats every filter of the request, so following it keeps them. A cursor is a position (`at`,
+    `id`): used with different filters than the page it came from, it applies the filters now given from
+    that position on. Each entry's `words` say it for people: those texts may change at any time, so
+    programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -272,6 +353,13 @@ def sync(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         team (str | Unset):
         since (str | Unset):
@@ -296,6 +384,13 @@ def sync(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         team=team,
         since=since,
@@ -315,6 +410,13 @@ async def asyncio_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     team: str | Unset = UNSET,
     since: str | Unset = UNSET,
@@ -330,11 +432,13 @@ async def asyncio_detailed(
     sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
     rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
-    repeated value changes nothing. When another page is available the response also carries a `Link:
-    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
-    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on. Each entry's `words` say it for
-    people: those texts may change at any time, so programs use the other fields.
+    repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
+    goes when it shows you a value named there, and one without such a value stays. When another page is
+    available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header that
+    repeats every filter of the request, so following it keeps them. A cursor is a position (`at`,
+    `id`): used with different filters than the page it came from, it applies the filters now given from
+    that position on. Each entry's `words` say it for people: those texts may change at any time, so
+    programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -344,6 +448,13 @@ async def asyncio_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         team (str | Unset):
         since (str | Unset):
@@ -367,6 +478,13 @@ async def asyncio_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         team=team,
         since=since,
@@ -390,6 +508,13 @@ async def asyncio(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     team: str | Unset = UNSET,
     since: str | Unset = UNSET,
@@ -405,11 +530,13 @@ async def asyncio(
     sees every entry; admins see everything. A `user` filter naming someone else yields an empty page
     rather than an error — cross-user existence is not disclosed. Every filter but the dates repeats
     (`kind=a&kind=b`): a value matches any of its repeats, and different filters must all match; a
-    repeated value changes nothing. When another page is available the response also carries a `Link:
-    </api/audit?cursor=...>; rel="next"` header that repeats every filter of the request, so following
-    it keeps them. A cursor is a position (`at`, `id`): used with different filters than the page it
-    came from, it applies the filters now given from that position on. Each entry's `words` say it for
-    people: those texts may change at any time, so programs use the other fields.
+    repeated value changes nothing. Each has a `not_` twin (`not_vm=web`) that leaves rows out: a row
+    goes when it shows you a value named there, and one without such a value stays. When another page is
+    available the response also carries a `Link: </api/audit?cursor=...>; rel="next"` header that
+    repeats every filter of the request, so following it keeps them. A cursor is a position (`at`,
+    `id`): used with different filters than the page it came from, it applies the filters now given from
+    that position on. Each entry's `words` say it for people: those texts may change at any time, so
+    programs use the other fields.
 
     Args:
         vm (list[str] | Unset):
@@ -419,6 +546,13 @@ async def asyncio(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         team (str | Unset):
         since (str | Unset):
@@ -444,6 +578,13 @@ async def asyncio(
             key=key,
             key_id=key_id,
             source_ip=source_ip,
+            not_vm=not_vm,
+            not_user=not_user,
+            not_kind=not_kind,
+            not_kind_group=not_kind_group,
+            not_key=not_key,
+            not_key_id=not_key_id,
+            not_source_ip=not_source_ip,
             who=who,
             team=team,
             since=since,

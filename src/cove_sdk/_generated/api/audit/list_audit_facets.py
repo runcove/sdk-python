@@ -23,6 +23,13 @@ def _get_kwargs(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
@@ -75,6 +82,48 @@ def _get_kwargs(
         json_source_ip = source_ip
 
     params["source_ip"] = json_source_ip
+
+    json_not_vm: list[str] | Unset = UNSET
+    if not isinstance(not_vm, Unset):
+        json_not_vm = not_vm
+
+    params["not_vm"] = json_not_vm
+
+    json_not_user: list[str] | Unset = UNSET
+    if not isinstance(not_user, Unset):
+        json_not_user = not_user
+
+    params["not_user"] = json_not_user
+
+    json_not_kind: list[str] | Unset = UNSET
+    if not isinstance(not_kind, Unset):
+        json_not_kind = not_kind
+
+    params["not_kind"] = json_not_kind
+
+    json_not_kind_group: list[str] | Unset = UNSET
+    if not isinstance(not_kind_group, Unset):
+        json_not_kind_group = not_kind_group
+
+    params["not_kind_group"] = json_not_kind_group
+
+    json_not_key: list[str] | Unset = UNSET
+    if not isinstance(not_key, Unset):
+        json_not_key = not_key
+
+    params["not_key"] = json_not_key
+
+    json_not_key_id: list[str] | Unset = UNSET
+    if not isinstance(not_key_id, Unset):
+        json_not_key_id = not_key_id
+
+    params["not_key_id"] = json_not_key_id
+
+    json_not_source_ip: list[str] | Unset = UNSET
+    if not isinstance(not_source_ip, Unset):
+        json_not_source_ip = not_source_ip
+
+    params["not_source_ip"] = json_not_source_ip
 
     params["who"] = who
 
@@ -165,6 +214,13 @@ def sync_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
@@ -174,16 +230,16 @@ def sync_detailed(
      The choices of one column's filter menu, each with how many rows it would show: the number `GET
     /api/audit` returns with only that value ticked and every other filter of the request on. The
     column's own filter is ignored (`kind` ignores `kind` and `kind_group`, `key` ignores `key` and
-    `key_id`, `time` ignores `since` and `until`), so a menu shows every choice, not only the ticked
-    ones. The caller sees exactly the rows the list shows them, and nothing the list redacts is a value:
-    for anyone but a Cove admin the `user` column holds the caller's own name, and under
-    `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs that read shows
-    (never a purged actor or a worker host), a `key` value is counted only on rows whose key the caller
-    would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key is named only
-    if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`. At most 100
-    values, by count descending then value; `truncated` says more existed; `matching` is how many rows
-    the list shows under every filter, the column's own included. Takes the filters of `GET /api/audit`,
-    `who` included, but no cursor or limit; `team` is 400.
+    `key_id`, each with its `not_` twin, and `time` ignores `since` and `until`), so a menu shows every
+    choice, not only the ticked ones. The caller sees exactly the rows the list shows them, and nothing
+    the list redacts is a value: for anyone but a Cove admin the `user` column holds the caller's own
+    name, and under `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs
+    that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
+    key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
+    is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
+    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
+    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
+    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
 
     Args:
         column (str):
@@ -195,6 +251,13 @@ def sync_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         since (str | Unset):
         until (str | Unset):
@@ -217,6 +280,13 @@ def sync_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         since=since,
         until=until,
@@ -241,6 +311,13 @@ def sync(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
@@ -250,16 +327,16 @@ def sync(
      The choices of one column's filter menu, each with how many rows it would show: the number `GET
     /api/audit` returns with only that value ticked and every other filter of the request on. The
     column's own filter is ignored (`kind` ignores `kind` and `kind_group`, `key` ignores `key` and
-    `key_id`, `time` ignores `since` and `until`), so a menu shows every choice, not only the ticked
-    ones. The caller sees exactly the rows the list shows them, and nothing the list redacts is a value:
-    for anyone but a Cove admin the `user` column holds the caller's own name, and under
-    `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs that read shows
-    (never a purged actor or a worker host), a `key` value is counted only on rows whose key the caller
-    would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key is named only
-    if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`. At most 100
-    values, by count descending then value; `truncated` says more existed; `matching` is how many rows
-    the list shows under every filter, the column's own included. Takes the filters of `GET /api/audit`,
-    `who` included, but no cursor or limit; `team` is 400.
+    `key_id`, each with its `not_` twin, and `time` ignores `since` and `until`), so a menu shows every
+    choice, not only the ticked ones. The caller sees exactly the rows the list shows them, and nothing
+    the list redacts is a value: for anyone but a Cove admin the `user` column holds the caller's own
+    name, and under `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs
+    that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
+    key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
+    is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
+    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
+    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
+    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
 
     Args:
         column (str):
@@ -271,6 +348,13 @@ def sync(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         since (str | Unset):
         until (str | Unset):
@@ -294,6 +378,13 @@ def sync(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         since=since,
         until=until,
@@ -312,6 +403,13 @@ async def asyncio_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
@@ -321,16 +419,16 @@ async def asyncio_detailed(
      The choices of one column's filter menu, each with how many rows it would show: the number `GET
     /api/audit` returns with only that value ticked and every other filter of the request on. The
     column's own filter is ignored (`kind` ignores `kind` and `kind_group`, `key` ignores `key` and
-    `key_id`, `time` ignores `since` and `until`), so a menu shows every choice, not only the ticked
-    ones. The caller sees exactly the rows the list shows them, and nothing the list redacts is a value:
-    for anyone but a Cove admin the `user` column holds the caller's own name, and under
-    `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs that read shows
-    (never a purged actor or a worker host), a `key` value is counted only on rows whose key the caller
-    would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key is named only
-    if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`. At most 100
-    values, by count descending then value; `truncated` says more existed; `matching` is how many rows
-    the list shows under every filter, the column's own included. Takes the filters of `GET /api/audit`,
-    `who` included, but no cursor or limit; `team` is 400.
+    `key_id`, each with its `not_` twin, and `time` ignores `since` and `until`), so a menu shows every
+    choice, not only the ticked ones. The caller sees exactly the rows the list shows them, and nothing
+    the list redacts is a value: for anyone but a Cove admin the `user` column holds the caller's own
+    name, and under `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs
+    that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
+    key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
+    is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
+    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
+    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
+    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
 
     Args:
         column (str):
@@ -342,6 +440,13 @@ async def asyncio_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         since (str | Unset):
         until (str | Unset):
@@ -364,6 +469,13 @@ async def asyncio_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         who=who,
         since=since,
         until=until,
@@ -386,6 +498,13 @@ async def asyncio(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     who: str | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
@@ -395,16 +514,16 @@ async def asyncio(
      The choices of one column's filter menu, each with how many rows it would show: the number `GET
     /api/audit` returns with only that value ticked and every other filter of the request on. The
     column's own filter is ignored (`kind` ignores `kind` and `kind_group`, `key` ignores `key` and
-    `key_id`, `time` ignores `since` and `until`), so a menu shows every choice, not only the ticked
-    ones. The caller sees exactly the rows the list shows them, and nothing the list redacts is a value:
-    for anyone but a Cove admin the `user` column holds the caller's own name, and under
-    `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs that read shows
-    (never a purged actor or a worker host), a `key` value is counted only on rows whose key the caller
-    would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key is named only
-    if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`. At most 100
-    values, by count descending then value; `truncated` says more existed; `matching` is how many rows
-    the list shows under every filter, the column's own included. Takes the filters of `GET /api/audit`,
-    `who` included, but no cursor or limit; `team` is 400.
+    `key_id`, each with its `not_` twin, and `time` ignores `since` and `until`), so a menu shows every
+    choice, not only the ticked ones. The caller sees exactly the rows the list shows them, and nothing
+    the list redacts is a value: for anyone but a Cove admin the `user` column holds the caller's own
+    name, and under `who=others_on_mine` or `who=anyone` also each person whose rows on the caller's VMs
+    that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
+    key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
+    is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
+    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
+    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
+    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
 
     Args:
         column (str):
@@ -416,6 +535,13 @@ async def asyncio(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         who (str | Unset):
         since (str | Unset):
         until (str | Unset):
@@ -440,6 +566,13 @@ async def asyncio(
             key=key,
             key_id=key_id,
             source_ip=source_ip,
+            not_vm=not_vm,
+            not_user=not_user,
+            not_kind=not_kind,
+            not_kind_group=not_kind_group,
+            not_key=not_key,
+            not_key_id=not_key_id,
+            not_source_ip=not_source_ip,
             who=who,
             since=since,
             until=until,

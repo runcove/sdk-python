@@ -327,12 +327,19 @@ def test_component_audit_list_and_iter() -> None:
         {"vm": "v", "kind": "vm.created", "cursor": "c1"},
     ]
     page = audit.list(
-        user="u", key_id="k", source_ip="1.2.3.4", since="s", until="t", limit=1
+        user="u",
+        key_id="k",
+        source_ip="1.2.3.4",
+        not_vm="web",
+        since="s",
+        until="t",
+        limit=1,
     )
     assert api.query() == {
         "user": "u",
         "key_id": "k",
         "source_ip": "1.2.3.4",
+        "not_vm": "web",
         "since": "s",
         "until": "t",
         "limit": "1",

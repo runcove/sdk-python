@@ -22,6 +22,13 @@ def _get_kwargs(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -71,6 +78,48 @@ def _get_kwargs(
         json_source_ip = source_ip
 
     params["source_ip"] = json_source_ip
+
+    json_not_vm: list[str] | Unset = UNSET
+    if not isinstance(not_vm, Unset):
+        json_not_vm = not_vm
+
+    params["not_vm"] = json_not_vm
+
+    json_not_user: list[str] | Unset = UNSET
+    if not isinstance(not_user, Unset):
+        json_not_user = not_user
+
+    params["not_user"] = json_not_user
+
+    json_not_kind: list[str] | Unset = UNSET
+    if not isinstance(not_kind, Unset):
+        json_not_kind = not_kind
+
+    params["not_kind"] = json_not_kind
+
+    json_not_kind_group: list[str] | Unset = UNSET
+    if not isinstance(not_kind_group, Unset):
+        json_not_kind_group = not_kind_group
+
+    params["not_kind_group"] = json_not_kind_group
+
+    json_not_key: list[str] | Unset = UNSET
+    if not isinstance(not_key, Unset):
+        json_not_key = not_key
+
+    params["not_key"] = json_not_key
+
+    json_not_key_id: list[str] | Unset = UNSET
+    if not isinstance(not_key_id, Unset):
+        json_not_key_id = not_key_id
+
+    params["not_key_id"] = json_not_key_id
+
+    json_not_source_ip: list[str] | Unset = UNSET
+    if not isinstance(not_source_ip, Unset):
+        json_not_source_ip = not_source_ip
+
+    params["not_source_ip"] = json_not_source_ip
 
     params["since"] = since
 
@@ -164,6 +213,13 @@ def sync_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -189,6 +245,13 @@ def sync_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -211,6 +274,13 @@ def sync_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         since=since,
         until=until,
         limit=limit,
@@ -235,6 +305,13 @@ def sync(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -260,6 +337,13 @@ def sync(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -283,6 +367,13 @@ def sync(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         since=since,
         until=until,
         limit=limit,
@@ -301,6 +392,13 @@ async def asyncio_detailed(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -326,6 +424,13 @@ async def asyncio_detailed(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -348,6 +453,13 @@ async def asyncio_detailed(
         key=key,
         key_id=key_id,
         source_ip=source_ip,
+        not_vm=not_vm,
+        not_user=not_user,
+        not_kind=not_kind,
+        not_kind_group=not_kind_group,
+        not_key=not_key,
+        not_key_id=not_key_id,
+        not_source_ip=not_source_ip,
         since=since,
         until=until,
         limit=limit,
@@ -370,6 +482,13 @@ async def asyncio(
     key: list[str] | Unset = UNSET,
     key_id: list[str] | Unset = UNSET,
     source_ip: list[str] | Unset = UNSET,
+    not_vm: list[str] | Unset = UNSET,
+    not_user: list[str] | Unset = UNSET,
+    not_kind: list[str] | Unset = UNSET,
+    not_kind_group: list[str] | Unset = UNSET,
+    not_key: list[str] | Unset = UNSET,
+    not_key_id: list[str] | Unset = UNSET,
+    not_source_ip: list[str] | Unset = UNSET,
     since: str | Unset = UNSET,
     until: str | Unset = UNSET,
     limit: int | Unset = UNSET,
@@ -395,6 +514,13 @@ async def asyncio(
         key (list[str] | Unset):
         key_id (list[str] | Unset):
         source_ip (list[str] | Unset):
+        not_vm (list[str] | Unset):
+        not_user (list[str] | Unset):
+        not_kind (list[str] | Unset):
+        not_kind_group (list[str] | Unset):
+        not_key (list[str] | Unset):
+        not_key_id (list[str] | Unset):
+        not_source_ip (list[str] | Unset):
         since (str | Unset):
         until (str | Unset):
         limit (int | Unset):
@@ -419,6 +545,13 @@ async def asyncio(
             key=key,
             key_id=key_id,
             source_ip=source_ip,
+            not_vm=not_vm,
+            not_user=not_user,
+            not_kind=not_kind,
+            not_kind_group=not_kind_group,
+            not_key=not_key,
+            not_key_id=not_key_id,
+            not_source_ip=not_source_ip,
             since=since,
             until=until,
             limit=limit,
