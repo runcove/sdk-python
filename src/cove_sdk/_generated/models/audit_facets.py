@@ -20,7 +20,7 @@ T = TypeVar("T", bound="AuditFacets")
 @_attrs_define
 class AuditFacets:
     """A column's values, most rows first (then by value), at most
-    [`MAX_FACET_VALUES`].
+    [`MAX_FACET_VALUES`], and every event kind the server names.
 
         Attributes:
             column (AuditFacetColumn): A column whose values can be counted.

@@ -237,9 +237,10 @@ def sync_detailed(
     that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
     key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
     is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
-    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
-    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
-    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
+    At most 100 values, by count descending then value, but every event kind the server names, however
+    many; `truncated` says more existed; `matching` is how many rows the list shows under every filter,
+    the column's own included. Takes the filters of `GET /api/audit`, `who` included, but no cursor or
+    limit; `team` is 400.
 
     Args:
         column (str):
@@ -334,9 +335,10 @@ def sync(
     that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
     key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
     is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
-    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
-    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
-    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
+    At most 100 values, by count descending then value, but every event kind the server names, however
+    many; `truncated` says more existed; `matching` is how many rows the list shows under every filter,
+    the column's own included. Takes the filters of `GET /api/audit`, `who` included, but no cursor or
+    limit; `team` is 400.
 
     Args:
         column (str):
@@ -426,9 +428,10 @@ async def asyncio_detailed(
     that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
     key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
     is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
-    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
-    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
-    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
+    At most 100 values, by count descending then value, but every event kind the server names, however
+    many; `truncated` says more existed; `matching` is how many rows the list shows under every filter,
+    the column's own included. Takes the filters of `GET /api/audit`, `who` included, but no cursor or
+    limit; `team` is 400.
 
     Args:
         column (str):
@@ -521,9 +524,10 @@ async def asyncio(
     that read shows (never a purged actor or a worker host), a `key` value is counted only on rows whose
     key the caller would see (so under `who=others_on_mine` the `key` column is empty), and a VM or key
     is named only if the caller may read it. `column=time` has the three values `24h`, `7d` and `any`.
-    At most 100 values, by count descending then value; `truncated` says more existed; `matching` is how
-    many rows the list shows under every filter, the column's own included. Takes the filters of `GET
-    /api/audit`, `who` included, but no cursor or limit; `team` is 400.
+    At most 100 values, by count descending then value, but every event kind the server names, however
+    many; `truncated` says more existed; `matching` is how many rows the list shows under every filter,
+    the column's own included. Takes the filters of `GET /api/audit`, `who` included, but no cursor or
+    limit; `team` is 400.
 
     Args:
         column (str):
