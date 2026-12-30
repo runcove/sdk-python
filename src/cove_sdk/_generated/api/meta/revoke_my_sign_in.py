@@ -77,10 +77,11 @@ def sync_detailed(
     """Revoke one of the caller's sign-ins
 
      Revokes the sign-in and every token it holds; a cove CLI sign-in's tickets are deleted at the
-    gateway, ending its sessions. The current sign-in may be revoked too. Another person's sign-in
-    answers 404, identically to a missing one, as does an MCP connected app (`/api/me/connected-apps`
-    revokes those). Each revoke writes a `connected_app.revoked` audit row naming who revoked it. Not
-    mounted on the external bearer listener.
+    gateway, which closes what it has open with Cove. SSH sessions already open keep running. The
+    current sign-in may be revoked too. Another person's sign-in answers 404, identically to a missing
+    one, as does an MCP connected app (`/api/me/connected-apps` revokes those). Each revoke writes a
+    `connected_app.revoked` audit row naming who revoked it. Not mounted on the external bearer
+    listener.
 
     Args:
         id (str):
@@ -112,10 +113,11 @@ def sync(
     """Revoke one of the caller's sign-ins
 
      Revokes the sign-in and every token it holds; a cove CLI sign-in's tickets are deleted at the
-    gateway, ending its sessions. The current sign-in may be revoked too. Another person's sign-in
-    answers 404, identically to a missing one, as does an MCP connected app (`/api/me/connected-apps`
-    revokes those). Each revoke writes a `connected_app.revoked` audit row naming who revoked it. Not
-    mounted on the external bearer listener.
+    gateway, which closes what it has open with Cove. SSH sessions already open keep running. The
+    current sign-in may be revoked too. Another person's sign-in answers 404, identically to a missing
+    one, as does an MCP connected app (`/api/me/connected-apps` revokes those). Each revoke writes a
+    `connected_app.revoked` audit row naming who revoked it. Not mounted on the external bearer
+    listener.
 
     Args:
         id (str):
@@ -142,10 +144,11 @@ async def asyncio_detailed(
     """Revoke one of the caller's sign-ins
 
      Revokes the sign-in and every token it holds; a cove CLI sign-in's tickets are deleted at the
-    gateway, ending its sessions. The current sign-in may be revoked too. Another person's sign-in
-    answers 404, identically to a missing one, as does an MCP connected app (`/api/me/connected-apps`
-    revokes those). Each revoke writes a `connected_app.revoked` audit row naming who revoked it. Not
-    mounted on the external bearer listener.
+    gateway, which closes what it has open with Cove. SSH sessions already open keep running. The
+    current sign-in may be revoked too. Another person's sign-in answers 404, identically to a missing
+    one, as does an MCP connected app (`/api/me/connected-apps` revokes those). Each revoke writes a
+    `connected_app.revoked` audit row naming who revoked it. Not mounted on the external bearer
+    listener.
 
     Args:
         id (str):
@@ -175,10 +178,11 @@ async def asyncio(
     """Revoke one of the caller's sign-ins
 
      Revokes the sign-in and every token it holds; a cove CLI sign-in's tickets are deleted at the
-    gateway, ending its sessions. The current sign-in may be revoked too. Another person's sign-in
-    answers 404, identically to a missing one, as does an MCP connected app (`/api/me/connected-apps`
-    revokes those). Each revoke writes a `connected_app.revoked` audit row naming who revoked it. Not
-    mounted on the external bearer listener.
+    gateway, which closes what it has open with Cove. SSH sessions already open keep running. The
+    current sign-in may be revoked too. Another person's sign-in answers 404, identically to a missing
+    one, as does an MCP connected app (`/api/me/connected-apps` revokes those). Each revoke writes a
+    `connected_app.revoked` audit row naming who revoked it. Not mounted on the external bearer
+    listener.
 
     Args:
         id (str):
