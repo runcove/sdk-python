@@ -302,8 +302,9 @@ class Vms:
 
         A hibernated VM wakes from a checkpoint with memory; a stopped VM wakes from a disk-only
         one, whose disk replaces the VM's. Without ``checkpoint_id``, a stopped VM whose latest
-        checkpoint is disk-only is refused with 409 ``disk_rollback_not_named`` and nothing
-        changes: call ``start`` to boot the current disk, or pass the checkpoint's id to roll back.
+        checkpoint is disk-only, or a hibernated VM whose disk was written after it was
+        hibernated, is refused with 409 ``disk_rollback_not_named`` and nothing changes: call
+        ``start`` to boot the current disk, or pass the checkpoint's id to roll back.
 
         Waking discards the VM's current disk: every write since the checkpoint is lost, so
         checkpoint first to keep it. Naming an older checkpoint on a hibernated VM rolls back its

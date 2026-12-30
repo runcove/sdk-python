@@ -339,7 +339,9 @@ def sync_detailed(
      Powers the VM back on. Re-pins the VM's SSH host key in Warpgate as a best-effort side effect (a
     fresh-OS recovery/rebuild regenerates the guest key; a failure there never fails the start). A VM
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
-    `user_disabled` with no `detail`, and nothing changes.
+    `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
+    it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
+    other `Hibernated` VM is refused with 409; wake it.
 
     Args:
         name (str):
@@ -396,7 +398,9 @@ def sync(
      Powers the VM back on. Re-pins the VM's SSH host key in Warpgate as a best-effort side effect (a
     fresh-OS recovery/rebuild regenerates the guest key; a failure there never fails the start). A VM
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
-    `user_disabled` with no `detail`, and nothing changes.
+    `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
+    it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
+    other `Hibernated` VM is refused with 409; wake it.
 
     Args:
         name (str):
@@ -447,7 +451,9 @@ async def asyncio_detailed(
      Powers the VM back on. Re-pins the VM's SSH host key in Warpgate as a best-effort side effect (a
     fresh-OS recovery/rebuild regenerates the guest key; a failure there never fails the start). A VM
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
-    `user_disabled` with no `detail`, and nothing changes.
+    `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
+    it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
+    other `Hibernated` VM is refused with 409; wake it.
 
     Args:
         name (str):
@@ -502,7 +508,9 @@ async def asyncio(
      Powers the VM back on. Re-pins the VM's SSH host key in Warpgate as a best-effort side effect (a
     fresh-OS recovery/rebuild regenerates the guest key; a failure there never fails the start). A VM
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
-    `user_disabled` with no `detail`, and nothing changes.
+    `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
+    it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
+    other `Hibernated` VM is refused with 409; wake it.
 
     Args:
         name (str):

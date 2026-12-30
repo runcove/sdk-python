@@ -380,7 +380,9 @@ def sync_detailed(
     a `Stopped` VM whose latest checkpoint is disk-only: that wake would roll the disk back without the
     checkpoint being named, so it is refused with 409 `disk_rollback_not_named` and nothing changes.
     Start the VM (`POST /api/vms/{name}/start`) to boot from its current disk, or wake it again with
-    that `checkpoint_id` to roll back on purpose.
+    that `checkpoint_id` to roll back on purpose. A `Hibernated` VM whose disk was written after it was
+    hibernated (cove's database was restored from an older backup) is refused the same way, with the
+    same two ways forward.
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
@@ -457,7 +459,9 @@ def sync(
     a `Stopped` VM whose latest checkpoint is disk-only: that wake would roll the disk back without the
     checkpoint being named, so it is refused with 409 `disk_rollback_not_named` and nothing changes.
     Start the VM (`POST /api/vms/{name}/start`) to boot from its current disk, or wake it again with
-    that `checkpoint_id` to roll back on purpose.
+    that `checkpoint_id` to roll back on purpose. A `Hibernated` VM whose disk was written after it was
+    hibernated (cove's database was restored from an older backup) is refused the same way, with the
+    same two ways forward.
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
@@ -528,7 +532,9 @@ async def asyncio_detailed(
     a `Stopped` VM whose latest checkpoint is disk-only: that wake would roll the disk back without the
     checkpoint being named, so it is refused with 409 `disk_rollback_not_named` and nothing changes.
     Start the VM (`POST /api/vms/{name}/start`) to boot from its current disk, or wake it again with
-    that `checkpoint_id` to roll back on purpose.
+    that `checkpoint_id` to roll back on purpose. A `Hibernated` VM whose disk was written after it was
+    hibernated (cove's database was restored from an older backup) is refused the same way, with the
+    same two ways forward.
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
@@ -603,7 +609,9 @@ async def asyncio(
     a `Stopped` VM whose latest checkpoint is disk-only: that wake would roll the disk back without the
     checkpoint being named, so it is refused with 409 `disk_rollback_not_named` and nothing changes.
     Start the VM (`POST /api/vms/{name}/start`) to boot from its current disk, or wake it again with
-    that `checkpoint_id` to roll back on purpose.
+    that `checkpoint_id` to roll back on purpose. A `Hibernated` VM whose disk was written after it was
+    hibernated (cove's database was restored from an older backup) is refused the same way, with the
+    same two ways forward.
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
