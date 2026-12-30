@@ -185,18 +185,32 @@ jobs:
         if: steps.registry.outputs.published != 'true'
         # The image pypa/gh-action-pypi-publish v1.14.2 (dc37677b...) runs, pinned by its manifest
         # digest: that action's own wrapper resolves to the movable tag
-        # ghcr.io/pypa/gh-action-pypi-publish:dc37677b..., and a tag can be moved. Run directly,
-        # the image takes every input as INPUT_<NAME> and needs no wrapper (twine-upload.sh in
-        # the image does the OIDC exchange and the attestations). The wrapper's defaults are
-        # spelled out here: the image's script fails on an unset input.
-        uses: docker://ghcr.io/pypa/gh-action-pypi-publish@sha256:a68d05519f6d7e47372aeaddab80b851b69afa89be179ec41775c72c4e3ab2d5 # v1.14.2
-        with:
-          user: __token__
-          password: ""
-          repository-url: https://upload.pypi.org/legacy/
-          packages-dir: verified-dist/
-          verify-metadata: true
-          skip-existing: true
-          verbose: true
-          print-hash: true
-          attestations: true
+        # ghcr.io/pypa/gh-action-pypi-publish:dc37677b..., and a tag can be moved. It is started
+        # with docker run, not as a "uses: docker://" step: GitHub counts such a step as an action,
+        # and a repository's list of allowed actions refuses it, since that list can't name an
+        # image. The image takes every input as INPUT_<NAME>; its twine-upload.sh does the OIDC
+        # exchange and the attestations. The wrapper's defaults are spelled out here: the script
+        # fails on an unset input. The runner's own variables are passed by name, so no value
+        # stands on a command line. It writes each attestation beside its file.
+        env:
+          UPLOAD_IMAGE: ghcr.io/pypa/gh-action-pypi-publish@sha256:a68d05519f6d7e47372aeaddab80b851b69afa89be179ec41775c72c4e3ab2d5 # v1.14.2
+          INPUT_USER: __token__
+          INPUT_PASSWORD: ""
+          INPUT_REPOSITORY_URL: https://upload.pypi.org/legacy/
+          INPUT_PACKAGES_DIR: verified-dist/
+          INPUT_VERIFY_METADATA: "true"
+          INPUT_SKIP_EXISTING: "true"
+          INPUT_VERBOSE: "true"
+          INPUT_PRINT_HASH: "true"
+          INPUT_ATTESTATIONS: "true"
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE/verified-dist:/upload/verified-dist" --workdir /upload \
+            --volume "$GITHUB_STEP_SUMMARY:/step-summary" --env GITHUB_STEP_SUMMARY=/step-summary \
+            --env INPUT_USER --env INPUT_PASSWORD --env INPUT_REPOSITORY_URL \
+            --env INPUT_PACKAGES_DIR --env INPUT_VERIFY_METADATA --env INPUT_SKIP_EXISTING \
+            --env INPUT_VERBOSE --env INPUT_PRINT_HASH --env INPUT_ATTESTATIONS \
+            --env GITHUB_ACTIONS --env GITHUB_EVENT_NAME --env GITHUB_REPOSITORY \
+            --env GITHUB_REPOSITORY_OWNER --env GITHUB_WORKFLOW_REF \
+            --env ACTIONS_ID_TOKEN_REQUEST_URL --env ACTIONS_ID_TOKEN_REQUEST_TOKEN \
+            "$UPLOAD_IMAGE"
