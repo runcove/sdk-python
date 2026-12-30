@@ -131,7 +131,9 @@ def sync_detailed(
     **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
     cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
     is a VM that is paused, hibernated or being created unless its last answer was that it has no
-    desktop): the link would hand the live session to anyone who holds it.
+    desktop): the link would hand the live session to anyone who holds it. On a running VM whose
+    desktop's viewer uses port 80 itself (an older image) it is refused whether the desktop is on or
+    off.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
@@ -194,7 +196,9 @@ def sync(
     **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
     cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
     is a VM that is paused, hibernated or being created unless its last answer was that it has no
-    desktop): the link would hand the live session to anyone who holds it.
+    desktop): the link would hand the live session to anyone who holds it. On a running VM whose
+    desktop's viewer uses port 80 itself (an older image) it is refused whether the desktop is on or
+    off.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
@@ -252,7 +256,9 @@ async def asyncio_detailed(
     **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
     cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
     is a VM that is paused, hibernated or being created unless its last answer was that it has no
-    desktop): the link would hand the live session to anyone who holds it.
+    desktop): the link would hand the live session to anyone who holds it. On a running VM whose
+    desktop's viewer uses port 80 itself (an older image) it is refused whether the desktop is on or
+    off.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.
@@ -313,7 +319,9 @@ async def asyncio(
     **422** `port_not_allowed` while the VM's desktop is starting, on, stopping or failed, or when cove
     cannot confirm it is off (the running VM is asked; a guest that does not answer is refused, and so
     is a VM that is paused, hibernated or being created unless its last answer was that it has no
-    desktop): the link would hand the live session to anyone who holds it.
+    desktop): the link would hand the live session to anyone who holds it. On a running VM whose
+    desktop's viewer uses port 80 itself (an older image) it is refused whether the desktop is on or
+    off.
 
     Named `createVmPortInvite` rather than `createPortInvite` — it was missing its `Vm` segment,
     inconsistent with the sibling `setVmPortPublic` on the same nested path.

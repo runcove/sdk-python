@@ -139,7 +139,9 @@ def sync_detailed(
     also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
     desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
     80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
-    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    the live session to anyone with the link. On a running VM whose desktop's viewer uses port 80 itself
+    (an older image) it is refused whether the desktop is on or off; where the viewer has a port of its
+    own, port 80 is yours and needs no flag. Cove asks the running VM itself rather than trusting its
     record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
     desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
     used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
@@ -206,7 +208,9 @@ def sync(
     also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
     desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
     80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
-    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    the live session to anyone with the link. On a running VM whose desktop's viewer uses port 80 itself
+    (an older image) it is refused whether the desktop is on or off; where the viewer has a port of its
+    own, port 80 is yours and needs no flag. Cove asks the running VM itself rather than trusting its
     record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
     desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
     used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
@@ -267,7 +271,9 @@ async def asyncio_detailed(
     also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
     desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
     80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
-    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    the live session to anyone with the link. On a running VM whose desktop's viewer uses port 80 itself
+    (an older image) it is refused whether the desktop is on or off; where the viewer has a port of its
+    own, port 80 is yours and needs no flag. Cove asks the running VM itself rather than trusting its
     record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
     desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
     used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
@@ -332,7 +338,9 @@ async def asyncio(
     also holds `vms:exec`; without them the flag changes nothing. The override applies only while no
     desktop session is running: while the VM's desktop is starting, on, stopping or failed, making port
     80 public is refused with the same 422 whatever `allow_desktop` says, since publishing it would hand
-    the live session to anyone with the link. Cove asks the running VM itself rather than trusting its
+    the live session to anyone with the link. On a running VM whose desktop's viewer uses port 80 itself
+    (an older image) it is refused whether the desktop is on or off; where the viewer has a port of its
+    own, port 80 is yours and needs no flag. Cove asks the running VM itself rather than trusting its
     record (an agent inside may have started the desktop), and refuses too when it cannot confirm the
     desktop is off: the guest does not answer, or the VM is paused or hibernated and cannot be asked. A
     used override is audited (`vm.port.desktop_public_allowed`, naming the caller and the VM). A repeat
