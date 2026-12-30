@@ -11,6 +11,7 @@ from typing_extensions import Self
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.audit_connections import AuditConnections
     from ..models.audit_words import AuditWords
 
 
@@ -31,6 +32,7 @@ class AuditEntry:
         actor_reason (None | str | Unset):
         actor_source (None | str | Unset):
         actor_username (None | str | Unset):
+        connections (AuditConnections | None | Unset):
         request_id (None | str | Unset):
         source_ip (None | str | Unset):
         sudo_auth_at (None | str | Unset): Sudo mode — the `created_at` of the CLI ticket mint that
@@ -63,6 +65,7 @@ class AuditEntry:
     actor_reason: None | str | Unset = UNSET
     actor_source: None | str | Unset = UNSET
     actor_username: None | str | Unset = UNSET
+    connections: AuditConnections | None | Unset = UNSET
     request_id: None | str | Unset = UNSET
     source_ip: None | str | Unset = UNSET
     sudo_auth_at: None | str | Unset = UNSET
@@ -74,6 +77,7 @@ class AuditEntry:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.audit_connections import AuditConnections
         from ..models.audit_words import AuditWords
 
         actor_kind = self.actor_kind
@@ -109,6 +113,14 @@ class AuditEntry:
             actor_username = UNSET
         else:
             actor_username = self.actor_username
+
+        connections: dict[str, Any] | None | Unset
+        if isinstance(self.connections, Unset):
+            connections = UNSET
+        elif isinstance(self.connections, AuditConnections):
+            connections = self.connections.to_dict()
+        else:
+            connections = self.connections
 
         request_id: None | str | Unset
         if isinstance(self.request_id, Unset):
@@ -179,6 +191,8 @@ class AuditEntry:
             field_dict["actor_source"] = actor_source
         if actor_username is not UNSET:
             field_dict["actor_username"] = actor_username
+        if connections is not UNSET:
+            field_dict["connections"] = connections
         if request_id is not UNSET:
             field_dict["request_id"] = request_id
         if source_ip is not UNSET:
@@ -200,6 +214,7 @@ class AuditEntry:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.audit_connections import AuditConnections
         from ..models.audit_words import AuditWords
 
         d = dict(src_dict)
@@ -248,6 +263,23 @@ class AuditEntry:
             return cast(None | str | Unset, data)
 
         actor_username = _parse_actor_username(d.pop("actor_username", UNSET))
+
+        def _parse_connections(data: object) -> AuditConnections | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                connections_type_1 = AuditConnections.from_dict(data)
+
+                return connections_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AuditConnections | None | Unset, data)
+
+        connections = _parse_connections(d.pop("connections", UNSET))
 
         def _parse_request_id(data: object) -> None | str | Unset:
             if data is None:
@@ -339,6 +371,7 @@ class AuditEntry:
             actor_reason=actor_reason,
             actor_source=actor_source,
             actor_username=actor_username,
+            connections=connections,
             request_id=request_id,
             source_ip=source_ip,
             sudo_auth_at=sudo_auth_at,

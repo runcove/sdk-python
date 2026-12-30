@@ -37,6 +37,7 @@ from .api_error import ApiError
 from .attention_list_entry import AttentionListEntry
 from .attention_message import AttentionMessage
 from .attention_status import AttentionStatus
+from .audit_connections import AuditConnections
 from .audit_entry import AuditEntry
 from .audit_facet_column import AuditFacetColumn
 from .audit_facet_value import AuditFacetValue
@@ -397,6 +398,7 @@ __all__ = (
     "AttentionListEntry",
     "AttentionMessage",
     "AttentionStatus",
+    "AuditConnections",
     "AuditEntry",
     "AuditFacetColumn",
     "AuditFacetValue",
