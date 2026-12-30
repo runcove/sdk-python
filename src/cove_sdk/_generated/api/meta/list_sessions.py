@@ -72,9 +72,10 @@ def sync_detailed(
 ) -> Response[ApiError | CliTooOldBody | list[Session]]:
     """List the caller's CLI sessions
 
-     All CLI sessions for the caller, active and past. Readable over an API key on the external listener
-    too: the only data returned is about the caller themselves, so, like `GET /api/me`, it needs no
-    `x-required-scope`. Revoking one (`revokeSession`) is not offered to a key.
+     CLI sessions that older cove CLIs made for the caller, active and past. Today's CLI has none here:
+    `GET /api/me/signins` lists its sign-ins. Readable over an API key on the external listener too: the
+    only data returned is about the caller themselves, so, like `GET /api/me`, it needs no `x-required-
+    scope`. Revoking one (`revokeSession`) is not offered to a key.
 
     Named `listSessions` rather than `listCliTickets`: the public surface no longer says "ticket" — the
     CLI-session sense becomes **session**. The old path `/api/profile/cli-tickets` has been removed, not
@@ -103,9 +104,10 @@ def sync(
 ) -> ApiError | CliTooOldBody | list[Session] | None:
     """List the caller's CLI sessions
 
-     All CLI sessions for the caller, active and past. Readable over an API key on the external listener
-    too: the only data returned is about the caller themselves, so, like `GET /api/me`, it needs no
-    `x-required-scope`. Revoking one (`revokeSession`) is not offered to a key.
+     CLI sessions that older cove CLIs made for the caller, active and past. Today's CLI has none here:
+    `GET /api/me/signins` lists its sign-ins. Readable over an API key on the external listener too: the
+    only data returned is about the caller themselves, so, like `GET /api/me`, it needs no `x-required-
+    scope`. Revoking one (`revokeSession`) is not offered to a key.
 
     Named `listSessions` rather than `listCliTickets`: the public surface no longer says "ticket" — the
     CLI-session sense becomes **session**. The old path `/api/profile/cli-tickets` has been removed, not
@@ -130,9 +132,10 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CliTooOldBody | list[Session]]:
     """List the caller's CLI sessions
 
-     All CLI sessions for the caller, active and past. Readable over an API key on the external listener
-    too: the only data returned is about the caller themselves, so, like `GET /api/me`, it needs no
-    `x-required-scope`. Revoking one (`revokeSession`) is not offered to a key.
+     CLI sessions that older cove CLIs made for the caller, active and past. Today's CLI has none here:
+    `GET /api/me/signins` lists its sign-ins. Readable over an API key on the external listener too: the
+    only data returned is about the caller themselves, so, like `GET /api/me`, it needs no `x-required-
+    scope`. Revoking one (`revokeSession`) is not offered to a key.
 
     Named `listSessions` rather than `listCliTickets`: the public surface no longer says "ticket" — the
     CLI-session sense becomes **session**. The old path `/api/profile/cli-tickets` has been removed, not
@@ -159,9 +162,10 @@ async def asyncio(
 ) -> ApiError | CliTooOldBody | list[Session] | None:
     """List the caller's CLI sessions
 
-     All CLI sessions for the caller, active and past. Readable over an API key on the external listener
-    too: the only data returned is about the caller themselves, so, like `GET /api/me`, it needs no
-    `x-required-scope`. Revoking one (`revokeSession`) is not offered to a key.
+     CLI sessions that older cove CLIs made for the caller, active and past. Today's CLI has none here:
+    `GET /api/me/signins` lists its sign-ins. Readable over an API key on the external listener too: the
+    only data returned is about the caller themselves, so, like `GET /api/me`, it needs no `x-required-
+    scope`. Revoking one (`revokeSession`) is not offered to a key.
 
     Named `listSessions` rather than `listCliTickets`: the public surface no longer says "ticket" — the
     CLI-session sense becomes **session**. The old path `/api/profile/cli-tickets` has been removed, not
