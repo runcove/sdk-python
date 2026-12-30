@@ -104,9 +104,11 @@ def sync_detailed(
 
      `200 text/event-stream`. Emits `lines` historical console lines first, then live-tails indefinitely.
 
-    One event type, `console`; each frame's `data` is a single raw console line. There is no terminal
-    event — close the connection to stop. Responses carry `x-accel-buffering: no` so reverse proxies do
-    not hold frames back.
+    Each `console` event's `data` is a single raw console line. The stream has no regular end: close the
+    connection to stop. If the server ends it, the last event is `error`, with the reason as plain text:
+    following the console failed, or the caller's account, the permission or the VM, asked again every
+    15 seconds, is gone. A revoked or expired API key ends it with a comment instead. Responses carry
+    `x-accel-buffering: no` so reverse proxies do not hold frames back.
 
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
@@ -149,9 +151,11 @@ def sync(
 
      `200 text/event-stream`. Emits `lines` historical console lines first, then live-tails indefinitely.
 
-    One event type, `console`; each frame's `data` is a single raw console line. There is no terminal
-    event — close the connection to stop. Responses carry `x-accel-buffering: no` so reverse proxies do
-    not hold frames back.
+    Each `console` event's `data` is a single raw console line. The stream has no regular end: close the
+    connection to stop. If the server ends it, the last event is `error`, with the reason as plain text:
+    following the console failed, or the caller's account, the permission or the VM, asked again every
+    15 seconds, is gone. A revoked or expired API key ends it with a comment instead. Responses carry
+    `x-accel-buffering: no` so reverse proxies do not hold frames back.
 
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
@@ -189,9 +193,11 @@ async def asyncio_detailed(
 
      `200 text/event-stream`. Emits `lines` historical console lines first, then live-tails indefinitely.
 
-    One event type, `console`; each frame's `data` is a single raw console line. There is no terminal
-    event — close the connection to stop. Responses carry `x-accel-buffering: no` so reverse proxies do
-    not hold frames back.
+    Each `console` event's `data` is a single raw console line. The stream has no regular end: close the
+    connection to stop. If the server ends it, the last event is `error`, with the reason as plain text:
+    following the console failed, or the caller's account, the permission or the VM, asked again every
+    15 seconds, is gone. A revoked or expired API key ends it with a comment instead. Responses carry
+    `x-accel-buffering: no` so reverse proxies do not hold frames back.
 
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.
@@ -232,9 +238,11 @@ async def asyncio(
 
      `200 text/event-stream`. Emits `lines` historical console lines first, then live-tails indefinitely.
 
-    One event type, `console`; each frame's `data` is a single raw console line. There is no terminal
-    event — close the connection to stop. Responses carry `x-accel-buffering: no` so reverse proxies do
-    not hold frames back.
+    Each `console` event's `data` is a single raw console line. The stream has no regular end: close the
+    connection to stop. If the server ends it, the last event is `error`, with the reason as plain text:
+    following the console failed, or the caller's account, the permission or the VM, asked again every
+    15 seconds, is gone. A revoked or expired API key ends it with a comment instead. Responses carry
+    `x-accel-buffering: no` so reverse proxies do not hold frames back.
 
     OpenAPI cannot describe the shape of an event stream beyond its media type: the `body` below is the
     wire text, not a per-frame schema. Clients parse SSE framing themselves.

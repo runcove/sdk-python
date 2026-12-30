@@ -145,8 +145,10 @@ def sync_detailed(
     no` so reverse proxies do not hold frames back, and sends an SSE keep-alive comment every 15 seconds
     — comfortably under the ~30 second idle-connection cutoff some network paths in front of this daemon
     enforce, so a long-running command should not see the stream cut by a quiet middlebox. A stream that
-    ends early for any other reason kills the command the same way: the client disconnected, or the API
-    key that opened it was revoked mid-run.
+    ends early for any other reason kills the command the same way: the client disconnected, or one of
+    the things asked again every 15 seconds no longer holds: the API key, the caller's account, the
+    permission the stream was opened with, or the VM itself. In the second case the last event is an
+    `error` that says which.
 
     **A background job that keeps the output open.** A job the command starts without redirecting its
     output (`sleep 100 &`) holds the stream open after the command exits, so the guest waits up to 2
@@ -259,8 +261,10 @@ def sync(
     no` so reverse proxies do not hold frames back, and sends an SSE keep-alive comment every 15 seconds
     — comfortably under the ~30 second idle-connection cutoff some network paths in front of this daemon
     enforce, so a long-running command should not see the stream cut by a quiet middlebox. A stream that
-    ends early for any other reason kills the command the same way: the client disconnected, or the API
-    key that opened it was revoked mid-run.
+    ends early for any other reason kills the command the same way: the client disconnected, or one of
+    the things asked again every 15 seconds no longer holds: the API key, the caller's account, the
+    permission the stream was opened with, or the VM itself. In the second case the last event is an
+    `error` that says which.
 
     **A background job that keeps the output open.** A job the command starts without redirecting its
     output (`sleep 100 &`) holds the stream open after the command exits, so the guest waits up to 2
@@ -368,8 +372,10 @@ async def asyncio_detailed(
     no` so reverse proxies do not hold frames back, and sends an SSE keep-alive comment every 15 seconds
     — comfortably under the ~30 second idle-connection cutoff some network paths in front of this daemon
     enforce, so a long-running command should not see the stream cut by a quiet middlebox. A stream that
-    ends early for any other reason kills the command the same way: the client disconnected, or the API
-    key that opened it was revoked mid-run.
+    ends early for any other reason kills the command the same way: the client disconnected, or one of
+    the things asked again every 15 seconds no longer holds: the API key, the caller's account, the
+    permission the stream was opened with, or the VM itself. In the second case the last event is an
+    `error` that says which.
 
     **A background job that keeps the output open.** A job the command starts without redirecting its
     output (`sleep 100 &`) holds the stream open after the command exits, so the guest waits up to 2
@@ -480,8 +486,10 @@ async def asyncio(
     no` so reverse proxies do not hold frames back, and sends an SSE keep-alive comment every 15 seconds
     — comfortably under the ~30 second idle-connection cutoff some network paths in front of this daemon
     enforce, so a long-running command should not see the stream cut by a quiet middlebox. A stream that
-    ends early for any other reason kills the command the same way: the client disconnected, or the API
-    key that opened it was revoked mid-run.
+    ends early for any other reason kills the command the same way: the client disconnected, or one of
+    the things asked again every 15 seconds no longer holds: the API key, the caller's account, the
+    permission the stream was opened with, or the VM itself. In the second case the last event is an
+    `error` that says which.
 
     **A background job that keeps the output open.** A job the command starts without redirecting its
     output (`sleep 100 &`) holds the stream open after the command exits, so the guest waits up to 2
