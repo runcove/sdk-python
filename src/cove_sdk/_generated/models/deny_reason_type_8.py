@@ -17,7 +17,8 @@ class DenyReasonType8:
     """
     Attributes:
         code (DenyReasonType8Code):
-        mem_available_mb (int):
+        mem_available_mb (int): Remaining overcommitted memory headroom in MB (named for wire
+            compatibility; not /proc MemAvailable).
         pending_mb (int):
         requested_mb (int):
     """

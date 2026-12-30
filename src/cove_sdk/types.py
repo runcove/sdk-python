@@ -312,6 +312,7 @@ DenyReason: _t.TypeAlias = _t.Union[
     _models.DenyReasonType14,
     _models.DenyReasonType15,
     _models.DenyReasonType16,
+    _models.DenyReasonType17,
 ]
 IdleKind: _t.TypeAlias = _t.Union[
     _models.IdleKindType0,

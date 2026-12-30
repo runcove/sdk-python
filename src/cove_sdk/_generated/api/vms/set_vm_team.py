@@ -25,6 +25,7 @@ from ...models.deny_reason_type_13 import DenyReasonType13
 from ...models.deny_reason_type_14 import DenyReasonType14
 from ...models.deny_reason_type_15 import DenyReasonType15
 from ...models.deny_reason_type_16 import DenyReasonType16
+from ...models.deny_reason_type_17 import DenyReasonType17
 from ...models.set_vm_team_request import SetVmTeamRequest
 from ...types import Response
 
@@ -65,6 +66,7 @@ def _parse_response(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -115,6 +117,7 @@ def _parse_response(
             | DenyReasonType14
             | DenyReasonType15
             | DenyReasonType16
+            | DenyReasonType17
             | DenyReasonType2
             | DenyReasonType3
             | DenyReasonType4
@@ -260,11 +263,19 @@ def _parse_response(
                 return componentsschemas_deny_reason_type_15
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_deny_reason_type_16 = DenyReasonType16.from_dict(data)
+
+                return componentsschemas_deny_reason_type_16
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_deny_reason_type_16 = DenyReasonType16.from_dict(data)
+            componentsschemas_deny_reason_type_17 = DenyReasonType17.from_dict(data)
 
-            return componentsschemas_deny_reason_type_16
+            return componentsschemas_deny_reason_type_17
 
         response_409 = _parse_response_409(response.json())
 
@@ -305,6 +316,7 @@ def _build_response(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -340,6 +352,7 @@ def sync_detailed(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -374,7 +387,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody]
+        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType17 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -406,6 +419,7 @@ def sync(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -441,7 +455,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody
+        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType17 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody
     """
 
     return sync_detailed(
@@ -468,6 +482,7 @@ async def asyncio_detailed(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -502,7 +517,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody]
+        Response[Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType17 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody]
     """
 
     kwargs = _get_kwargs(
@@ -532,6 +547,7 @@ async def asyncio(
     | DenyReasonType14
     | DenyReasonType15
     | DenyReasonType16
+    | DenyReasonType17
     | DenyReasonType2
     | DenyReasonType3
     | DenyReasonType4
@@ -567,7 +583,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody
+        Any | ApiError | ApiError | DenyReasonType0 | DenyReasonType1 | DenyReasonType10 | DenyReasonType11 | DenyReasonType12 | DenyReasonType13 | DenyReasonType14 | DenyReasonType15 | DenyReasonType16 | DenyReasonType17 | DenyReasonType2 | DenyReasonType3 | DenyReasonType4 | DenyReasonType5 | DenyReasonType6 | DenyReasonType7 | DenyReasonType8 | DenyReasonType9 | CliTooOldBody
     """
 
     return (

@@ -115,6 +115,8 @@ from .deny_reason_type_15 import DenyReasonType15
 from .deny_reason_type_15_code import DenyReasonType15Code
 from .deny_reason_type_16 import DenyReasonType16
 from .deny_reason_type_16_code import DenyReasonType16Code
+from .deny_reason_type_17 import DenyReasonType17
+from .deny_reason_type_17_code import DenyReasonType17Code
 from .desktop_control import DesktopControl
 from .desktop_failure import DesktopFailure
 from .desktop_state import DesktopState
@@ -476,6 +478,8 @@ __all__ = (
     "DenyReasonType15Code",
     "DenyReasonType16",
     "DenyReasonType16Code",
+    "DenyReasonType17",
+    "DenyReasonType17Code",
     "DesktopControl",
     "DesktopFailure",
     "DesktopState",
