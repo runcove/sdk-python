@@ -27,10 +27,12 @@ class UpdateTtlPolicyRequest:
         Attributes:
             expires_in (ExpiresIn | None | Unset):
             policy (None | TtlPolicy | Unset):
+            seen_ttl_policy (None | TtlPolicy | Unset):
     """
 
     expires_in: ExpiresIn | None | Unset = UNSET
     policy: None | TtlPolicy | Unset = UNSET
+    seen_ttl_policy: None | TtlPolicy | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,6 +55,14 @@ class UpdateTtlPolicyRequest:
         else:
             policy = self.policy
 
+        seen_ttl_policy: dict[str, Any] | None | Unset
+        if isinstance(self.seen_ttl_policy, Unset):
+            seen_ttl_policy = UNSET
+        elif isinstance(self.seen_ttl_policy, TtlPolicy):
+            seen_ttl_policy = self.seen_ttl_policy.to_dict()
+        else:
+            seen_ttl_policy = self.seen_ttl_policy
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -60,6 +70,8 @@ class UpdateTtlPolicyRequest:
             field_dict["expires_in"] = expires_in
         if policy is not UNSET:
             field_dict["policy"] = policy
+        if seen_ttl_policy is not UNSET:
+            field_dict["seen_ttl_policy"] = seen_ttl_policy
 
         return field_dict
 
@@ -104,9 +116,27 @@ class UpdateTtlPolicyRequest:
 
         policy = _parse_policy(d.pop("policy", UNSET))
 
+        def _parse_seen_ttl_policy(data: object) -> None | TtlPolicy | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                seen_ttl_policy_type_1 = TtlPolicy.from_dict(data)
+
+                return seen_ttl_policy_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TtlPolicy | Unset, data)
+
+        seen_ttl_policy = _parse_seen_ttl_policy(d.pop("seen_ttl_policy", UNSET))
+
         update_ttl_policy_request = cls(
             expires_in=expires_in,
             policy=policy,
+            seen_ttl_policy=seen_ttl_policy,
         )
 
         update_ttl_policy_request.additional_properties = d

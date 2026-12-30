@@ -20,6 +20,7 @@ class ErrorCode(StrEnum):
     DESKTOP_NOT_SUPPORTED = "desktop_not_supported"
     DESTRUCTIVE_NOT_GRANTED = "destructive_not_granted"
     DISK_ROLLBACK_NOT_NAMED = "disk_rollback_not_named"
+    EXPIRY_CHANGED = "expiry_changed"
     FEATURE_DISABLED = "feature_disabled"
     FILE_NOT_FOUND = "file_not_found"
     FILE_NOT_REGULAR = "file_not_regular"

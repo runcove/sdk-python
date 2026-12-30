@@ -103,6 +103,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = ApiError.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 422:
         response_422 = ApiError.from_dict(response.json())
 
@@ -151,6 +156,12 @@ def sync_detailed(
     right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
     only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
     `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
+
+    `policy` replaces both halves of the rule, so a client that showed somebody the rule and lets them
+    change one half would undo what another person changed in the other half meanwhile. Send the rule
+    that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
+    nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
+    compared, as before: the last change wins.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -202,6 +213,12 @@ def sync(
     only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
     `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
 
+    `policy` replaces both halves of the rule, so a client that showed somebody the rule and lets them
+    change one half would undo what another person changed in the other half meanwhile. Send the rule
+    that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
+    nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
+    compared, as before: the last change wins.
+
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
     rather than inventing a second update verb. `POST /api/vms/{name}/ttl-policy` has been removed, not
@@ -246,6 +263,12 @@ async def asyncio_detailed(
     right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
     only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
     `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
+
+    `policy` replaces both halves of the rule, so a client that showed somebody the rule and lets them
+    change one half would undo what another person changed in the other half meanwhile. Send the rule
+    that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
+    nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
+    compared, as before: the last change wins.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -294,6 +317,12 @@ async def asyncio(
     right to delete the VM (the owner, an administrator or a team admin; an agent's restricted token
     only on a VM it created): anyone else who may edit the expiry, such as a collaborator, answers 403
     `vm_access_denied`, naming who may. Keeping, lengthening or removing either rule needs neither.
+
+    `policy` replaces both halves of the rule, so a client that showed somebody the rule and lets them
+    change one half would undo what another person changed in the other half meanwhile. Send the rule
+    that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
+    nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
+    compared, as before: the last change wins.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
