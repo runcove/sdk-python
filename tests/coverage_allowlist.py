@@ -27,6 +27,8 @@ NOT_YET_WRAPPED: frozenset[str] = frozenset(
         # the SDK: each needs a method in both clients, generated types and tests, which is a pull request of its own.
         "deleteTrustPolicy",
         "getVmSelfToken",
+        # The force stop: the method that wraps it, in both clients, comes in a pull request of its own.
+        "forceStopVm",
         # The VM desktop operations are in the contract before anything answers them (they refuse with
         # `desktop_not_supported`): the methods that wrap them come with the piece that builds the desktop.
         "getVmDesktop",
