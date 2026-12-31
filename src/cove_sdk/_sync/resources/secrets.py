@@ -83,7 +83,7 @@ class VmSecrets:
         timeout: CallTimeout = CLIENT_DEFAULT,
         **fields: Any,
     ) -> None:
-        """Store secret ``key``. Takes effect in the VM at its next lifecycle event; ``rotate`` pushes it live. Scope ``secrets:write``."""
+        """Store secret ``key``. A running VM is sent it at once (the push ``rotate`` makes); a VM that is not running takes it at its next lifecycle event. Scope ``secrets:write``."""
         req = build_body(SetSecretRequest, body, fields)
         self._t.call(
             set_vm_secret,

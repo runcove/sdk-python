@@ -23,7 +23,9 @@ class SetSecretRequest:
 
         Attributes:
             value_b64 (str):
-            exposure (str | Unset):
+            exposure (None | str | Unset): `file`, `fifo` or `env`. Left out, a set of a VM's secret keeps the
+                exposure (and `target_unit`) the secret has; a new secret, a rotate and
+                a set of a user's, team's or project's secret make it a file.
             lifetime (str | Unset):
             setup_tag (None | str | Unset):
             target_unit (None | str | Unset):
@@ -31,7 +33,7 @@ class SetSecretRequest:
     """
 
     value_b64: str
-    exposure: str | Unset = UNSET
+    exposure: None | str | Unset = UNSET
     lifetime: str | Unset = UNSET
     setup_tag: None | str | Unset = UNSET
     target_unit: None | str | Unset = UNSET
@@ -41,7 +43,11 @@ class SetSecretRequest:
     def to_dict(self) -> dict[str, Any]:
         value_b64 = self.value_b64
 
-        exposure = self.exposure
+        exposure: None | str | Unset
+        if isinstance(self.exposure, Unset):
+            exposure = UNSET
+        else:
+            exposure = self.exposure
 
         lifetime = self.lifetime
 
@@ -88,7 +94,14 @@ class SetSecretRequest:
         d = dict(src_dict)
         value_b64 = d.pop("value_b64")
 
-        exposure = d.pop("exposure", UNSET)
+        def _parse_exposure(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        exposure = _parse_exposure(d.pop("exposure", UNSET))
 
         lifetime = d.pop("lifetime", UNSET)
 

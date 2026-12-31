@@ -131,10 +131,15 @@ def sync_detailed(
 ) -> Response[Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]:
     """Set a secret on a VM
 
-     Insert-or-overwrite. Stores the value and leans on the event-driven reinject subscriber for
-    delivery: a fresh create/claim picks it up immediately, but an already-running VM does not receive
-    it until its next lifecycle event (start, resume, wake). Use `POST /vms/{name}/secrets/{key}/rotate`
-    instead for an acked, immediate push to a running VM.
+     Insert-or-overwrite. Stores the value and, when the VM is running, pushes it to the VM at once, the
+    same acked push `POST /vms/{name}/secrets/{key}/rotate` makes. The answer stays `204 No Content`;
+    the `x-cove-secret-delivery` header reports the push as counts of VMs, `confirmed=1, unconfirmed=0,
+    skipped=0, failed=0`: `confirmed` took the value, `unconfirmed` did not confirm it within 5 seconds
+    (it may still arrive), `skipped` could not be reached, and `failed` was not tried because of an
+    error on the server. A 204 means the value is stored, whatever the header says; no header means the
+    server does not report delivery. A `setup_only` secret is not pushed, and counts nothing. A VM that
+    is not running (stopped, hibernated) is sent nothing and takes the value at its next start, resume
+    or wake, as does a VM whose push was not confirmed. A fresh create/claim picks it up the same way.
 
     A `file` secret appears inside the VM at `/run/cove/secrets/current/<key>` (tmpfs, mode 0400, root
     only); a `fifo` secret is a named pipe at the same path (mode 0600, root only). `current` is a link
@@ -142,12 +147,13 @@ def sync_detailed(
     path; on a VM whose image predates that link, the secret is in a randomly named directory under
     `/run/cove/secrets/`, and `ls /run/cove/secrets/*/<key>` finds it.
 
-    `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
-    `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
-    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
-    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
-    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
+    `exposure` (`file` | `fifo` | `env`; left out, a stored secret keeps its exposure and `target_unit`,
+    and a new one is a `file`) and `lifetime` (`persistent` | `setup_only` | `ttl`, default
+    `persistent`) select how and how long the value stays reachable in the guest; `target_unit` is
+    required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-empty `setup_tag`
+    when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets` with the `setup_tag`
+    selector) reads only the setup-only secrets of the tag it names, so one without a tag could never be
+    read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -192,10 +198,15 @@ def sync(
 ) -> Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody | None:
     """Set a secret on a VM
 
-     Insert-or-overwrite. Stores the value and leans on the event-driven reinject subscriber for
-    delivery: a fresh create/claim picks it up immediately, but an already-running VM does not receive
-    it until its next lifecycle event (start, resume, wake). Use `POST /vms/{name}/secrets/{key}/rotate`
-    instead for an acked, immediate push to a running VM.
+     Insert-or-overwrite. Stores the value and, when the VM is running, pushes it to the VM at once, the
+    same acked push `POST /vms/{name}/secrets/{key}/rotate` makes. The answer stays `204 No Content`;
+    the `x-cove-secret-delivery` header reports the push as counts of VMs, `confirmed=1, unconfirmed=0,
+    skipped=0, failed=0`: `confirmed` took the value, `unconfirmed` did not confirm it within 5 seconds
+    (it may still arrive), `skipped` could not be reached, and `failed` was not tried because of an
+    error on the server. A 204 means the value is stored, whatever the header says; no header means the
+    server does not report delivery. A `setup_only` secret is not pushed, and counts nothing. A VM that
+    is not running (stopped, hibernated) is sent nothing and takes the value at its next start, resume
+    or wake, as does a VM whose push was not confirmed. A fresh create/claim picks it up the same way.
 
     A `file` secret appears inside the VM at `/run/cove/secrets/current/<key>` (tmpfs, mode 0400, root
     only); a `fifo` secret is a named pipe at the same path (mode 0600, root only). `current` is a link
@@ -203,12 +214,13 @@ def sync(
     path; on a VM whose image predates that link, the secret is in a randomly named directory under
     `/run/cove/secrets/`, and `ls /run/cove/secrets/*/<key>` finds it.
 
-    `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
-    `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
-    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
-    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
-    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
+    `exposure` (`file` | `fifo` | `env`; left out, a stored secret keeps its exposure and `target_unit`,
+    and a new one is a `file`) and `lifetime` (`persistent` | `setup_only` | `ttl`, default
+    `persistent`) select how and how long the value stays reachable in the guest; `target_unit` is
+    required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-empty `setup_tag`
+    when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets` with the `setup_tag`
+    selector) reads only the setup-only secrets of the tag it names, so one without a tag could never be
+    read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -248,10 +260,15 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody]:
     """Set a secret on a VM
 
-     Insert-or-overwrite. Stores the value and leans on the event-driven reinject subscriber for
-    delivery: a fresh create/claim picks it up immediately, but an already-running VM does not receive
-    it until its next lifecycle event (start, resume, wake). Use `POST /vms/{name}/secrets/{key}/rotate`
-    instead for an acked, immediate push to a running VM.
+     Insert-or-overwrite. Stores the value and, when the VM is running, pushes it to the VM at once, the
+    same acked push `POST /vms/{name}/secrets/{key}/rotate` makes. The answer stays `204 No Content`;
+    the `x-cove-secret-delivery` header reports the push as counts of VMs, `confirmed=1, unconfirmed=0,
+    skipped=0, failed=0`: `confirmed` took the value, `unconfirmed` did not confirm it within 5 seconds
+    (it may still arrive), `skipped` could not be reached, and `failed` was not tried because of an
+    error on the server. A 204 means the value is stored, whatever the header says; no header means the
+    server does not report delivery. A `setup_only` secret is not pushed, and counts nothing. A VM that
+    is not running (stopped, hibernated) is sent nothing and takes the value at its next start, resume
+    or wake, as does a VM whose push was not confirmed. A fresh create/claim picks it up the same way.
 
     A `file` secret appears inside the VM at `/run/cove/secrets/current/<key>` (tmpfs, mode 0400, root
     only); a `fifo` secret is a named pipe at the same path (mode 0600, root only). `current` is a link
@@ -259,12 +276,13 @@ async def asyncio_detailed(
     path; on a VM whose image predates that link, the secret is in a randomly named directory under
     `/run/cove/secrets/`, and `ls /run/cove/secrets/*/<key>` finds it.
 
-    `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
-    `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
-    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
-    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
-    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
+    `exposure` (`file` | `fifo` | `env`; left out, a stored secret keeps its exposure and `target_unit`,
+    and a new one is a `file`) and `lifetime` (`persistent` | `setup_only` | `ttl`, default
+    `persistent`) select how and how long the value stays reachable in the guest; `target_unit` is
+    required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-empty `setup_tag`
+    when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets` with the `setup_tag`
+    selector) reads only the setup-only secrets of the tag it names, so one without a tag could never be
+    read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
@@ -307,10 +325,15 @@ async def asyncio(
 ) -> Any | ApiError | SudoRequiredBody | CliTooOldBody | ScopeDeniedBody | None:
     """Set a secret on a VM
 
-     Insert-or-overwrite. Stores the value and leans on the event-driven reinject subscriber for
-    delivery: a fresh create/claim picks it up immediately, but an already-running VM does not receive
-    it until its next lifecycle event (start, resume, wake). Use `POST /vms/{name}/secrets/{key}/rotate`
-    instead for an acked, immediate push to a running VM.
+     Insert-or-overwrite. Stores the value and, when the VM is running, pushes it to the VM at once, the
+    same acked push `POST /vms/{name}/secrets/{key}/rotate` makes. The answer stays `204 No Content`;
+    the `x-cove-secret-delivery` header reports the push as counts of VMs, `confirmed=1, unconfirmed=0,
+    skipped=0, failed=0`: `confirmed` took the value, `unconfirmed` did not confirm it within 5 seconds
+    (it may still arrive), `skipped` could not be reached, and `failed` was not tried because of an
+    error on the server. A 204 means the value is stored, whatever the header says; no header means the
+    server does not report delivery. A `setup_only` secret is not pushed, and counts nothing. A VM that
+    is not running (stopped, hibernated) is sent nothing and takes the value at its next start, resume
+    or wake, as does a VM whose push was not confirmed. A fresh create/claim picks it up the same way.
 
     A `file` secret appears inside the VM at `/run/cove/secrets/current/<key>` (tmpfs, mode 0400, root
     only); a `fifo` secret is a named pipe at the same path (mode 0600, root only). `current` is a link
@@ -318,12 +341,13 @@ async def asyncio(
     path; on a VM whose image predates that link, the secret is in a randomly named directory under
     `/run/cove/secrets/`, and `ls /run/cove/secrets/*/<key>` finds it.
 
-    `exposure` (`file` | `fifo` | `env`, default `file`) and `lifetime` (`persistent` | `setup_only` |
-    `ttl`, default `persistent`) select how and how long the value stays reachable in the guest;
-    `target_unit` is required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-
-    empty `setup_tag` when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets`
-    with the `setup_tag` selector) reads only the setup-only secrets of the tag it names, so one without
-    a tag could never be read and is refused with **400** `validation_failed`, `field: setup_tag`.
+    `exposure` (`file` | `fifo` | `env`; left out, a stored secret keeps its exposure and `target_unit`,
+    and a new one is a `file`) and `lifetime` (`persistent` | `setup_only` | `ttl`, default
+    `persistent`) select how and how long the value stays reachable in the guest; `target_unit` is
+    required when `exposure = env`, `ttl_seconds` when `lifetime = ttl`, and a non-empty `setup_tag`
+    when `lifetime = setup_only`: a setup run (`POST /vms/{name}/exec-with-secrets` with the `setup_tag`
+    selector) reads only the setup-only secrets of the tag it names, so one without a tag could never be
+    read and is refused with **400** `validation_failed`, `field: setup_tag`.
 
     Returns **503** with `feature_disabled` when `[secrets] enabled = false`. A VM that does not exist,
     or is not visible to the caller, returns **404** (existence non-leak).
