@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.local_status import LocalStatus
+    from ..models.old_sign_ins import OldSignIns
     from ..models.open_end import OpenEnd
     from ..models.pool_status import PoolStatus
     from ..models.system_status_features import SystemStatusFeatures
@@ -37,6 +38,7 @@ class SystemStatus:
             under `[features]` in cove.toml, and whether it is on. Absent when the
             server has none, and from older servers.
         local (LocalStatus | None | Unset):
+        old_sign_ins (None | OldSignIns | Unset):
         open_ends (list[OpenEnd] | None | Unset): What changes that took access to a VM away ended, and what is still
             not
             confirmed as ended 10 minutes later, the oldest first. `null` when it
@@ -55,12 +57,14 @@ class SystemStatus:
     tap_devices: int
     features: SystemStatusFeatures | Unset = UNSET
     local: LocalStatus | None | Unset = UNSET
+    old_sign_ins: None | OldSignIns | Unset = UNSET
     open_ends: list[OpenEnd] | None | Unset = UNSET
     users: list[UserStatus] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.local_status import LocalStatus
+        from ..models.old_sign_ins import OldSignIns
 
         ch_processes = self.ch_processes
 
@@ -92,6 +96,14 @@ class SystemStatus:
             local = self.local.to_dict()
         else:
             local = self.local
+
+        old_sign_ins: dict[str, Any] | None | Unset
+        if isinstance(self.old_sign_ins, Unset):
+            old_sign_ins = UNSET
+        elif isinstance(self.old_sign_ins, OldSignIns):
+            old_sign_ins = self.old_sign_ins.to_dict()
+        else:
+            old_sign_ins = self.old_sign_ins
 
         open_ends: list[dict[str, Any]] | None | Unset
         if isinstance(self.open_ends, Unset):
@@ -130,6 +142,8 @@ class SystemStatus:
             field_dict["features"] = features
         if local is not UNSET:
             field_dict["local"] = local
+        if old_sign_ins is not UNSET:
+            field_dict["old_sign_ins"] = old_sign_ins
         if open_ends is not UNSET:
             field_dict["open_ends"] = open_ends
         if users is not UNSET:
@@ -140,6 +154,7 @@ class SystemStatus:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_status import LocalStatus
+        from ..models.old_sign_ins import OldSignIns
         from ..models.open_end import OpenEnd
         from ..models.pool_status import PoolStatus
         from ..models.system_status_features import (
@@ -193,6 +208,23 @@ class SystemStatus:
 
         local = _parse_local(d.pop("local", UNSET))
 
+        def _parse_old_sign_ins(data: object) -> None | OldSignIns | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                old_sign_ins_type_1 = OldSignIns.from_dict(data)
+
+                return old_sign_ins_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | OldSignIns | Unset, data)
+
+        old_sign_ins = _parse_old_sign_ins(d.pop("old_sign_ins", UNSET))
+
         def _parse_open_ends(data: object) -> list[OpenEnd] | None | Unset:
             if data is None:
                 return data
@@ -237,6 +269,7 @@ class SystemStatus:
             tap_devices=tap_devices,
             features=features,
             local=local,
+            old_sign_ins=old_sign_ins,
             open_ends=open_ends,
             users=users,
         )

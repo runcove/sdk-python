@@ -112,10 +112,11 @@ class BearerAuth(CoveAuth):
 
 
 class TicketAuth(CoveAuth):
-    """``Authorization: Warpgate <ticket>`` -- the Warpgate SSO ticket ``cove login`` persists.
+    """``Authorization: Warpgate <ticket>`` -- a Warpgate SSO ticket.
 
-    Works against a deployment without the bearer listener; sensitive operations may trigger
-    Warpgate's interactive sudo step-up, which a headless caller cannot satisfy.
+    For the Warpgate-fronted listener. ``cove login`` leaves no ticket for a program to read: a
+    program uses an API key (:class:`BearerAuth`). Sensitive operations may also trigger Warpgate's
+    interactive sudo step-up, which a headless caller cannot satisfy.
     """
 
     __slots__ = ()
