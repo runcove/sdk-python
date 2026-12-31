@@ -28,6 +28,7 @@ class ErrorCode(StrEnum):
     FILE_PATH_DENIED = "file_path_denied"
     FILE_TOO_LARGE = "file_too_large"
     GUEST_AGENT_TOO_OLD = "guest_agent_too_old"
+    GUEST_DATA_NOT_WRITTEN = "guest_data_not_written"
     GUEST_DISK_FULL = "guest_disk_full"
     IDENTITY_INVALID = "identity_invalid"
     IDENTITY_MISSING = "identity_missing"
