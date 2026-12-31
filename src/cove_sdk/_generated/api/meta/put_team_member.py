@@ -111,9 +111,10 @@ def sync_detailed(
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
     role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
-    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
-    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
-    team again. The same role again changes nothing and writes no audit row.
+    has the team's SSH role withdrawn and every VM counted to the team returned to personal; the answer
+    names each VM returned, and in `vms_left` each that still counts to the team because it could not go
+    back yet: Cove goes on trying. Becoming a member or admin again does not count them to the team
+    again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -157,9 +158,10 @@ def sync(
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
     role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
-    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
-    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
-    team again. The same role again changes nothing and writes no audit row.
+    has the team's SSH role withdrawn and every VM counted to the team returned to personal; the answer
+    names each VM returned, and in `vms_left` each that still counts to the team because it could not go
+    back yet: Cove goes on trying. Becoming a member or admin again does not count them to the team
+    again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -198,9 +200,10 @@ async def asyncio_detailed(
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
     role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
-    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
-    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
-    team again. The same role again changes nothing and writes no audit row.
+    has the team's SSH role withdrawn and every VM counted to the team returned to personal; the answer
+    names each VM returned, and in `vms_left` each that still counts to the team because it could not go
+    back yet: Cove goes on trying. Becoming a member or admin again does not count them to the team
+    again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 
@@ -242,9 +245,10 @@ async def asyncio(
     also set `admin` or `member` for a member of their own team (never `viewer`); every other caller
     gets 403 whatever the server's settings. The body `{"role": "admin" | "member" | "viewer"}` sets the
     role. A viewer sees the team's VMs and its quota, and nothing more. A member who becomes a viewer
-    has every VM counted to the team returned to personal and the team's SSH role withdrawn; the answer
-    and the audit row name each VM returned. Becoming a member or admin again does not count them to the
-    team again. The same role again changes nothing and writes no audit row.
+    has the team's SSH role withdrawn and every VM counted to the team returned to personal; the answer
+    names each VM returned, and in `vms_left` each that still counts to the team because it could not go
+    back yet: Cove goes on trying. Becoming a member or admin again does not count them to the team
+    again. The same role again changes nothing and writes no audit row.
 
     Served on every listener, including the external API listener.
 

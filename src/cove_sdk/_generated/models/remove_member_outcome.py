@@ -28,12 +28,16 @@ class RemoveMemberOutcome:
                 team keys they minted. They keep working. Absent from an older server.
             unconfirmed_edges (list[str] | Unset):
             unconfirmed_sessions (list[str] | Unset):
+            vms_left (list[str] | Unset): The names of the person's own VMs that still count to the team. The
+                person is out of it all the same, and Cove goes on trying to give them
+                back. Absent from an older server, which refuses the removal instead.
     """
 
     removed: bool
     team_keys_minted: list[str] | Unset = UNSET
     unconfirmed_edges: list[str] | Unset = UNSET
     unconfirmed_sessions: list[str] | Unset = UNSET
+    vms_left: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +55,10 @@ class RemoveMemberOutcome:
         if not isinstance(self.unconfirmed_sessions, Unset):
             unconfirmed_sessions = self.unconfirmed_sessions
 
+        vms_left: list[str] | Unset = UNSET
+        if not isinstance(self.vms_left, Unset):
+            vms_left = self.vms_left
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -64,6 +72,8 @@ class RemoveMemberOutcome:
             field_dict["unconfirmed_edges"] = unconfirmed_edges
         if unconfirmed_sessions is not UNSET:
             field_dict["unconfirmed_sessions"] = unconfirmed_sessions
+        if vms_left is not UNSET:
+            field_dict["vms_left"] = vms_left
 
         return field_dict
 
@@ -78,11 +88,14 @@ class RemoveMemberOutcome:
 
         unconfirmed_sessions = cast(list[str], d.pop("unconfirmed_sessions", UNSET))
 
+        vms_left = cast(list[str], d.pop("vms_left", UNSET))
+
         remove_member_outcome = cls(
             removed=removed,
             team_keys_minted=team_keys_minted,
             unconfirmed_edges=unconfirmed_edges,
             unconfirmed_sessions=unconfirmed_sessions,
+            vms_left=vms_left,
         )
 
         remove_member_outcome.additional_properties = d

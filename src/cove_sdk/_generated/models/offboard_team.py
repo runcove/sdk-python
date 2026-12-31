@@ -24,12 +24,16 @@ class OffboardTeam:
             and the team has none now (in a dry run: would have none). Offboarding
             is never refused for it, so this names the teams to give a new admin.
             Absent when false.
+        vms_left (list[str] | Unset): The names of the person's own VMs that still count to the team. The
+            person has left it all the same; Cove goes on trying to give them back.
+            Absent when there is none.
     """
 
     ok: bool
     team: str
     error: None | str | Unset = UNSET
     left_without_admin: bool | Unset = UNSET
+    vms_left: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,6 +49,10 @@ class OffboardTeam:
 
         left_without_admin = self.left_without_admin
 
+        vms_left: list[str] | Unset = UNSET
+        if not isinstance(self.vms_left, Unset):
+            vms_left = self.vms_left
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -57,6 +65,8 @@ class OffboardTeam:
             field_dict["error"] = error
         if left_without_admin is not UNSET:
             field_dict["left_without_admin"] = left_without_admin
+        if vms_left is not UNSET:
+            field_dict["vms_left"] = vms_left
 
         return field_dict
 
@@ -78,11 +88,14 @@ class OffboardTeam:
 
         left_without_admin = d.pop("left_without_admin", UNSET)
 
+        vms_left = cast(list[str], d.pop("vms_left", UNSET))
+
         offboard_team = cls(
             ok=ok,
             team=team,
             error=error,
             left_without_admin=left_without_admin,
+            vms_left=vms_left,
         )
 
         offboard_team.additional_properties = d

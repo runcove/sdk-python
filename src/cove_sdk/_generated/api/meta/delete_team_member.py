@@ -93,7 +93,9 @@ def sync_detailed(
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
     member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
-    changes). Returns the fail-loud sweep outcome.
+    changes). The member's own VMs that count to the team go back to them; the answer names in
+    `vms_left` each that still counts to it because it could not go back yet: the member is out all the
+    same, and Cove goes on trying. Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -131,7 +133,9 @@ def sync(
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
     member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
-    changes). Returns the fail-loud sweep outcome.
+    changes). The member's own VMs that count to the team go back to them; the answer names in
+    `vms_left` each that still counts to it because it could not go back yet: the member is out all the
+    same, and Cove goes on trying. Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -164,7 +168,9 @@ async def asyncio_detailed(
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
     member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
-    changes). Returns the fail-loud sweep outcome.
+    changes). The member's own VMs that count to the team go back to them; the answer names in
+    `vms_left` each that still counts to it because it could not go back yet: the member is out all the
+    same, and Cove goes on trying. Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
@@ -200,7 +206,9 @@ async def asyncio(
 
      Admin only. Does not invalidate any team API key the departing member could reach (team-bound, not
     member-bound). With `[teams] member_rights` on, the team's last admin is never removed (422, nothing
-    changes). Returns the fail-loud sweep outcome.
+    changes). The member's own VMs that count to the team go back to them; the answer names in
+    `vms_left` each that still counts to it because it could not go back yet: the member is out all the
+    same, and Cove goes on trying. Returns the fail-loud sweep outcome.
 
     Served on every listener, including the external API listener.
 
