@@ -163,6 +163,12 @@ def sync_detailed(
     nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
     compared, as before: the last change wins.
 
+    A lifetime counts from the VM's creation (or its claim from the pool), not from this call, and a
+    delete-after-stop from its last stop. A rule in `policy` that is over already is not saved, because
+    it would delete the VM with its disk at once: a lifetime shorter than the VM's age, or, on a stopped
+    VM, a wait shorter than the time since the stop, or an immediate delete. It answers 409
+    `expiry_already_over`. To delete the VM, delete it.
+
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
     rather than inventing a second update verb. `POST /api/vms/{name}/ttl-policy` has been removed, not
@@ -219,6 +225,12 @@ def sync(
     nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
     compared, as before: the last change wins.
 
+    A lifetime counts from the VM's creation (or its claim from the pool), not from this call, and a
+    delete-after-stop from its last stop. A rule in `policy` that is over already is not saved, because
+    it would delete the VM with its disk at once: a lifetime shorter than the VM's age, or, on a stopped
+    VM, a wait shorter than the time since the stop, or an immediate delete. It answers 409
+    `expiry_already_over`. To delete the VM, delete it.
+
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
     rather than inventing a second update verb. `POST /api/vms/{name}/ttl-policy` has been removed, not
@@ -269,6 +281,12 @@ async def asyncio_detailed(
     that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
     nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
     compared, as before: the last change wins.
+
+    A lifetime counts from the VM's creation (or its claim from the pool), not from this call, and a
+    delete-after-stop from its last stop. A rule in `policy` that is over already is not saved, because
+    it would delete the VM with its disk at once: a lifetime shorter than the VM's age, or, on a stopped
+    VM, a wait shorter than the time since the stop, or an immediate delete. It answers 409
+    `expiry_already_over`. To delete the VM, delete it.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
@@ -323,6 +341,12 @@ async def asyncio(
     that was shown as `seen_ttl_policy` (`null` for having seen none): if the VM holds another by now,
     nothing is saved and the answer is 409 `expiry_changed`. A request without the field is not
     compared, as before: the last change wins.
+
+    A lifetime counts from the VM's creation (or its claim from the pool), not from this call, and a
+    delete-after-stop from its last stop. A rule in `policy` that is over already is not saved, because
+    it would delete the VM with its disk at once: a lifetime shorter than the VM's age, or, on a stopped
+    VM, a wait shorter than the time since the stop, or an immediate delete. It answers 409
+    `expiry_already_over`. To delete the VM, delete it.
 
     Named `setVmExpiry` rather than `updateTtlPolicy` — the public surface says `expiry` instead of the
     jargon `TTL`, and `set` matches the sibling wire-policy operations (`setVmTag`, `setUserSecret`)
