@@ -133,11 +133,12 @@ def sync_detailed(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
-    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
-    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
-    stays), and the secrets they set on a team, project or VM. The response lists every table with the
-    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames, moves of VMs to another host and share
+    withdrawals still waiting on Warpgate that they asked for, offboardings they ran), deleted VMs of a
+    service key that were charged to them, the service keys that were bound to them (a key name is never
+    re-bound, so its binding stays), and the secrets they set on a team, project or VM. The response
+    lists every table with the rows deleted (or, in a dry run, that would be) and says what is left in
+    place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -236,11 +237,12 @@ def sync(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
-    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
-    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
-    stays), and the secrets they set on a team, project or VM. The response lists every table with the
-    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames, moves of VMs to another host and share
+    withdrawals still waiting on Warpgate that they asked for, offboardings they ran), deleted VMs of a
+    service key that were charged to them, the service keys that were bound to them (a key name is never
+    re-bound, so its binding stays), and the secrets they set on a team, project or VM. The response
+    lists every table with the rows deleted (or, in a dry run, that would be) and says what is left in
+    place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -334,11 +336,12 @@ async def asyncio_detailed(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
-    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
-    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
-    stays), and the secrets they set on a team, project or VM. The response lists every table with the
-    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames, moves of VMs to another host and share
+    withdrawals still waiting on Warpgate that they asked for, offboardings they ran), deleted VMs of a
+    service key that were charged to them, the service keys that were bound to them (a key name is never
+    re-bound, so its binding stays), and the secrets they set on a team, project or VM. The response
+    lists every table with the rows deleted (or, in a dry run, that would be) and says what is left in
+    place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected
@@ -435,11 +438,12 @@ async def asyncio(
     record that belongs to someone else or to a team, so it does not remove the person's name
     everywhere: the audit log stays, and so does their name as the actor on other people's and teams'
     records (teams they created, people they added to a team or project, shares they granted, quota
-    overrides, tags and desktop switches they set, VM renames and share withdrawals still waiting on
-    Warpgate that they asked for, offboardings they ran), deleted VMs of a service key that were charged
-    to them, the service keys that were bound to them (a key name is never re-bound, so its binding
-    stays), and the secrets they set on a team, project or VM. The response lists every table with the
-    rows deleted (or, in a dry run, that would be) and says what is left in place (`left_in_place`).
+    overrides, tags and desktop switches they set, VM renames, moves of VMs to another host and share
+    withdrawals still waiting on Warpgate that they asked for, offboardings they ran), deleted VMs of a
+    service key that were charged to them, the service keys that were bound to them (a key name is never
+    re-bound, so its binding stays), and the secrets they set on a team, project or VM. The response
+    lists every table with the rows deleted (or, in a dry run, that would be) and says what is left in
+    place (`left_in_place`).
 
     Refused (422 `validation_failed`, nothing changed) unless the person is offboarded and nothing of
     theirs is live: no VM they own or are charged for, no active API key, live share to them, connected

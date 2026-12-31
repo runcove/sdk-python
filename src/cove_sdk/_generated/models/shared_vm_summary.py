@@ -84,9 +84,12 @@ class SharedVmSummary:
                 daemons. Also `null` while the VM is hibernated or failed: Cove doesn't
                 delete it then. If its lifetime has ended, it is deleted soon after it
                 wakes or is recovered.
-            stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
-                (its power was cut before it had finished shutting down). Absent when
-                there is nothing to say and from older servers.
+            stopped_because (None | str | Unset): What a person should know about how the VM stopped, as one or more
+                sentences
+                to read: why Cove itself stopped it when nobody asked for the stop (for
+                example, the program that serves the VM's disk failed), or that its power was
+                cut before it had finished shutting down. Sent only for a stopped VM, and only
+                when there is something to say; absent otherwise and from older servers.
     """
 
     image: str

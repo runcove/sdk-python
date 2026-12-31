@@ -26,6 +26,11 @@ NOT_YET_WRAPPED: frozenset[str] = frozenset(
         # The trust-policy and VM self-token operations are served on the bearer listener but not yet wrapped by
         # the SDK: each needs a method in both clients, generated types and tests, which is a pull request of its own.
         "deleteTrustPolicy",
+        # Moving a VM to another host is not for production yet: the methods that wrap it, in both clients, come
+        # when it is.
+        "cancelVmMove",
+        "listVmMoves",
+        "moveVm",
         "getVmSelfToken",
         # The force stop: the method that wraps it, in both clients, comes in a pull request of its own.
         "forceStopVm",

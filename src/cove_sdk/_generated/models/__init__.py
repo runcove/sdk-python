@@ -169,6 +169,10 @@ from .invalid_vm_name_body import InvalidVmNameBody
 from .key_summary import KeySummary
 from .ksm_stats import KsmStats
 from .local_status import LocalStatus
+from .move_ends import MoveEnds
+from .move_open_invites import MoveOpenInvites
+from .move_vm_request import MoveVmRequest
+from .move_vm_response import MoveVmResponse
 from .new_ssh_key import NewSshKey
 from .oci_cache_entry import OciCacheEntry
 from .offboard_api_key import OffboardApiKey
@@ -200,6 +204,7 @@ from .offer_vm_owner_request import OfferVmOwnerRequest
 from .old_sign_in import OldSignIn
 from .old_sign_ins import OldSignIns
 from .open_end import OpenEnd
+from .open_vm_move import OpenVmMove
 from .owner_accept_dto import OwnerAcceptDto
 from .owner_offer_detail_dto import OwnerOfferDetailDto
 from .owner_offer_dto import OwnerOfferDto
@@ -535,6 +540,10 @@ __all__ = (
     "KeySummary",
     "KsmStats",
     "LocalStatus",
+    "MoveEnds",
+    "MoveOpenInvites",
+    "MoveVmRequest",
+    "MoveVmResponse",
     "NewSshKey",
     "OciCacheEntry",
     "OffboardApiKey",
@@ -566,6 +575,7 @@ __all__ = (
     "OldSignIn",
     "OldSignIns",
     "OpenEnd",
+    "OpenVmMove",
     "OwnerAcceptDto",
     "OwnerOfferDetailDto",
     "OwnerOfferDto",

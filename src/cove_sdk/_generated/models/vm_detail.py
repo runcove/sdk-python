@@ -159,9 +159,12 @@ class VmDetail:
                 Plain strings, not a closed set: an owner holds every permission, so
                 a permission a newer server adds reaches every owner's client. Skip a
                 name you do not know rather than fail to read the VM.
-            stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
-                (its power was cut before it had finished shutting down). Absent when
-                there is nothing to say and from older servers.
+            stopped_because (None | str | Unset): What a person should know about how the VM stopped, as one or more
+                sentences
+                to read: why Cove itself stopped it when nobody asked for the stop (for
+                example, the program that serves the VM's disk failed), or that its power was
+                cut before it had finished shutting down. Sent only for a stopped VM, and only
+                when there is something to say; absent otherwise and from older servers.
             tags (VmDetailTags | Unset):
             ttl_policy (TtlPolicy | Unset): Per-VM TTL policy bundle. Both knobs default to "off" (`Never` / `None`);
                 pool defaults and CLI flags merge into this on create.

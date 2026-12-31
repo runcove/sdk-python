@@ -95,9 +95,12 @@ class VmSummary:
             `0` when unshared or on legacy daemons; the owned-VM
             list row renders a "shared" badge when `> 0`. `#[serde(default)]` so
             older daemons deserialize cleanly.
-        stopped_because (None | str | Unset): What a person should know about how the VM was stopped, in sentences
-            (its power was cut before it had finished shutting down). Absent when
-            there is nothing to say and from older servers.
+        stopped_because (None | str | Unset): What a person should know about how the VM stopped, as one or more
+            sentences
+            to read: why Cove itself stopped it when nobody asked for the stop (for
+            example, the program that serves the VM's disk failed), or that its power was
+            cut before it had finished shutting down. Sent only for a stopped VM, and only
+            when there is something to say; absent otherwise and from older servers.
         tags (VmSummaryTags | Unset): Tags on this VM. Absent on legacy daemons → empty map.
         team (None | str | Unset): The name of the team a VM of `?include=team` is attributed to, when the
             caller is a live member of it (`reach` is `team`, or `yours` for the

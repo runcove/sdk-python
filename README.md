@@ -536,9 +536,9 @@ received, never re-serialised JSON.
 ## What is covered
 
 Both clients have a method for every operation the external bearer listener serves, except the
-15 operations in `tests/coverage_allowlist.py` that no method wraps yet: `listMyConnectedApps`, `getMyStatus`,
+18 operations in `tests/coverage_allowlist.py` that no method wraps yet: `listMyConnectedApps`, `getMyStatus`,
 `deleteTeamAdmin`, `putTeamAdmin`, `putTeamMember`, `listTeamActivity`, `deleteTrustPolicy`, `getVmSelfToken`, `forceStopVm`, `listTrustPolicies`,
-`putTrustPolicy`, `setVmSelfToken`, `testTrustPolicy`, `getVmDesktop` and `setVmDesktop`.
+`putTrustPolicy`, `setVmSelfToken`, `testTrustPolicy`, `getVmDesktop`, `setVmDesktop`, `moveVm`, `cancelVmMove` and `listVmMoves`.
 `tests/test_unit_coverage.py` fails when an operation
 is added to the contract without a method or an allowlist entry. Operations the bearer listener
 does not serve have no method.
