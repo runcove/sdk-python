@@ -400,6 +400,9 @@ def sync_detailed(
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
 
+    A `Hibernated` VM whose maximum lifetime is over is not woken, since Cove would delete it within
+    about a minute: 409 `invalid_state_transition`. Set a longer lifetime, or none, and wake it then.
+
     Waking a `Stopped` VM from a named disk-only checkpoint is the in-place disk rollback: there is no
     separate rollback call. Naming an older checkpoint on a `Hibernated` VM rolls back its disk and
     memory too, and either way the current disk is discarded, not kept. The name `restore` is reserved
@@ -480,6 +483,9 @@ def sync(
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
 
+    A `Hibernated` VM whose maximum lifetime is over is not woken, since Cove would delete it within
+    about a minute: 409 `invalid_state_transition`. Set a longer lifetime, or none, and wake it then.
+
     Waking a `Stopped` VM from a named disk-only checkpoint is the in-place disk rollback: there is no
     separate rollback call. Naming an older checkpoint on a `Hibernated` VM rolls back its disk and
     memory too, and either way the current disk is discarded, not kept. The name `restore` is reserved
@@ -553,6 +559,9 @@ async def asyncio_detailed(
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
+
+    A `Hibernated` VM whose maximum lifetime is over is not woken, since Cove would delete it within
+    about a minute: 409 `invalid_state_transition`. Set a longer lifetime, or none, and wake it then.
 
     Waking a `Stopped` VM from a named disk-only checkpoint is the in-place disk rollback: there is no
     separate rollback call. Naming an older checkpoint on a `Hibernated` VM rolls back its disk and
@@ -631,6 +640,9 @@ async def asyncio(
 
     A VM whose owner is disabled (offboarded) is woken only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes.
+
+    A `Hibernated` VM whose maximum lifetime is over is not woken, since Cove would delete it within
+    about a minute: 409 `invalid_state_transition`. Set a longer lifetime, or none, and wake it then.
 
     Waking a `Stopped` VM from a named disk-only checkpoint is the in-place disk rollback: there is no
     separate rollback call. Naming an older checkpoint on a `Hibernated` VM rolls back its disk and

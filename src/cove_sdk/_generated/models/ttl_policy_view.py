@@ -32,7 +32,7 @@ class TtlPolicyView:
         max_life_expires_in_secs (int | None | Unset): Seconds until the `max_lifetime_secs` cap expires; `None` if
             disabled, and
             while the VM is hibernated or failed: Cove doesn't delete it then. If the
-            cap has passed, it is deleted soon after it wakes or is recovered.
+            cap has passed, Cove refuses to wake or recover it until the cap is raised or removed.
         stopped_for_secs (int | None | Unset): How many seconds of a delete-after-stop the VM has used, by the same
             rule. Present only while the VM is stopped by a stop that counts for it.
     """
