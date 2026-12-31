@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.local_status import LocalStatus
+    from ..models.open_end import OpenEnd
     from ..models.pool_status import PoolStatus
     from ..models.system_status_features import SystemStatusFeatures
     from ..models.user_status import UserStatus
@@ -36,6 +37,11 @@ class SystemStatus:
             under `[features]` in cove.toml, and whether it is on. Absent when the
             server has none, and from older servers.
         local (LocalStatus | None | Unset):
+        open_ends (list[OpenEnd] | None | Unset): What changes that took access to a VM away ended, and what is still
+            not
+            confirmed as ended 10 minutes later, the oldest first. `null` when it
+            couldn't be read, which is not the same as empty; absent from older
+            servers.
         users (list[UserStatus] | Unset):
     """
 
@@ -49,6 +55,7 @@ class SystemStatus:
     tap_devices: int
     features: SystemStatusFeatures | Unset = UNSET
     local: LocalStatus | None | Unset = UNSET
+    open_ends: list[OpenEnd] | None | Unset = UNSET
     users: list[UserStatus] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -86,6 +93,18 @@ class SystemStatus:
         else:
             local = self.local
 
+        open_ends: list[dict[str, Any]] | None | Unset
+        if isinstance(self.open_ends, Unset):
+            open_ends = UNSET
+        elif isinstance(self.open_ends, list):
+            open_ends = []
+            for open_ends_type_0_item_data in self.open_ends:
+                open_ends_type_0_item = open_ends_type_0_item_data.to_dict()
+                open_ends.append(open_ends_type_0_item)
+
+        else:
+            open_ends = self.open_ends
+
         users: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.users, Unset):
             users = []
@@ -111,6 +130,8 @@ class SystemStatus:
             field_dict["features"] = features
         if local is not UNSET:
             field_dict["local"] = local
+        if open_ends is not UNSET:
+            field_dict["open_ends"] = open_ends
         if users is not UNSET:
             field_dict["users"] = users
 
@@ -119,6 +140,7 @@ class SystemStatus:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_status import LocalStatus
+        from ..models.open_end import OpenEnd
         from ..models.pool_status import PoolStatus
         from ..models.system_status_features import (
             SystemStatusFeatures,
@@ -171,6 +193,30 @@ class SystemStatus:
 
         local = _parse_local(d.pop("local", UNSET))
 
+        def _parse_open_ends(data: object) -> list[OpenEnd] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                open_ends_type_0 = []
+                _open_ends_type_0 = data
+                for open_ends_type_0_item_data in _open_ends_type_0:
+                    open_ends_type_0_item = OpenEnd.from_dict(
+                        open_ends_type_0_item_data
+                    )
+
+                    open_ends_type_0.append(open_ends_type_0_item)
+
+                return open_ends_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[OpenEnd] | None | Unset, data)
+
+        open_ends = _parse_open_ends(d.pop("open_ends", UNSET))
+
         _users = d.pop("users", UNSET)
         users: list[UserStatus] | Unset = UNSET
         if _users is not UNSET:
@@ -191,6 +237,7 @@ class SystemStatus:
             tap_devices=tap_devices,
             features=features,
             local=local,
+            open_ends=open_ends,
             users=users,
         )
 

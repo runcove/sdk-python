@@ -197,6 +197,7 @@ from .offboard_warpgate_user import OffboardWarpgateUser
 from .offboard_warpgate_user_outcome import OffboardWarpgateUserOutcome
 from .offboard_webhook import OffboardWebhook
 from .offer_vm_owner_request import OfferVmOwnerRequest
+from .open_end import OpenEnd
 from .owner_accept_dto import OwnerAcceptDto
 from .owner_offer_detail_dto import OwnerOfferDetailDto
 from .owner_offer_dto import OwnerOfferDto
@@ -560,6 +561,7 @@ __all__ = (
     "OffboardWarpgateUserOutcome",
     "OffboardWebhook",
     "OfferVmOwnerRequest",
+    "OpenEnd",
     "OwnerAcceptDto",
     "OwnerOfferDetailDto",
     "OwnerOfferDto",
