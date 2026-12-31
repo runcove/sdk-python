@@ -19,7 +19,7 @@ class YourCoveLight:
 
     Attributes:
         id (str):
-        name (str): What a person calls it: "Reaching your VMs".
+        name (str): What a person calls it: "VM network".
         read_at (datetime.datetime): When what this light says was read.
         says (str): One of cove's own sentences, word for word. Where it names VMs it holds
             `{vms}`, and `vms` has the names, so nobody looks for one in a text.
