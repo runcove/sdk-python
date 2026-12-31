@@ -121,6 +121,10 @@ def sync_detailed(
     missing in the setting of a host, that has no such setting itself, or that has not said its range:
     the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
     apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
+    - `disk_numbers_kept` — the ids of the VMs whose old disk keeps its device number, because cove
+    could not finish giving it back; it tries again by itself, and the log of the VM's `cove-blk-free@`
+    service says why. `null` for a key without `admin:vms:read`, and while `disk_numbers_unread` says
+    why it cannot be told.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -196,6 +200,10 @@ def sync(
     missing in the setting of a host, that has no such setting itself, or that has not said its range:
     the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
     apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
+    - `disk_numbers_kept` — the ids of the VMs whose old disk keeps its device number, because cove
+    could not finish giving it back; it tries again by itself, and the log of the VM's `cove-blk-free@`
+    service says why. `null` for a key without `admin:vms:read`, and while `disk_numbers_unread` says
+    why it cannot be told.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -267,6 +275,10 @@ async def asyncio_detailed(
     missing in the setting of a host, that has no such setting itself, or that has not said its range:
     the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
     apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
+    - `disk_numbers_kept` — the ids of the VMs whose old disk keeps its device number, because cove
+    could not finish giving it back; it tries again by itself, and the log of the VM's `cove-blk-free@`
+    service says why. `null` for a key without `admin:vms:read`, and while `disk_numbers_unread` says
+    why it cannot be told.
 
     Counters that say `this process` reset when the daemon restarts.
 
@@ -340,6 +352,10 @@ async def asyncio(
     missing in the setting of a host, that has no such setting itself, or that has not said its range:
     the `host`, the `level` (`error` for one of the first two that has VMs, which are then not kept
     apart from the VMs of another host, else `warning`) and in `detail` the line to add and where.
+    - `disk_numbers_kept` — the ids of the VMs whose old disk keeps its device number, because cove
+    could not finish giving it back; it tries again by itself, and the log of the VM's `cove-blk-free@`
+    service says why. `null` for a key without `admin:vms:read`, and while `disk_numbers_unread` says
+    why it cannot be told.
 
     Counters that say `this process` reset when the daemon restarts.
 

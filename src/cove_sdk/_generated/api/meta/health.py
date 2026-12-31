@@ -86,6 +86,11 @@ def sync_detailed(
     `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
     predate it.
 
+    `disk_numbers_kept` is set while the old disks of so many VMs keep their device number, because cove
+    could not finish giving them back. It tries again by itself, `status` stays `ok`, and no other VM is
+    held up. The administrators' host state names the VMs. It is absent when there is none, when that
+    cannot be told (the host state says so), and from servers that predate it.
+
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
     the ports that keep it off, `reason` says why) or `not_applicable`. `status` stays `ok`. It is
@@ -160,6 +165,11 @@ def sync(
     `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
     predate it.
 
+    `disk_numbers_kept` is set while the old disks of so many VMs keep their device number, because cove
+    could not finish giving them back. It tries again by itself, `status` stays `ok`, and no other VM is
+    held up. The administrators' host state names the VMs. It is absent when there is none, when that
+    cannot be told (the host state says so), and from servers that predate it.
+
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
     the ports that keep it off, `reason` says why) or `not_applicable`. `status` stays `ok`. It is
@@ -229,6 +239,11 @@ async def asyncio_detailed(
     daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
     `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
     predate it.
+
+    `disk_numbers_kept` is set while the old disks of so many VMs keep their device number, because cove
+    could not finish giving them back. It tries again by itself, `status` stays `ok`, and no other VM is
+    held up. The administrators' host state names the VMs. It is absent when there is none, when that
+    cannot be told (the host state says so), and from servers that predate it.
 
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names
@@ -301,6 +316,11 @@ async def asyncio(
     daemon's log says why, and it tries again every minute. VMs run all the same and `status` stays
     `ok`. It is absent while the limit is in force, on a host without one (macOS), and from servers that
     predate it.
+
+    `disk_numbers_kept` is set while the old disks of so many VMs keep their device number, because cove
+    could not finish giving them back. It tries again by itself, `status` stays `ok`, and no other VM is
+    held up. The administrators' host state names the VMs. It is absent when there is none, when that
+    cannot be told (the host state says so), and from servers that predate it.
 
     `unknown_port_drop` says whether frames from ports on this daemon's bridge that are neither
     registered nor in `[network] trusted_ports` are dropped: its `state` is `on`, `off` (`ports` names

@@ -28,7 +28,7 @@ class OpenVmMove:
         vm_name (str):
         last_error (None | str | Unset): Why the move stopped at this step. Absent when nothing has failed there.
         what_to_do (None | str | Unset): What an administrator can do about the move, as a sentence. Absent
-            while it runs.
+            while a move that does not hibernate the VM runs.
     """
 
     from_: str

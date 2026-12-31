@@ -32,6 +32,11 @@ class HealthResponse:
             (`[network] max_connections_per_vm`) is not in force; the daemon's log
             says why. Its VMs run all the same, and `status` stays `ok`. Absent
             otherwise, and from servers that predate the field.
+        disk_numbers_kept (int | None | Unset): How many VMs' old disks keep their device number, because cove's root
+            step
+            could not finish giving them back. It tries again by itself; the log of its `cove-blk-free@` service says why.
+            `status` stays `ok`. Absent when there is none, and from servers that
+            predate the field.
         egress_enforcing (bool | None | Unset): `true` while this daemon's config asks for egress enforcement
             (`[network.egress] enforce`), which is in progress and for a test host
             only. Absent when it does not, and from servers that predate the field.
@@ -66,6 +71,7 @@ class HealthResponse:
     api_version: int | Unset = UNSET
     build_info: BuildInfo | None | Unset = UNSET
     connection_limit_off: None | str | Unset = UNSET
+    disk_numbers_kept: int | None | Unset = UNSET
     egress_enforcing: bool | None | Unset = UNSET
     egress_unenforced: None | str | Unset = UNSET
     instance: None | str | Unset = UNSET
@@ -107,6 +113,12 @@ class HealthResponse:
             connection_limit_off = UNSET
         else:
             connection_limit_off = self.connection_limit_off
+
+        disk_numbers_kept: int | None | Unset
+        if isinstance(self.disk_numbers_kept, Unset):
+            disk_numbers_kept = UNSET
+        else:
+            disk_numbers_kept = self.disk_numbers_kept
 
         egress_enforcing: bool | None | Unset
         if isinstance(self.egress_enforcing, Unset):
@@ -174,6 +186,8 @@ class HealthResponse:
             field_dict["build_info"] = build_info
         if connection_limit_off is not UNSET:
             field_dict["connection_limit_off"] = connection_limit_off
+        if disk_numbers_kept is not UNSET:
+            field_dict["disk_numbers_kept"] = disk_numbers_kept
         if egress_enforcing is not UNSET:
             field_dict["egress_enforcing"] = egress_enforcing
         if egress_unenforced is not UNSET:
@@ -241,6 +255,15 @@ class HealthResponse:
         connection_limit_off = _parse_connection_limit_off(
             d.pop("connection_limit_off", UNSET)
         )
+
+        def _parse_disk_numbers_kept(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        disk_numbers_kept = _parse_disk_numbers_kept(d.pop("disk_numbers_kept", UNSET))
 
         def _parse_egress_enforcing(data: object) -> bool | None | Unset:
             if data is None:
@@ -333,6 +356,7 @@ class HealthResponse:
             api_version=api_version,
             build_info=build_info,
             connection_limit_off=connection_limit_off,
+            disk_numbers_kept=disk_numbers_kept,
             egress_enforcing=egress_enforcing,
             egress_unenforced=egress_unenforced,
             instance=instance,

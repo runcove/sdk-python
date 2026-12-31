@@ -89,9 +89,10 @@ def sync_detailed(
 
      Moves a `failed` VM to `stopped`, so `POST /api/vms/{name}/start` can boot it again from its disk. A
     daemon restart keeps a failed VM's disk for this. Refused with **409** when the VM is not failed, is
-    an unclaimed pool member, its hypervisor process may still be running, or its disk is missing
-    (delete it instead). A VM whose address was released when it failed is given a new one. The recovery
-    does not start the VM's delete-on-stop rule; its expiry still applies.
+    an unclaimed pool member, its hypervisor process may still be running, its disk is missing (delete
+    it instead), or its saved memory came from another server and has not been used yet. A VM whose
+    address was released when it failed is given a new one. The recovery does not start the VM's delete-
+    on-stop rule; its expiry still applies.
 
     Args:
         name (str):
@@ -124,9 +125,10 @@ def sync(
 
      Moves a `failed` VM to `stopped`, so `POST /api/vms/{name}/start` can boot it again from its disk. A
     daemon restart keeps a failed VM's disk for this. Refused with **409** when the VM is not failed, is
-    an unclaimed pool member, its hypervisor process may still be running, or its disk is missing
-    (delete it instead). A VM whose address was released when it failed is given a new one. The recovery
-    does not start the VM's delete-on-stop rule; its expiry still applies.
+    an unclaimed pool member, its hypervisor process may still be running, its disk is missing (delete
+    it instead), or its saved memory came from another server and has not been used yet. A VM whose
+    address was released when it failed is given a new one. The recovery does not start the VM's delete-
+    on-stop rule; its expiry still applies.
 
     Args:
         name (str):
@@ -154,9 +156,10 @@ async def asyncio_detailed(
 
      Moves a `failed` VM to `stopped`, so `POST /api/vms/{name}/start` can boot it again from its disk. A
     daemon restart keeps a failed VM's disk for this. Refused with **409** when the VM is not failed, is
-    an unclaimed pool member, its hypervisor process may still be running, or its disk is missing
-    (delete it instead). A VM whose address was released when it failed is given a new one. The recovery
-    does not start the VM's delete-on-stop rule; its expiry still applies.
+    an unclaimed pool member, its hypervisor process may still be running, its disk is missing (delete
+    it instead), or its saved memory came from another server and has not been used yet. A VM whose
+    address was released when it failed is given a new one. The recovery does not start the VM's delete-
+    on-stop rule; its expiry still applies.
 
     Args:
         name (str):
@@ -187,9 +190,10 @@ async def asyncio(
 
      Moves a `failed` VM to `stopped`, so `POST /api/vms/{name}/start` can boot it again from its disk. A
     daemon restart keeps a failed VM's disk for this. Refused with **409** when the VM is not failed, is
-    an unclaimed pool member, its hypervisor process may still be running, or its disk is missing
-    (delete it instead). A VM whose address was released when it failed is given a new one. The recovery
-    does not start the VM's delete-on-stop rule; its expiry still applies.
+    an unclaimed pool member, its hypervisor process may still be running, its disk is missing (delete
+    it instead), or its saved memory came from another server and has not been used yet. A VM whose
+    address was released when it failed is given a new one. The recovery does not start the VM's delete-
+    on-stop rule; its expiry still applies.
 
     Args:
         name (str):

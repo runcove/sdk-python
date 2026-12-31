@@ -20,10 +20,13 @@ class MoveVmRequest:
             to (str): The host to move the VM to: a worker's `host_name`, or `local` for the
                 control host.
             dry_run (bool | Unset): Report what the move would do and change nothing.
+            hibernate (bool | Unset): The VM may run: it hibernates, moves and wakes on the new host, and its
+                programs go on. It gets a new address. Without this only a stopped VM is
+                moved. Send it with the dry run too, and again to go on with such a move.
             seen (None | str | Unset): The `seen` of the dry run whose list the person was shown. A start that
                 ends something is refused without it, and when the list has changed
                 since. Going on with a move that has started needs none.
-            skip_unread_activity (bool | Unset): Go on when the old host does not answer about its activity log. What
+            skip_unread_activity (bool | Unset): Go on when the old host's activity log cannot be read to its end. What
                 that log still held about the VM and this server had not read, deletes
                 included, is then lost for good. A log that can be read is read as
                 ever, and a dry run ignores this.
@@ -31,6 +34,7 @@ class MoveVmRequest:
 
     to: str
     dry_run: bool | Unset = UNSET
+    hibernate: bool | Unset = UNSET
     seen: None | str | Unset = UNSET
     skip_unread_activity: bool | Unset = UNSET
 
@@ -38,6 +42,8 @@ class MoveVmRequest:
         to = self.to
 
         dry_run = self.dry_run
+
+        hibernate = self.hibernate
 
         seen: None | str | Unset
         if isinstance(self.seen, Unset):
@@ -56,6 +62,8 @@ class MoveVmRequest:
         )
         if dry_run is not UNSET:
             field_dict["dry_run"] = dry_run
+        if hibernate is not UNSET:
+            field_dict["hibernate"] = hibernate
         if seen is not UNSET:
             field_dict["seen"] = seen
         if skip_unread_activity is not UNSET:
@@ -69,6 +77,8 @@ class MoveVmRequest:
         to = d.pop("to")
 
         dry_run = d.pop("dry_run", UNSET)
+
+        hibernate = d.pop("hibernate", UNSET)
 
         def _parse_seen(data: object) -> None | str | Unset:
             if data is None:
@@ -84,6 +94,7 @@ class MoveVmRequest:
         move_vm_request = cls(
             to=to,
             dry_run=dry_run,
+            hibernate=hibernate,
             seen=seen,
             skip_unread_activity=skip_unread_activity,
         )
