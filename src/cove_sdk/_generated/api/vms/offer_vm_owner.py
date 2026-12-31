@@ -110,7 +110,9 @@ def sync_detailed(
 
      Offers a VM that a person owns and that is attributed to a team to another current member of that
     team. Nothing changes hands until the recipient accepts (`POST /api/vms/{name}/owner-offer/accept`):
-    the new owner's user-scope secrets reach the VM, and everyone who can reach it, so they must agree.
+    the new owner's own secrets and those of all their teams are delivered to the VM, readable by
+    everyone who can get into it, so they must agree. What is on the VM's disk stays there (files, sign-
+    ins of programs, keys, shell history): Cove removes only the secrets it put there.
 
     The VM's owner, a fleet administrator or an admin of the VM's team may offer it, as a person (a
     session, or a personal API key that is not a connected app) with the `access:write` scope; a team
@@ -157,7 +159,9 @@ def sync(
 
      Offers a VM that a person owns and that is attributed to a team to another current member of that
     team. Nothing changes hands until the recipient accepts (`POST /api/vms/{name}/owner-offer/accept`):
-    the new owner's user-scope secrets reach the VM, and everyone who can reach it, so they must agree.
+    the new owner's own secrets and those of all their teams are delivered to the VM, readable by
+    everyone who can get into it, so they must agree. What is on the VM's disk stays there (files, sign-
+    ins of programs, keys, shell history): Cove removes only the secrets it put there.
 
     The VM's owner, a fleet administrator or an admin of the VM's team may offer it, as a person (a
     session, or a personal API key that is not a connected app) with the `access:write` scope; a team
@@ -199,7 +203,9 @@ async def asyncio_detailed(
 
      Offers a VM that a person owns and that is attributed to a team to another current member of that
     team. Nothing changes hands until the recipient accepts (`POST /api/vms/{name}/owner-offer/accept`):
-    the new owner's user-scope secrets reach the VM, and everyone who can reach it, so they must agree.
+    the new owner's own secrets and those of all their teams are delivered to the VM, readable by
+    everyone who can get into it, so they must agree. What is on the VM's disk stays there (files, sign-
+    ins of programs, keys, shell history): Cove removes only the secrets it put there.
 
     The VM's owner, a fleet administrator or an admin of the VM's team may offer it, as a person (a
     session, or a personal API key that is not a connected app) with the `access:write` scope; a team
@@ -244,7 +250,9 @@ async def asyncio(
 
      Offers a VM that a person owns and that is attributed to a team to another current member of that
     team. Nothing changes hands until the recipient accepts (`POST /api/vms/{name}/owner-offer/accept`):
-    the new owner's user-scope secrets reach the VM, and everyone who can reach it, so they must agree.
+    the new owner's own secrets and those of all their teams are delivered to the VM, readable by
+    everyone who can get into it, so they must agree. What is on the VM's disk stays there (files, sign-
+    ins of programs, keys, shell history): Cove removes only the secrets it put there.
 
     The VM's owner, a fleet administrator or an admin of the VM's team may offer it, as a person (a
     session, or a personal API key that is not a connected app) with the `access:write` scope; a team

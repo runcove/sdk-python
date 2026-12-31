@@ -32,7 +32,7 @@ class WebhookSubscription:
             created_at (datetime.datetime):
             events (list[str]): Sorted event-kind strings the subscription matches (exact-match
                 dispatch, e.g. `"vm.stopped"`). The kinds never sent to a webhook (`keys.*` and
-                `warpgate.statement_pin` and `warpgate.session_statement`) are rejected at creation.
+                `warpgate.statement_pin`, `warpgate.session_statement` and `vm.owner_secrets_removal`) are rejected at creation.
                 Every event it gets now: those of its `event_groups` are written out.
             id (UUID): UUID v7, internal row identity.
             owner_username (str):

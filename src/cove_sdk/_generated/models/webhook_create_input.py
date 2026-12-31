@@ -31,7 +31,7 @@ class WebhookCreateInput:
             a later version of Cove is sent as well.
         events (list[str] | Unset): Event kind strings to subscribe to. `"server"` scope is scanned for
             exact-match strings (e.g. `"vm.stopped"`); the kinds never sent to a webhook
-            (`keys.*`, `warpgate.statement_pin` and `warpgate.session_statement`) are rejected.
+            (`keys.*`, `warpgate.statement_pin`, `warpgate.session_statement` and `vm.owner_secrets_removal`) are rejected.
             May be left out when `event_groups` names a group.
         tag_filter (None | TagFilter | Unset):
         vm_id (None | Unset | UUID): Required when `scope == "vm"`; caller must own the VM.

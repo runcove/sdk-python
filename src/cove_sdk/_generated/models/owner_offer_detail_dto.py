@@ -18,8 +18,8 @@ T = TypeVar("T", bound="OwnerOfferDetailDto")
 @_attrs_define
 class OwnerOfferDetailDto:
     """What `GET /api/vms/{name}/owner-offer` answers for the recipient: the
-    offer, and who still reaches the VM once it is theirs, so they know where
-    their user-scope secrets will land.
+    offer, and who still reaches the VM once it is theirs, so they know who
+    will be able to read their own secrets and those of all their teams.
 
         Attributes:
             offer (OwnerOfferDto): A pending offer of a team VM to another member of its team: nothing has

@@ -101,11 +101,12 @@ def sync_detailed(
     VM is still in it and still its offerer's, the offerer may still offer it and the offer has not run
     out; an offer that fails one lapses (404).
 
-    The VM's secrets are delivered again: the previous owner's user-scope secrets leave the guest, then
-    the new owner's arrive; a re-delivery that fails after the wipe leaves the guest with no user-scope
-    secrets, and one whose wipe fails leaves the previous owner's secrets in the guest; either is
-    retried at its next lifecycle event. The answer lists everyone who can still SSH or exec into the
-    VM, and the outcome of the re-delivery.
+    The VM's secrets are delivered again: the previous owner's own secrets and those of their other
+    teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
+    `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
+    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
+    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
+    into the VM, and the outcome of the re-delivery.
 
     Args:
         name (str):
@@ -143,11 +144,12 @@ def sync(
     VM is still in it and still its offerer's, the offerer may still offer it and the offer has not run
     out; an offer that fails one lapses (404).
 
-    The VM's secrets are delivered again: the previous owner's user-scope secrets leave the guest, then
-    the new owner's arrive; a re-delivery that fails after the wipe leaves the guest with no user-scope
-    secrets, and one whose wipe fails leaves the previous owner's secrets in the guest; either is
-    retried at its next lifecycle event. The answer lists everyone who can still SSH or exec into the
-    VM, and the outcome of the re-delivery.
+    The VM's secrets are delivered again: the previous owner's own secrets and those of their other
+    teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
+    `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
+    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
+    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
+    into the VM, and the outcome of the re-delivery.
 
     Args:
         name (str):
@@ -180,11 +182,12 @@ async def asyncio_detailed(
     VM is still in it and still its offerer's, the offerer may still offer it and the offer has not run
     out; an offer that fails one lapses (404).
 
-    The VM's secrets are delivered again: the previous owner's user-scope secrets leave the guest, then
-    the new owner's arrive; a re-delivery that fails after the wipe leaves the guest with no user-scope
-    secrets, and one whose wipe fails leaves the previous owner's secrets in the guest; either is
-    retried at its next lifecycle event. The answer lists everyone who can still SSH or exec into the
-    VM, and the outcome of the re-delivery.
+    The VM's secrets are delivered again: the previous owner's own secrets and those of their other
+    teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
+    `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
+    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
+    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
+    into the VM, and the outcome of the re-delivery.
 
     Args:
         name (str):
@@ -220,11 +223,12 @@ async def asyncio(
     VM is still in it and still its offerer's, the offerer may still offer it and the offer has not run
     out; an offer that fails one lapses (404).
 
-    The VM's secrets are delivered again: the previous owner's user-scope secrets leave the guest, then
-    the new owner's arrive; a re-delivery that fails after the wipe leaves the guest with no user-scope
-    secrets, and one whose wipe fails leaves the previous owner's secrets in the guest; either is
-    retried at its next lifecycle event. The answer lists everyone who can still SSH or exec into the
-    VM, and the outcome of the re-delivery.
+    The VM's secrets are delivered again: the previous owner's own secrets and those of their other
+    teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
+    `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
+    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
+    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
+    into the VM, and the outcome of the re-delivery.
 
     Args:
         name (str):

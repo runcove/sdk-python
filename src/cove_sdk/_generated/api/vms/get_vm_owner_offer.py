@@ -86,9 +86,9 @@ def sync_detailed(
 
      The pending offer of the VM, and everyone who can still SSH into it or run commands in it once the
     recipient owns it: the previous owner and the team's other members, the team's admins, fleet
-    administrators and whoever it is shared with. The recipient reads it before accepting, to see where
-    their user-scope secrets will land. The offerer side and the recipient may read it; anyone else gets
-    404, as does a VM with no pending offer.
+    administrators and whoever it is shared with. The recipient reads it before accepting: all of them
+    will be able to read the recipient's own secrets and those of all their teams. The offerer side and
+    the recipient may read it; anyone else gets 404, as does a VM with no pending offer.
 
     Args:
         name (str):
@@ -121,9 +121,9 @@ def sync(
 
      The pending offer of the VM, and everyone who can still SSH into it or run commands in it once the
     recipient owns it: the previous owner and the team's other members, the team's admins, fleet
-    administrators and whoever it is shared with. The recipient reads it before accepting, to see where
-    their user-scope secrets will land. The offerer side and the recipient may read it; anyone else gets
-    404, as does a VM with no pending offer.
+    administrators and whoever it is shared with. The recipient reads it before accepting: all of them
+    will be able to read the recipient's own secrets and those of all their teams. The offerer side and
+    the recipient may read it; anyone else gets 404, as does a VM with no pending offer.
 
     Args:
         name (str):
@@ -151,9 +151,9 @@ async def asyncio_detailed(
 
      The pending offer of the VM, and everyone who can still SSH into it or run commands in it once the
     recipient owns it: the previous owner and the team's other members, the team's admins, fleet
-    administrators and whoever it is shared with. The recipient reads it before accepting, to see where
-    their user-scope secrets will land. The offerer side and the recipient may read it; anyone else gets
-    404, as does a VM with no pending offer.
+    administrators and whoever it is shared with. The recipient reads it before accepting: all of them
+    will be able to read the recipient's own secrets and those of all their teams. The offerer side and
+    the recipient may read it; anyone else gets 404, as does a VM with no pending offer.
 
     Args:
         name (str):
@@ -184,9 +184,9 @@ async def asyncio(
 
      The pending offer of the VM, and everyone who can still SSH into it or run commands in it once the
     recipient owns it: the previous owner and the team's other members, the team's admins, fleet
-    administrators and whoever it is shared with. The recipient reads it before accepting, to see where
-    their user-scope secrets will land. The offerer side and the recipient may read it; anyone else gets
-    404, as does a VM with no pending offer.
+    administrators and whoever it is shared with. The recipient reads it before accepting: all of them
+    will be able to read the recipient's own secrets and those of all their teams. The offerer side and
+    the recipient may read it; anyone else gets 404, as does a VM with no pending offer.
 
     Args:
         name (str):
