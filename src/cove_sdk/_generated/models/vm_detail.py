@@ -116,6 +116,9 @@ class VmDetail:
             degraded_reason (None | str | Unset):
             deletes_in_secs (int | None | Unset):
             disk_format (DiskFormat | Unset):
+            fetching_disk_bytes (int | None | Unset): While the VM is starting and its disk is not on its server yet: about
+                how many bytes that start fetches first. Absent otherwise, when the
+                server does not know, and from older servers.
             host (None | str | Unset): The host the VM is recorded on: `local` for the control host's own
                 core, else the worker's name. Only an administrator's read carries it,
                 and that of an account the server's administrator has listed in `[auth]
@@ -196,6 +199,7 @@ class VmDetail:
     degraded_reason: None | str | Unset = UNSET
     deletes_in_secs: int | None | Unset = UNSET
     disk_format: DiskFormat | Unset = UNSET
+    fetching_disk_bytes: int | None | Unset = UNSET
     host: None | str | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     max_life_expires_in_secs: int | None | Unset = UNSET
@@ -301,6 +305,12 @@ class VmDetail:
         if not isinstance(self.disk_format, Unset):
             disk_format = self.disk_format.value
 
+        fetching_disk_bytes: int | None | Unset
+        if isinstance(self.fetching_disk_bytes, Unset):
+            fetching_disk_bytes = UNSET
+        else:
+            fetching_disk_bytes = self.fetching_disk_bytes
+
         host: None | str | Unset
         if isinstance(self.host, Unset):
             host = UNSET
@@ -398,6 +408,8 @@ class VmDetail:
             field_dict["deletes_in_secs"] = deletes_in_secs
         if disk_format is not UNSET:
             field_dict["disk_format"] = disk_format
+        if fetching_disk_bytes is not UNSET:
+            field_dict["fetching_disk_bytes"] = fetching_disk_bytes
         if host is not UNSET:
             field_dict["host"] = host
         if ip_address is not UNSET:
@@ -569,6 +581,17 @@ class VmDetail:
         else:
             disk_format = DiskFormat(_disk_format)
 
+        def _parse_fetching_disk_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        fetching_disk_bytes = _parse_fetching_disk_bytes(
+            d.pop("fetching_disk_bytes", UNSET)
+        )
+
         def _parse_host(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -666,6 +689,7 @@ class VmDetail:
             degraded_reason=degraded_reason,
             deletes_in_secs=deletes_in_secs,
             disk_format=disk_format,
+            fetching_disk_bytes=fetching_disk_bytes,
             host=host,
             ip_address=ip_address,
             max_life_expires_in_secs=max_life_expires_in_secs,
