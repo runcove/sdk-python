@@ -96,8 +96,9 @@ def sync_detailed(
 
      Re-enables a subscription (whether disabled by an operator or by the outbox's auto-disable) and
     resets `consec_fail_count` to zero, so the next single failure does not immediately re-trip auto-
-    disable. Emits a `webhook.enabled` audit-log row. A server-wide subscription is admin-only, so one
-    the daemon disabled because its owner is not an administrator (`disabled_reason`
+    disable. Deliveries held while it was disabled go out over the next sweeps, oldest first; events
+    from that time are not sent. Emits a `webhook.enabled` audit-log row. A server-wide subscription is
+    admin-only, so one the daemon disabled because its owner is not an administrator (`disabled_reason`
     `server_scope_admin_only`) cannot be re-enabled.
 
     Args:
@@ -131,8 +132,9 @@ def sync(
 
      Re-enables a subscription (whether disabled by an operator or by the outbox's auto-disable) and
     resets `consec_fail_count` to zero, so the next single failure does not immediately re-trip auto-
-    disable. Emits a `webhook.enabled` audit-log row. A server-wide subscription is admin-only, so one
-    the daemon disabled because its owner is not an administrator (`disabled_reason`
+    disable. Deliveries held while it was disabled go out over the next sweeps, oldest first; events
+    from that time are not sent. Emits a `webhook.enabled` audit-log row. A server-wide subscription is
+    admin-only, so one the daemon disabled because its owner is not an administrator (`disabled_reason`
     `server_scope_admin_only`) cannot be re-enabled.
 
     Args:
@@ -161,8 +163,9 @@ async def asyncio_detailed(
 
      Re-enables a subscription (whether disabled by an operator or by the outbox's auto-disable) and
     resets `consec_fail_count` to zero, so the next single failure does not immediately re-trip auto-
-    disable. Emits a `webhook.enabled` audit-log row. A server-wide subscription is admin-only, so one
-    the daemon disabled because its owner is not an administrator (`disabled_reason`
+    disable. Deliveries held while it was disabled go out over the next sweeps, oldest first; events
+    from that time are not sent. Emits a `webhook.enabled` audit-log row. A server-wide subscription is
+    admin-only, so one the daemon disabled because its owner is not an administrator (`disabled_reason`
     `server_scope_admin_only`) cannot be re-enabled.
 
     Args:
@@ -194,8 +197,9 @@ async def asyncio(
 
      Re-enables a subscription (whether disabled by an operator or by the outbox's auto-disable) and
     resets `consec_fail_count` to zero, so the next single failure does not immediately re-trip auto-
-    disable. Emits a `webhook.enabled` audit-log row. A server-wide subscription is admin-only, so one
-    the daemon disabled because its owner is not an administrator (`disabled_reason`
+    disable. Deliveries held while it was disabled go out over the next sweeps, oldest first; events
+    from that time are not sent. Emits a `webhook.enabled` audit-log row. A server-wide subscription is
+    admin-only, so one the daemon disabled because its owner is not an administrator (`disabled_reason`
     `server_scope_admin_only`) cannot be re-enabled.
 
     Args:

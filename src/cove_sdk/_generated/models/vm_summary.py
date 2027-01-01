@@ -12,6 +12,9 @@ from ..models.vm_state import VmState
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.delete_after_stop_type_0 import DeleteAfterStopType0
+    from ..models.delete_after_stop_type_1 import DeleteAfterStopType1
+    from ..models.delete_after_stop_type_2 import DeleteAfterStopType2
     from ..models.vm_summary_tags import VmSummaryTags
 
 
@@ -84,6 +87,7 @@ class VmSummary:
             the same field in the VM's detail says. Sent only when
             true; absent from a Linux daemon and from older daemons, which read
             as false.
+        on_stop (DeleteAfterStopType0 | DeleteAfterStopType1 | DeleteAfterStopType2 | None | Unset):
         origin (None | str | Unset): Where the VM came from (how it was made). Reserved for team-owned
             VMs, which fill it in a later release; always absent for now.
         owner (None | str | Unset): The VM's owner, when it is not the caller's: sent only by
@@ -122,6 +126,13 @@ class VmSummary:
     ip_address: None | str | Unset = UNSET
     max_life_expires_in_secs: int | None | Unset = UNSET
     network_policy_needs_restart: bool | Unset = UNSET
+    on_stop: (
+        DeleteAfterStopType0
+        | DeleteAfterStopType1
+        | DeleteAfterStopType2
+        | None
+        | Unset
+    ) = UNSET
     origin: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
     reach: None | Unset | VmReach = UNSET
@@ -133,6 +144,16 @@ class VmSummary:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.delete_after_stop_type_0 import (
+            DeleteAfterStopType0,
+        )
+        from ..models.delete_after_stop_type_1 import (
+            DeleteAfterStopType1,
+        )
+        from ..models.delete_after_stop_type_2 import (
+            DeleteAfterStopType2,
+        )
+
         image = self.image
 
         name = self.name
@@ -190,6 +211,18 @@ class VmSummary:
             max_life_expires_in_secs = self.max_life_expires_in_secs
 
         network_policy_needs_restart = self.network_policy_needs_restart
+
+        on_stop: dict[str, Any] | None | Unset
+        if isinstance(self.on_stop, Unset):
+            on_stop = UNSET
+        elif (
+            isinstance(self.on_stop, DeleteAfterStopType0)
+            or isinstance(self.on_stop, DeleteAfterStopType1)
+            or isinstance(self.on_stop, DeleteAfterStopType2)
+        ):
+            on_stop = self.on_stop.to_dict()
+        else:
+            on_stop = self.on_stop
 
         origin: None | str | Unset
         if isinstance(self.origin, Unset):
@@ -264,6 +297,8 @@ class VmSummary:
             field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
         if network_policy_needs_restart is not UNSET:
             field_dict["network_policy_needs_restart"] = network_policy_needs_restart
+        if on_stop is not UNSET:
+            field_dict["on_stop"] = on_stop
         if origin is not UNSET:
             field_dict["origin"] = origin
         if owner is not UNSET:
@@ -285,6 +320,15 @@ class VmSummary:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.delete_after_stop_type_0 import (
+            DeleteAfterStopType0,
+        )
+        from ..models.delete_after_stop_type_1 import (
+            DeleteAfterStopType1,
+        )
+        from ..models.delete_after_stop_type_2 import (
+            DeleteAfterStopType2,
+        )
         from ..models.vm_summary_tags import VmSummaryTags
 
         d = dict(src_dict)
@@ -372,6 +416,60 @@ class VmSummary:
 
         network_policy_needs_restart = d.pop("network_policy_needs_restart", UNSET)
 
+        def _parse_on_stop(
+            data: object,
+        ) -> (
+            DeleteAfterStopType0
+            | DeleteAfterStopType1
+            | DeleteAfterStopType2
+            | None
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_0 = (
+                    DeleteAfterStopType0.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_1 = (
+                    DeleteAfterStopType1.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_2 = (
+                    DeleteAfterStopType2.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_2
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                DeleteAfterStopType0
+                | DeleteAfterStopType1
+                | DeleteAfterStopType2
+                | None
+                | Unset,
+                data,
+            )
+
+        on_stop = _parse_on_stop(d.pop("on_stop", UNSET))
+
         def _parse_origin(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -457,6 +555,7 @@ class VmSummary:
             ip_address=ip_address,
             max_life_expires_in_secs=max_life_expires_in_secs,
             network_policy_needs_restart=network_policy_needs_restart,
+            on_stop=on_stop,
             origin=origin,
             owner=owner,
             reach=reach,

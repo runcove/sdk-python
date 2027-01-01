@@ -95,8 +95,10 @@ def sync_detailed(
 ) -> Response[ApiError | CliTooOldBody | ScopeDeniedBody | WebhookSubscription]:
     """Disable a subscription
 
-     Stops the subscription from matching new events. Existing outbox rows for it are NOT replayed
-    automatically once re-enabled. Emits a `webhook.disabled` audit-log row.
+     Stops the subscription from matching new events, and nothing more is sent to it: deliveries still
+    waiting are held. They go out once it is re-enabled; one held longer than its retries could have
+    taken (37 h 35 min for one not tried yet, by default) ends as failed with `last_error` `webhook-off-
+    too-long`. Emits a `webhook.disabled` audit-log row.
 
     Args:
         id (UUID):
@@ -127,8 +129,10 @@ def sync(
 ) -> ApiError | CliTooOldBody | ScopeDeniedBody | WebhookSubscription | None:
     """Disable a subscription
 
-     Stops the subscription from matching new events. Existing outbox rows for it are NOT replayed
-    automatically once re-enabled. Emits a `webhook.disabled` audit-log row.
+     Stops the subscription from matching new events, and nothing more is sent to it: deliveries still
+    waiting are held. They go out once it is re-enabled; one held longer than its retries could have
+    taken (37 h 35 min for one not tried yet, by default) ends as failed with `last_error` `webhook-off-
+    too-long`. Emits a `webhook.disabled` audit-log row.
 
     Args:
         id (UUID):
@@ -154,8 +158,10 @@ async def asyncio_detailed(
 ) -> Response[ApiError | CliTooOldBody | ScopeDeniedBody | WebhookSubscription]:
     """Disable a subscription
 
-     Stops the subscription from matching new events. Existing outbox rows for it are NOT replayed
-    automatically once re-enabled. Emits a `webhook.disabled` audit-log row.
+     Stops the subscription from matching new events, and nothing more is sent to it: deliveries still
+    waiting are held. They go out once it is re-enabled; one held longer than its retries could have
+    taken (37 h 35 min for one not tried yet, by default) ends as failed with `last_error` `webhook-off-
+    too-long`. Emits a `webhook.disabled` audit-log row.
 
     Args:
         id (UUID):
@@ -184,8 +190,10 @@ async def asyncio(
 ) -> ApiError | CliTooOldBody | ScopeDeniedBody | WebhookSubscription | None:
     """Disable a subscription
 
-     Stops the subscription from matching new events. Existing outbox rows for it are NOT replayed
-    automatically once re-enabled. Emits a `webhook.disabled` audit-log row.
+     Stops the subscription from matching new events, and nothing more is sent to it: deliveries still
+    waiting are held. They go out once it is re-enabled; one held longer than its retries could have
+    taken (37 h 35 min for one not tried yet, by default) ends as failed with `last_error` `webhook-off-
+    too-long`. Emits a `webhook.disabled` audit-log row.
 
     Args:
         id (UUID):

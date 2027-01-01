@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,6 +9,12 @@ from typing_extensions import Self
 
 from ..models.vm_state import VmState
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.delete_after_stop_type_0 import DeleteAfterStopType0
+    from ..models.delete_after_stop_type_1 import DeleteAfterStopType1
+    from ..models.delete_after_stop_type_2 import DeleteAfterStopType2
+
 
 T = TypeVar("T", bound="SharedVmSummary")
 
@@ -84,6 +90,7 @@ class SharedVmSummary:
                 daemons. Also `null` while the VM is hibernated or failed: Cove doesn't
                 delete it then. If its lifetime has ended, it is deleted soon after it
                 wakes or is recovered.
+            on_stop (DeleteAfterStopType0 | DeleteAfterStopType1 | DeleteAfterStopType2 | None | Unset):
             stopped_because (None | str | Unset): What a person should know about how the VM stopped, as one or more
                 sentences
                 to read: why Cove itself stopped it when nobody asked for the stop (for
@@ -101,10 +108,27 @@ class SharedVmSummary:
     deletes_in_secs: int | None | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     max_life_expires_in_secs: int | None | Unset = UNSET
+    on_stop: (
+        DeleteAfterStopType0
+        | DeleteAfterStopType1
+        | DeleteAfterStopType2
+        | None
+        | Unset
+    ) = UNSET
     stopped_because: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.delete_after_stop_type_0 import (
+            DeleteAfterStopType0,
+        )
+        from ..models.delete_after_stop_type_1 import (
+            DeleteAfterStopType1,
+        )
+        from ..models.delete_after_stop_type_2 import (
+            DeleteAfterStopType2,
+        )
+
         image = self.image
 
         name = self.name
@@ -139,6 +163,18 @@ class SharedVmSummary:
         else:
             max_life_expires_in_secs = self.max_life_expires_in_secs
 
+        on_stop: dict[str, Any] | None | Unset
+        if isinstance(self.on_stop, Unset):
+            on_stop = UNSET
+        elif (
+            isinstance(self.on_stop, DeleteAfterStopType0)
+            or isinstance(self.on_stop, DeleteAfterStopType1)
+            or isinstance(self.on_stop, DeleteAfterStopType2)
+        ):
+            on_stop = self.on_stop.to_dict()
+        else:
+            on_stop = self.on_stop
+
         stopped_because: None | str | Unset
         if isinstance(self.stopped_because, Unset):
             stopped_because = UNSET
@@ -165,6 +201,8 @@ class SharedVmSummary:
             field_dict["ip_address"] = ip_address
         if max_life_expires_in_secs is not UNSET:
             field_dict["max_life_expires_in_secs"] = max_life_expires_in_secs
+        if on_stop is not UNSET:
+            field_dict["on_stop"] = on_stop
         if stopped_because is not UNSET:
             field_dict["stopped_because"] = stopped_because
 
@@ -172,6 +210,16 @@ class SharedVmSummary:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.delete_after_stop_type_0 import (
+            DeleteAfterStopType0,
+        )
+        from ..models.delete_after_stop_type_1 import (
+            DeleteAfterStopType1,
+        )
+        from ..models.delete_after_stop_type_2 import (
+            DeleteAfterStopType2,
+        )
+
         d = dict(src_dict)
         image = d.pop("image")
 
@@ -221,6 +269,60 @@ class SharedVmSummary:
             d.pop("max_life_expires_in_secs", UNSET)
         )
 
+        def _parse_on_stop(
+            data: object,
+        ) -> (
+            DeleteAfterStopType0
+            | DeleteAfterStopType1
+            | DeleteAfterStopType2
+            | None
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_0 = (
+                    DeleteAfterStopType0.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_1 = (
+                    DeleteAfterStopType1.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_delete_after_stop_type_2 = (
+                    DeleteAfterStopType2.from_dict(data)
+                )
+
+                return componentsschemas_delete_after_stop_type_2
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                DeleteAfterStopType0
+                | DeleteAfterStopType1
+                | DeleteAfterStopType2
+                | None
+                | Unset,
+                data,
+            )
+
+        on_stop = _parse_on_stop(d.pop("on_stop", UNSET))
+
         def _parse_stopped_because(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -240,6 +342,7 @@ class SharedVmSummary:
             deletes_in_secs=deletes_in_secs,
             ip_address=ip_address,
             max_life_expires_in_secs=max_life_expires_in_secs,
+            on_stop=on_stop,
             stopped_because=stopped_because,
         )
 

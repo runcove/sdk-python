@@ -20,7 +20,7 @@ class QuotaChoice:
         flag (str): What `cove new` takes for this quota: "--team eng"; empty for the
             caller's own.
         full (bool): A figure has run out, so that no VM of any size is let through.
-        left (str): What is left of each figure: "vCPUs 6 · RAM 12 GB · disk 50 GB · VMs 2 left".
+        left (str): What is left of each figure: "6 vCPUs, 12 GiB RAM, 50 GB disk, 2 VMs left".
         team (str): The team's name; empty for the caller's own quota.
         title (str):
         advice (None | str | Unset): What the person can do about a full quota.
