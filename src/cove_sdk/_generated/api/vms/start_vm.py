@@ -354,7 +354,8 @@ def sync_detailed(
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
     it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
-    other `Hibernated` VM is refused with 409; wake it.
+    other `Hibernated` VM is refused with 409; wake it. One whose maximum lifetime is over is refused
+    too, since Cove would delete it within about a minute: set a longer lifetime, or none, first.
 
     Args:
         name (str):
@@ -414,7 +415,8 @@ def sync(
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
     it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
-    other `Hibernated` VM is refused with 409; wake it.
+    other `Hibernated` VM is refused with 409; wake it. One whose maximum lifetime is over is refused
+    too, since Cove would delete it within about a minute: set a longer lifetime, or none, first.
 
     Args:
         name (str):
@@ -468,7 +470,8 @@ async def asyncio_detailed(
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
     it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
-    other `Hibernated` VM is refused with 409; wake it.
+    other `Hibernated` VM is refused with 409; wake it. One whose maximum lifetime is over is refused
+    too, since Cove would delete it within about a minute: set a longer lifetime, or none, first.
 
     Args:
         name (str):
@@ -526,7 +529,8 @@ async def asyncio(
     whose owner is disabled (offboarded) is started only by an administrator; anyone else gets 403
     `user_disabled` with no `detail`, and nothing changes. A `Hibernated` VM is started only when waking
     it would lose newer disk writes or its saved memory is gone: it boots from its current disk. Any
-    other `Hibernated` VM is refused with 409; wake it.
+    other `Hibernated` VM is refused with 409; wake it. One whose maximum lifetime is over is refused
+    too, since Cove would delete it within about a minute: set a longer lifetime, or none, first.
 
     Args:
         name (str):
