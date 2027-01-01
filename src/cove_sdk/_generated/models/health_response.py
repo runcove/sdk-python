@@ -55,6 +55,12 @@ class HealthResponse:
             could not build its registry client, saying so and why. `status`
             stays `ok`: its VMs and golden images still work. Absent otherwise, and
             from servers that predate the field.
+        own_memory_swap (None | str | Unset): Set while cove's own memory can be swapped out, some of it is in swap
+            already, or cove cannot tell. Says which, and the step that fixes it. A
+            VM that runs in cove's own group is named here too: cove's memory is
+            still kept out of swap then, but that VM gives back less memory when it
+            is paused. `status` stays `ok`. Absent otherwise, on a Mac, and from
+            servers that predate the field.
         server_version (str | Unset):
         traffic_monitor (None | TrafficMonitorStatus | Unset):
         unknown_port_drop (None | UnknownPortDrop | Unset):
@@ -77,6 +83,7 @@ class HealthResponse:
     instance: None | str | Unset = UNSET
     min_cli_version: str | Unset = UNSET
     oci_refused: None | str | Unset = UNSET
+    own_memory_swap: None | str | Unset = UNSET
     server_version: str | Unset = UNSET
     traffic_monitor: None | TrafficMonitorStatus | Unset = UNSET
     unknown_port_drop: None | UnknownPortDrop | Unset = UNSET
@@ -146,6 +153,12 @@ class HealthResponse:
         else:
             oci_refused = self.oci_refused
 
+        own_memory_swap: None | str | Unset
+        if isinstance(self.own_memory_swap, Unset):
+            own_memory_swap = UNSET
+        else:
+            own_memory_swap = self.own_memory_swap
+
         server_version = self.server_version
 
         traffic_monitor: dict[str, Any] | None | Unset
@@ -198,6 +211,8 @@ class HealthResponse:
             field_dict["min_cli_version"] = min_cli_version
         if oci_refused is not UNSET:
             field_dict["oci_refused"] = oci_refused
+        if own_memory_swap is not UNSET:
+            field_dict["own_memory_swap"] = own_memory_swap
         if server_version is not UNSET:
             field_dict["server_version"] = server_version
         if traffic_monitor is not UNSET:
@@ -303,6 +318,15 @@ class HealthResponse:
 
         oci_refused = _parse_oci_refused(d.pop("oci_refused", UNSET))
 
+        def _parse_own_memory_swap(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        own_memory_swap = _parse_own_memory_swap(d.pop("own_memory_swap", UNSET))
+
         server_version = d.pop("server_version", UNSET)
 
         def _parse_traffic_monitor(data: object) -> None | TrafficMonitorStatus | Unset:
@@ -362,6 +386,7 @@ class HealthResponse:
             instance=instance,
             min_cli_version=min_cli_version,
             oci_refused=oci_refused,
+            own_memory_swap=own_memory_swap,
             server_version=server_version,
             traffic_monitor=traffic_monitor,
             unknown_port_drop=unknown_port_drop,

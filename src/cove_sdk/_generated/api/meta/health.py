@@ -108,6 +108,12 @@ def sync_detailed(
     (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
     and from servers that predate it.
 
+    `own_memory_swap` is set while cove's own memory can be swapped out, some of it is in swap already,
+    or cove cannot tell. It says which, and the step that fixes it, and is up to ten seconds old. A VM
+    that runs in cove's own group is named there too: cove's memory is still kept out of swap then, but
+    that VM gives back less memory when it is paused. `status` stays `ok`. It is absent while nothing is
+    wrong, on a Mac, and from servers that predate it.
+
     `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
     other server, and from servers that predate it, so test tooling that must not run destructive or
     upgrade checks elsewhere can refuse unless it reads the label it expects.
@@ -187,6 +193,12 @@ def sync(
     (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
     and from servers that predate it.
 
+    `own_memory_swap` is set while cove's own memory can be swapped out, some of it is in swap already,
+    or cove cannot tell. It says which, and the step that fixes it, and is up to ten seconds old. A VM
+    that runs in cove's own group is named there too: cove's memory is still kept out of swap then, but
+    that VM gives back less memory when it is paused. `status` stays `ok`. It is absent while nothing is
+    wrong, on a Mac, and from servers that predate it.
+
     `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
     other server, and from servers that predate it, so test tooling that must not run destructive or
     upgrade checks elsewhere can refuse unless it reads the label it expects.
@@ -261,6 +273,12 @@ async def asyncio_detailed(
     `egress_enforcing` is `true` while this server's config asks for egress enforcement
     (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
     and from servers that predate it.
+
+    `own_memory_swap` is set while cove's own memory can be swapped out, some of it is in swap already,
+    or cove cannot tell. It says which, and the step that fixes it, and is up to ten seconds old. A VM
+    that runs in cove's own group is named there too: cove's memory is still kept out of swap then, but
+    that VM gives back less memory when it is paused. `status` stays `ok`. It is absent while nothing is
+    wrong, on a Mac, and from servers that predate it.
 
     `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
     other server, and from servers that predate it, so test tooling that must not run destructive or
@@ -338,6 +356,12 @@ async def asyncio(
     `egress_enforcing` is `true` while this server's config asks for egress enforcement
     (`[network.egress] enforce`), which is in progress and for a test host only. It is absent otherwise,
     and from servers that predate it.
+
+    `own_memory_swap` is set while cove's own memory can be swapped out, some of it is in swap already,
+    or cove cannot tell. It says which, and the step that fixes it, and is up to ten seconds old. A VM
+    that runs in cove's own group is named there too: cove's memory is still kept out of swap then, but
+    that VM gives back less memory when it is paused. `status` stays `ok`. It is absent while nothing is
+    wrong, on a Mac, and from servers that predate it.
 
     `instance` is the `[daemon] instance_label`, set only on a test instance. It is absent on every
     other server, and from servers that predate it, so test tooling that must not run destructive or
