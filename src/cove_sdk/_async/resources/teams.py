@@ -44,12 +44,12 @@ class Teams:
     async def list(
         self, *, timeout: CallTimeout = CLIENT_DEFAULT
     ) -> builtins.list[TeamSummary]:
-        """Every team. Scope ``teams:read``.
+        """The caller's teams, each with their own ``role`` in it. Scope ``teams:read``.
 
-        Over an API key this full listing also needs an admin key
-        (``cove key create --admin``) of an administrator; any other key gets
-        403 ``admin_required``. Sessions are unchanged. ``created_by`` is set
-        only for an administrator.
+        An administrator gets every team; over an API key that takes an admin key
+        (``cove key create --admin``) of an administrator. Any other key of a person gets
+        the teams that person is in. A team key, a service key and a connected app get 403
+        ``admin_required``. ``created_by`` is set only for an administrator.
         """
         out = await self._t.call(list_teams, timeout=timeout)
         return cast(builtins.list[TeamSummary], out)

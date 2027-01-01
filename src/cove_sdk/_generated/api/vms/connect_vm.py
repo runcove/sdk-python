@@ -113,6 +113,10 @@ def sync_detailed(
     `warpgate_host` / `warpgate_port` to connect; pin `warpgate_ssh_host_pubkey` before the first
     connection to avoid a TOFU prompt.
 
+    The ticket opens a shell in the VM, so a key needs `vms:exec`, as it does for `POST
+    /api/vms/{name}/exec`. To start, resume or wake a VM without connecting to it, use those calls,
+    which need `vms:write`.
+
     Mint the ticket when you are about to connect: one not spent within 5 minutes of the mint is
     deleted, and the connect must be made again. A spent ticket expires 12 hours after the mint, and
     Warpgate then closes the session it opened, so a session lasts at most 12 hours. Revoking the
@@ -169,6 +173,10 @@ def sync(
     `warpgate_host` / `warpgate_port` to connect; pin `warpgate_ssh_host_pubkey` before the first
     connection to avoid a TOFU prompt.
 
+    The ticket opens a shell in the VM, so a key needs `vms:exec`, as it does for `POST
+    /api/vms/{name}/exec`. To start, resume or wake a VM without connecting to it, use those calls,
+    which need `vms:write`.
+
     Mint the ticket when you are about to connect: one not spent within 5 minutes of the mint is
     deleted, and the connect must be made again. A spent ticket expires 12 hours after the mint, and
     Warpgate then closes the session it opened, so a session lasts at most 12 hours. Revoking the
@@ -219,6 +227,10 @@ async def asyncio_detailed(
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
     `warpgate_host` / `warpgate_port` to connect; pin `warpgate_ssh_host_pubkey` before the first
     connection to avoid a TOFU prompt.
+
+    The ticket opens a shell in the VM, so a key needs `vms:exec`, as it does for `POST
+    /api/vms/{name}/exec`. To start, resume or wake a VM without connecting to it, use those calls,
+    which need `vms:write`.
 
     Mint the ticket when you are about to connect: one not spent within 5 minutes of the mint is
     deleted, and the connect must be made again. A spent ticket expires 12 hours after the mint, and
@@ -273,6 +285,10 @@ async def asyncio(
      Mints a one-time Warpgate ticket for SSH access to the VM. Combine `ticket_secret` with
     `warpgate_host` / `warpgate_port` to connect; pin `warpgate_ssh_host_pubkey` before the first
     connection to avoid a TOFU prompt.
+
+    The ticket opens a shell in the VM, so a key needs `vms:exec`, as it does for `POST
+    /api/vms/{name}/exec`. To start, resume or wake a VM without connecting to it, use those calls,
+    which need `vms:write`.
 
     Mint the ticket when you are about to connect: one not spent within 5 minutes of the mint is
     deleted, and the connect must be made again. A spent ticket expires 12 hours after the mint, and

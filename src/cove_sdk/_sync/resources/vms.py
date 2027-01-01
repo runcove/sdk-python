@@ -396,7 +396,7 @@ class Vms:
     def connect(
         self, name: str, *, timeout: CallTimeout = CLIENT_DEFAULT
     ) -> ConnectionInfo:
-        """Mint an SSH connection ticket. Scope ``vms:write``."""
+        """Mint an SSH connection ticket. Scope ``vms:exec``, as the ticket opens a shell."""
         info = self._t.call(connect_vm, path={"name": name}, timeout=timeout)
         return cast(ConnectionInfo, info)
 
