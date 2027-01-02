@@ -62,9 +62,9 @@ def sync_detailed(
 ) -> Response[ApiError | BuildInfo | CliTooOldBody]:
     """Server build info (anonymous)
 
-     Anonymous build metadata for the running server binary: name, semver, commit, build timestamp, and
-    the API/protocol versions it negotiates over `X-Cove-Api-Version`. `cove version`'s client/server
-    compatibility check reads this.
+     Anonymous build metadata for the running server binary: name, its own semver, the cove release it
+    belongs to (`release`), commit, build timestamp, and the API/protocol versions it negotiates over
+    `X-Cove-Api-Version`. `cove version`'s client/server compatibility check reads this.
 
     Root `GET /version` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
@@ -95,9 +95,9 @@ def sync(
 ) -> ApiError | BuildInfo | CliTooOldBody | None:
     """Server build info (anonymous)
 
-     Anonymous build metadata for the running server binary: name, semver, commit, build timestamp, and
-    the API/protocol versions it negotiates over `X-Cove-Api-Version`. `cove version`'s client/server
-    compatibility check reads this.
+     Anonymous build metadata for the running server binary: name, its own semver, the cove release it
+    belongs to (`release`), commit, build timestamp, and the API/protocol versions it negotiates over
+    `X-Cove-Api-Version`. `cove version`'s client/server compatibility check reads this.
 
     Root `GET /version` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
@@ -124,9 +124,9 @@ async def asyncio_detailed(
 ) -> Response[ApiError | BuildInfo | CliTooOldBody]:
     """Server build info (anonymous)
 
-     Anonymous build metadata for the running server binary: name, semver, commit, build timestamp, and
-    the API/protocol versions it negotiates over `X-Cove-Api-Version`. `cove version`'s client/server
-    compatibility check reads this.
+     Anonymous build metadata for the running server binary: name, its own semver, the cove release it
+    belongs to (`release`), commit, build timestamp, and the API/protocol versions it negotiates over
+    `X-Cove-Api-Version`. `cove version`'s client/server compatibility check reads this.
 
     Root `GET /version` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the
@@ -155,9 +155,9 @@ async def asyncio(
 ) -> ApiError | BuildInfo | CliTooOldBody | None:
     """Server build info (anonymous)
 
-     Anonymous build metadata for the running server binary: name, semver, commit, build timestamp, and
-    the API/protocol versions it negotiates over `X-Cove-Api-Version`. `cove version`'s client/server
-    compatibility check reads this.
+     Anonymous build metadata for the running server binary: name, its own semver, the cove release it
+    belongs to (`release`), commit, build timestamp, and the API/protocol versions it negotiates over
+    `X-Cove-Api-Version`. `cove version`'s client/server compatibility check reads this.
 
     Root `GET /version` (no `/api` prefix) answers the identical handler on every listener, for
     infrastructure that cannot be pointed at a prefixed path — it carries no public description (see the

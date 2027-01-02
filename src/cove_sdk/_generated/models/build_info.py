@@ -23,6 +23,10 @@ class BuildInfo:
         version (str):
         api_version (int | None | Unset):
         protocol_version (int | None | Unset):
+        release (None | str | Unset): The number of the cove release this binary belongs to (the product
+            version, as `cove --version` prints it); `version` is the program's
+            own. Absent from a program that is not told its release, and from
+            servers that predate the field.
     """
 
     built_at: str
@@ -31,6 +35,7 @@ class BuildInfo:
     version: str
     api_version: int | None | Unset = UNSET
     protocol_version: int | None | Unset = UNSET
+    release: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,6 +59,12 @@ class BuildInfo:
         else:
             protocol_version = self.protocol_version
 
+        release: None | str | Unset
+        if isinstance(self.release, Unset):
+            release = UNSET
+        else:
+            release = self.release
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -68,6 +79,8 @@ class BuildInfo:
             field_dict["api_version"] = api_version
         if protocol_version is not UNSET:
             field_dict["protocol_version"] = protocol_version
+        if release is not UNSET:
+            field_dict["release"] = release
 
         return field_dict
 
@@ -100,6 +113,15 @@ class BuildInfo:
 
         protocol_version = _parse_protocol_version(d.pop("protocol_version", UNSET))
 
+        def _parse_release(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        release = _parse_release(d.pop("release", UNSET))
+
         build_info = cls(
             built_at=built_at,
             commit=commit,
@@ -107,6 +129,7 @@ class BuildInfo:
             version=version,
             api_version=api_version,
             protocol_version=protocol_version,
+            release=release,
         )
 
         build_info.additional_properties = d
