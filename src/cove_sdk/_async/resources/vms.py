@@ -997,8 +997,8 @@ class Vms:
 
         ``who_keeps_access`` is everyone who can still SSH into the VM or run commands in it once
         the recipient owns it: all of them will be able to read the recipient's own secrets and
-        those of all their teams. The offerer side and the recipient may read it. 404 absent, not
-        yours, or no pending offer.
+        those of all their teams. ``leaves_project`` says whether the VM would leave a project.
+        The offerer side and the recipient may read it. 404 absent, not yours, or no pending offer.
         """
         out = await self._t.call(
             get_vm_owner_offer, path={"name": name}, timeout=timeout
@@ -1031,7 +1031,7 @@ class Vms:
         ``failed`` or ``not_applicable``), ``secrets_failure`` whether the previous owner's
         may still be in the VM (``previous_owner_may_remain``) or the caller's aren't all delivered
         yet (``new_owner_incomplete``), and ``who_keeps_access`` lists everyone who can still SSH or
-        exec into the VM. 404 absent, no
+        exec into the VM. ``left_project`` says whether the VM left a project. 404 absent, no
         pending offer or it lapsed, or the caller may not accept it; 409 the owner, team or offer
         changed meanwhile: read it and retry.
         """

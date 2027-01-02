@@ -33,6 +33,9 @@ class OwnerAcceptDto:
         who_keeps_access (list[VmAccessHolderDto]): Everyone who can still SSH or exec into the VM now it is the new
             owner's: all of them can read the new owner's own secrets and those of
             all the new owner's teams.
+        left_project (bool | Unset): Whether the VM left its project with the transfer: its `project` tag
+            was taken off, because the previous and the new owner are not both
+            members of that project.
         secrets_failure (None | str | Unset): `previous_owner_may_remain`, whatever `secrets_redelivery` says: Cove
             couldn't confirm that the previous owner's secrets were removed, so
             they may still be in the VM, and that owner revokes the ones that
@@ -51,6 +54,7 @@ class OwnerAcceptDto:
     secrets_redelivery: str
     vm: str
     who_keeps_access: list[VmAccessHolderDto]
+    left_project: bool | Unset = UNSET
     secrets_failure: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -67,6 +71,8 @@ class OwnerAcceptDto:
         for who_keeps_access_item_data in self.who_keeps_access:
             who_keeps_access_item = who_keeps_access_item_data.to_dict()
             who_keeps_access.append(who_keeps_access_item)
+
+        left_project = self.left_project
 
         secrets_failure: None | str | Unset
         if isinstance(self.secrets_failure, Unset):
@@ -85,6 +91,8 @@ class OwnerAcceptDto:
                 "who_keeps_access": who_keeps_access,
             }
         )
+        if left_project is not UNSET:
+            field_dict["left_project"] = left_project
         if secrets_failure is not UNSET:
             field_dict["secrets_failure"] = secrets_failure
 
@@ -112,6 +120,8 @@ class OwnerAcceptDto:
 
             who_keeps_access.append(who_keeps_access_item)
 
+        left_project = d.pop("left_project", UNSET)
+
         def _parse_secrets_failure(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -127,6 +137,7 @@ class OwnerAcceptDto:
             secrets_redelivery=secrets_redelivery,
             vm=vm,
             who_keeps_access=who_keeps_access,
+            left_project=left_project,
             secrets_failure=secrets_failure,
         )
 

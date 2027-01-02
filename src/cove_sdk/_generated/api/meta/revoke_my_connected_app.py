@@ -47,6 +47,11 @@ def _parse_response(
 
         return response_426
 
+    if response.status_code == 503:
+        response_503 = ApiError.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -71,7 +76,8 @@ def sync_detailed(
 ) -> Response[Any | ApiError | CliTooOldBody]:
     """Revoke a connected app
 
-     Revokes the connected app and every token it holds; the client must sign in again. Another user's
+     Revokes the connected app and every token it holds; the client must sign in again. A cove CLI sign-
+    in's tickets are deleted at the gateway too; SSH sessions already open keep running. Another user's
     app answers 404, identically to a missing one. Not mounted on the external bearer listener: a bearer
     credential can read its owner's connected apps, never change them.
 
@@ -104,7 +110,8 @@ def sync(
 ) -> Any | ApiError | CliTooOldBody | None:
     """Revoke a connected app
 
-     Revokes the connected app and every token it holds; the client must sign in again. Another user's
+     Revokes the connected app and every token it holds; the client must sign in again. A cove CLI sign-
+    in's tickets are deleted at the gateway too; SSH sessions already open keep running. Another user's
     app answers 404, identically to a missing one. Not mounted on the external bearer listener: a bearer
     credential can read its owner's connected apps, never change them.
 
@@ -132,7 +139,8 @@ async def asyncio_detailed(
 ) -> Response[Any | ApiError | CliTooOldBody]:
     """Revoke a connected app
 
-     Revokes the connected app and every token it holds; the client must sign in again. Another user's
+     Revokes the connected app and every token it holds; the client must sign in again. A cove CLI sign-
+    in's tickets are deleted at the gateway too; SSH sessions already open keep running. Another user's
     app answers 404, identically to a missing one. Not mounted on the external bearer listener: a bearer
     credential can read its owner's connected apps, never change them.
 
@@ -163,7 +171,8 @@ async def asyncio(
 ) -> Any | ApiError | CliTooOldBody | None:
     """Revoke a connected app
 
-     Revokes the connected app and every token it holds; the client must sign in again. Another user's
+     Revokes the connected app and every token it holds; the client must sign in again. A cove CLI sign-
+    in's tickets are deleted at the gateway too; SSH sessions already open keep running. Another user's
     app answers 404, identically to a missing one. Not mounted on the external bearer listener: a bearer
     credential can read its owner's connected apps, never change them.
 

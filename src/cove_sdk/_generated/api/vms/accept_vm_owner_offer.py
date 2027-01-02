@@ -104,9 +104,11 @@ def sync_detailed(
     The VM's secrets are delivered again: the previous owner's own secrets and those of their other
     teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
     `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
-    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
-    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
-    into the VM, and the outcome of the re-delivery.
+    the VM has none or only some of the new owner's yet. A VM that is in a project stays in it only if
+    the previous and the new owner are both in it; otherwise its `project` tag is taken off. The
+    previous owner reads in their activity that the VM has a new owner, and who had offered it. The
+    answer lists everyone who can still SSH or exec into the VM, the outcome of the re-delivery and, as
+    `left_project`, whether the VM left a project.
 
     Args:
         name (str):
@@ -147,9 +149,11 @@ def sync(
     The VM's secrets are delivered again: the previous owner's own secrets and those of their other
     teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
     `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
-    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
-    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
-    into the VM, and the outcome of the re-delivery.
+    the VM has none or only some of the new owner's yet. A VM that is in a project stays in it only if
+    the previous and the new owner are both in it; otherwise its `project` tag is taken off. The
+    previous owner reads in their activity that the VM has a new owner, and who had offered it. The
+    answer lists everyone who can still SSH or exec into the VM, the outcome of the re-delivery and, as
+    `left_project`, whether the VM left a project.
 
     Args:
         name (str):
@@ -185,9 +189,11 @@ async def asyncio_detailed(
     The VM's secrets are delivered again: the previous owner's own secrets and those of their other
     teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
     `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
-    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
-    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
-    into the VM, and the outcome of the re-delivery.
+    the VM has none or only some of the new owner's yet. A VM that is in a project stays in it only if
+    the previous and the new owner are both in it; otherwise its `project` tag is taken off. The
+    previous owner reads in their activity that the VM has a new owner, and who had offered it. The
+    answer lists everyone who can still SSH or exec into the VM, the outcome of the re-delivery and, as
+    `left_project`, whether the VM left a project.
 
     Args:
         name (str):
@@ -226,9 +232,11 @@ async def asyncio(
     The VM's secrets are delivered again: the previous owner's own secrets and those of their other
     teams leave the VM, then the new owner's own and those of all their teams arrive. When that fails,
     `secrets_failure` says whether the previous owner's may still be in the VM until its next start, or
-    the VM has none or only some of the new owner's yet. The previous owner reads in their activity that
-    the VM has a new owner, and who had offered it. The answer lists everyone who can still SSH or exec
-    into the VM, and the outcome of the re-delivery.
+    the VM has none or only some of the new owner's yet. A VM that is in a project stays in it only if
+    the previous and the new owner are both in it; otherwise its `project` tag is taken off. The
+    previous owner reads in their activity that the VM has a new owner, and who had offered it. The
+    answer lists everyone who can still SSH or exec into the VM, the outcome of the re-delivery and, as
+    `left_project`, whether the VM left a project.
 
     Args:
         name (str):

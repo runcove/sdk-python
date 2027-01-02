@@ -7,6 +7,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.owner_offer_dto import OwnerOfferDto
     from ..models.vm_access_holder_dto import VmAccessHolderDto
@@ -25,10 +27,14 @@ class OwnerOfferDetailDto:
             offer (OwnerOfferDto): A pending offer of a team VM to another member of its team: nothing has
                 changed hands. The recipient accepts it, or it lapses.
             who_keeps_access (list[VmAccessHolderDto]): Everyone who would still reach the VM after the transfer.
+            leaves_project (bool | Unset): Whether the VM leaves its project with the transfer, as things stand
+                now: it has a `project` tag, and the owner and the recipient are not
+                both members of that project.
     """
 
     offer: OwnerOfferDto
     who_keeps_access: list[VmAccessHolderDto]
+    leaves_project: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +45,8 @@ class OwnerOfferDetailDto:
             who_keeps_access_item = who_keeps_access_item_data.to_dict()
             who_keeps_access.append(who_keeps_access_item)
 
+        leaves_project = self.leaves_project
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -47,6 +55,8 @@ class OwnerOfferDetailDto:
                 "who_keeps_access": who_keeps_access,
             }
         )
+        if leaves_project is not UNSET:
+            field_dict["leaves_project"] = leaves_project
 
         return field_dict
 
@@ -67,9 +77,12 @@ class OwnerOfferDetailDto:
 
             who_keeps_access.append(who_keeps_access_item)
 
+        leaves_project = d.pop("leaves_project", UNSET)
+
         owner_offer_detail_dto = cls(
             offer=offer,
             who_keeps_access=who_keeps_access,
+            leaves_project=leaves_project,
         )
 
         owner_offer_detail_dto.additional_properties = d
